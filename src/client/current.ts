@@ -5,7 +5,32 @@ export function initCurrent(): void {
   const bar = document.querySelector<HTMLElement>('.top');
   const here = bar?.querySelector<HTMLElement>('[aria-current="page"]');
   if (!bar || !here) return;
+  paint(bar, here);
+}
 
+/**
+ * The name chosen on the start page becomes the page you are on before the film
+ * goes, so its block comes out from under the film as the film slides up
+ * (client/transitions.ts).
+ */
+export function makeCurrent(link: HTMLElement): void {
+  const bar = link.closest<HTMLElement>('.top');
+  if (!bar) return;
+  link.setAttribute('aria-current', 'page');
+  paint(bar, link);
+}
+
+/** And back, for the start page shown again from the back/forward cache. */
+export function clearCurrent(): void {
+  const here = document.querySelector<HTMLElement>('.top [aria-current="page"]');
+  if (!here) return;
+  here.removeAttribute('aria-current');
+  const face = here.querySelector(':scope > .top-face');
+  here.querySelector(':scope > .top-echo')?.remove();
+  if (face) face.replaceWith(...face.childNodes);
+}
+
+function paint(bar: HTMLElement, here: HTMLElement): void {
   // Drawn in the head before the first paint (components/layout.ts), so the block is never seen in
   // another colour first.
   if (pageHue() < 0) {

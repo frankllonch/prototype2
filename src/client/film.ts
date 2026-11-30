@@ -137,6 +137,11 @@ export function initFilm(): void {
   const film = document.querySelector<HTMLElement>('.wc-film');
   if (!film) return;
 
+  // The page under the film is only ever reached by the way out (client/transitions.ts): coming
+  // back, the start page opens on the film again rather than where the browser left it.
+  history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+
   liftToEdge();
   startFilm();
 
@@ -215,4 +220,13 @@ function samePageLinks(): void {
   };
 
   go(document.querySelector<HTMLAnchorElement>('.wordmark'), () => 0, window.location.pathname);
+
+  // The name, on the start page itself: the film starts again from its beginning.
+  const wordmark = document.querySelector<HTMLAnchorElement>('.wordmark');
+  const video = document.querySelector<HTMLVideoElement>('.wc-film-video');
+  wordmark?.addEventListener('click', (event) => {
+    if (!video || !isPlainClick(event) || wordmark.pathname !== window.location.pathname || phone.matches) return;
+    video.currentTime = 0;
+    if (video.paused && !reduceMotion.matches) void video.play().catch(() => {});
+  });
 }

@@ -1,6 +1,8 @@
 import { cssMs, isPlainClick, phone, reduceMotion, targetElement } from './env.ts';
 import { nextHue } from './hues.ts';
 import { replayRise, rises } from './rise.ts';
+import { clearCurrent, makeCurrent } from './current.ts';
+import { glide } from './glide.ts';
 
 /** Moving between pages, and the loading screen that precedes the first one. */
 export const OUT_MS = 420;
@@ -36,12 +38,19 @@ export function initTransitions(): void {
    * as it was left.
    */
   const arrive = () => {
-    root.classList.remove('is-leaving', 'is-leaving-start', 'is-leaving-to-start');
-    document.querySelector('.top .is-chosen')?.classList.remove('is-chosen');
+    root.classList.remove('is-leaving', 'is-leaving-to-start');
     delete root.dataset.leaveMs;
     target = ''; gone = false; replace = false;
   };
-  window.addEventListener('pageshow', arrive);
+  window.addEventListener('pageshow', (event) => {
+    arrive();
+    // Back on the start page from the cache, with the film gone: put it back as it was.
+    if (event.persisted && root.classList.contains('is-leaving-start')) {
+      root.classList.remove('is-leaving-start');
+      clearCurrent();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  });
   window.addEventListener('popstate', arrive);
   arrive();
 
@@ -95,7 +104,8 @@ export function initTransitions(): void {
     target = url.href;
     replace = link.hasAttribute('data-replace');
     const start = fromStart(link) ? choose(link, url) : toStart(link, url) ? goBack(url) : 0;
-    root.classList.add('is-leaving');
+    // Off the start page the film slides away and leaves the paper; nothing fades over it.
+    if (!root.classList.contains('is-leaving-start')) root.classList.add('is-leaving');
     if (!first) return;   // already counting down; only the destination changed
 
     // Longer when the phone's menu is on its way out first (client/menu.ts): the next page waits
@@ -122,30 +132,25 @@ function fromStart(link: HTMLAnchorElement): boolean {
 }
 
 /**
- * Marks the choice and says how long the way out takes, in milliseconds: the
- * beats as the stylesheet sets them (THE WAY OUT OF THE START PAGE in
- * 00-base.css), so the timings live in one place.
+ * The way out of the start page: the chosen name becomes the page you are on and
+ * the page glides down as if the next page lay under the film, which slides up
+ * and uncovers the bar and the name's block as it goes (STARTING ON THE FILM in
+ * 00-base.css). Says how long it takes, in milliseconds.
  */
 function choose(link: HTMLAnchorElement, url: URL): number {
   const root = document.documentElement;
-  document.querySelector('.top .is-chosen')?.classList.remove('is-chosen');
   const n = nextHue();
-  if (n >= 0) link.style.setProperty('--bar-swatch', `var(--neg-${n})`);
-  // Restarted, for a second choice made while the first is still dropping.
-  void link.offsetWidth;
-  link.classList.add('is-chosen');
+  if (n >= 0) root.style.setProperty('--bar-swatch', `var(--neg-${n})`);
+  makeCurrent(link);
   root.classList.add('is-leaving-start');
   try {
     sessionStorage.setItem(HELD_KEY, JSON.stringify({ path: url.pathname, hue: n, at: Date.now() }));
   } catch { /* private window: the next page simply drops its own block */ }
 
-  // Until the drop and what follows it, or until the film has gone, if the film is set to go after
-  // the colour has dropped (a negative lead).
-  const drop = beats('--start-pause', '--start-climb', '--start-settle');
-  return Math.max(
-    drop + beats('--start-swatch', '--start-hold'),
-    drop - beats('--start-film-lead'),
-  );
+  const film = document.querySelector<HTMLElement>('.wc-film');
+  const ms = beats('--start-out');
+  glide(film ? film.offsetHeight : window.innerHeight, ms);
+  return ms + beats('--start-hold');
 }
 
 /** The sum of the stylesheet's beats named, in milliseconds. */

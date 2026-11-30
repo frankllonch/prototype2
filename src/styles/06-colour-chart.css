@@ -73,6 +73,25 @@
 .chart-statement p { margin: 0 0 1em; }
 .chart-statement p:last-child { margin-bottom: 0; }
 
+/* ----------------------------------------------------------- the fade-ins */
+
+/* Everything under the cost comes in out of a blur as it reaches the screen,
+   as About's record does (client/chart.ts). */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .chart-in {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(14px);
+    transition:
+      opacity 0.9s var(--ease) var(--pop-delay, 0s),
+      filter 0.9s var(--ease) var(--pop-delay, 0s),
+      transform 0.9s var(--ease) var(--pop-delay, 0s);
+  }
+  html.js .chart-in.is-in { opacity: 1; filter: none; transform: none; }
+  /* Out of sight is out of reach: a hidden control takes no click. */
+  html.js .chart-in:not(.is-in) { pointer-events: none; }
+}
+
 /* ------------------------------------------------------------- the ordering */
 
 /* The way to get one, and what it costs. */
