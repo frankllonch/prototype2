@@ -449,6 +449,17 @@ html:has(body.has-film) {
   overscroll-behavior-y: none;
 }
 
+/* Under the film, a screen of paper: the next page, as far as the way out
+   (client/transitions.ts) is concerned, which glides down onto it. The reader
+   cannot scroll there by hand. */
+.start-below { height: var(--film-h); }
+@media (min-width: 900px) {
+  html:has(body.has-film) { overflow: hidden; }
+}
+@media (max-width: 899px) {
+  .start-below { display: none; }
+}
+
 /* No scroll anchoring across the hand-over. */
 .has-film,
 .has-film main {

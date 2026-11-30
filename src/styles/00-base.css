@@ -625,9 +625,12 @@ html.wc-swatch-drop body.has-film .top [aria-current='page']:is(a, button) {
 }
 
 
-/* THE WAY OUT OF THE START PAGE — to any page but What's Color, by the bar
-   (client/transitions.ts, `fromStart`). */
+/* THE WAY OUT OF THE START PAGE — to any page, by the bar
+   (client/transitions.ts, `fromStart`): the page glides down by the film's
+   height over --start-out, so the film slides up and uncovers the bar and the
+   chosen name's block, then holds --start-hold before the next page. */
 :root {
+  --start-out: 1.3s;
   --start-film-lead: 0.03s;
   --start-film-out: 0.6s;
   --start-film-style: film-wipe;
@@ -645,16 +648,6 @@ html.wc-swatch-drop body.has-film .top [aria-current='page']:is(a, button) {
   --start-drop-at: calc(var(--start-climb-at) + var(--start-climb) + var(--start-settle));
   --start-film-at: calc(var(--start-drop-at) - var(--start-film-lead) - var(--start-film-out));
 }
-html.is-leaving-start body.has-film .top {
-  transform: translateY(calc((var(--film-bar) - var(--film-h)) / 2));
-  transition: transform var(--start-climb) var(--start-ease) var(--start-climb-at);
-}
-@media (prefers-reduced-motion: no-preference) {
-  html.is-leaving-start body.has-film .page-veil {
-    animation: film-fade var(--start-film-out) ease-in-out var(--start-film-at) both;
-    animation-name: var(--start-film-style);
-  }
-}
 /* The ways the film can go. */
 @keyframes film-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes film-cut { 0%, 99.9% { opacity: 0; } 100% { opacity: 1; } }
@@ -667,28 +660,6 @@ html.is-leaving-start body.has-film .top {
   60% { opacity: 0.35; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   to { opacity: 1; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
 }
-html.is-leaving-start .top a.is-chosen {
-  position: relative;
-  color: #000;
-  --roll-color: #000;
-  padding: var(--bar-rise) var(--bar-side) var(--bar-drop);
-  margin: calc(-1 * var(--bar-rise)) calc(-1 * var(--bar-side)) calc(-1 * var(--bar-drop));
-  animation: name-knock var(--knock-time) linear calc(var(--start-drop-at) + var(--knock-delay)) backwards;
-}
-html.is-leaving-start .top a.is-chosen::before {
-  content: '';
-  position: absolute;
-  inset: calc(-1 * var(--bar-reach)) 0 var(--bar-trim) 0;
-  z-index: -1;
-  background: var(--bar-swatch, var(--neg-0));
-  /* Held out of sight until it drops: waiting above the name, it would stand
-     over the bar's other words while the bar is still climbing. */
-  animation:
-    swatch-drop var(--start-swatch) var(--ease) var(--start-drop-at) both,
-    swatch-wait 0s linear var(--start-drop-at) both;
-}
-@keyframes swatch-wait { from { visibility: hidden; } to { visibility: visible; } }
-
 /* Back to the start page (client/transitions.ts, `toStart`). */
 @media (prefers-reduced-motion: no-preference) {
   /* `start-arrived` once it has run (client/transitions.ts): the arrival class

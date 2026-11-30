@@ -137,6 +137,11 @@ export function initFilm(): void {
   const film = document.querySelector<HTMLElement>('.wc-film');
   if (!film) return;
 
+  // The page under the film is only ever reached by the way out (client/transitions.ts): coming
+  // back, the start page opens on the film again rather than where the browser left it.
+  history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+
   liftToEdge();
   startFilm();
 

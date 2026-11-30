@@ -181,6 +181,7 @@ export function startPage(): Html {
     children: html`
       <h1 class="sr-only">Claudia Valsells</h1>
       ${whatsColorFilm()}
+      <div class="start-below" aria-hidden="true"></div>
     `,
   });
 }
