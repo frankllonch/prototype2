@@ -404,10 +404,28 @@
   to { transform: translateY(calc(0.15 * var(--film-h))); }
 }
 
-/* What's Color?'s own page: the note's first line on the line where Exhibitions,
-   Commissioned and the Color Chart begin. */
+/* What's Color?'s own page: the note alone on the first screen, centred, with
+   the cue under it; the names come up from below as the page is scrolled. */
 @media (min-width: 900px) {
-  .wc-page { padding-top: calc(max(calc(var(--bar) + 2rem), 20.745vw) + 0.78125vw); }
+  .wc-page { padding-top: 0; }
+  .wc-page .wc-note {
+    display: grid;
+    align-content: center;
+    min-height: 100vh;
+    margin-bottom: var(--wc-names-gap, 0px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+    .wc-page .wc-group {
+      animation: wc-names-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes wc-names-up {
+  from { opacity: 0; transform: translateY(var(--wc-names-rise, 12vh)); }
 }
 
 /* Someone who has asked for less motion gets the opening frame as a still. */

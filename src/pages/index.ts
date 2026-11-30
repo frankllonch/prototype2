@@ -192,6 +192,8 @@ export function whatsColorPage(): Html {
     description:
       'What’s Color? — Claudia Valsells assigns a colour to people she admires and asks them what colour means to them.',
     path: '/whats-color/',
+    // The note fills the first screen; the names are under it.
+    cue: 'ink',
     children: html`
       <h1 class="sr-only">What’s Color?</h1>
       ${whatsColorOpening(EDITIONS)}
