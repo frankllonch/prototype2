@@ -170,24 +170,30 @@ export function exhibitionsPage(items: readonly Exhibition[], commissioned: read
   });
 }
 
-/** What's Color?, and the first thing the site shows. */
-export function whatsColorPage(): Html {
+/** The first thing the site shows: the film, with the bar across its middle. */
+export function startPage(): Html {
   return layout({
     title: 'Claudia Valsells',
+    description: TAGLINE,
+    path: '/',
+    bodyClass: 'has-film',
+    foot: false,
+    children: html`
+      <h1 class="sr-only">Claudia Valsells</h1>
+      ${whatsColorFilm()}
+    `,
+  });
+}
+
+/** What's Color?: the note, everyone who has answered by edition, and the three editions' writing. */
+export function whatsColorPage(): Html {
+  return layout({
+    title: 'What’s Color?',
     description:
       'What’s Color? — Claudia Valsells assigns a colour to people she admires and asks them what colour means to them.',
-    path: '/',
-    /*
-     * The film changes how the chrome behaves: the bar begins across the middle
-     * of it and rises to the top as you scroll, rather than being fixed there
-     * from the start.
-     */
-    bodyClass: 'has-film',
-    // Drawn as the inverse of the film it crosses, as the bar's type is.
-    cue: 'negative',
+    path: '/whats-color/',
     children: html`
       <h1 class="sr-only">What’s Color?</h1>
-      ${whatsColorFilm()}
       ${whatsColorOpening(EDITIONS)}
     `,
   });
@@ -237,7 +243,7 @@ export function colourChartPage(): Html {
 /** The first year whose cut-outs lean towards the pointer; earlier ones lie flat. */
 const TILT_FROM = 2021;
 
-function plateStage(work: Project, name: string, under: Html = html``): Html {
+function plateStage(work: Project, name: string): Html {
   const cover = work.cover;
   if (!cover) return html``;
 
@@ -275,7 +281,6 @@ function plateStage(work: Project, name: string, under: Html = html``): Html {
             >${responsiveImage({ image: v.image, sizes: '(max-width: 899px) 5rem, 6vw', priority: true, alt: '' })}</button>`))}
           </div>`
         : ''}
-      ${under}
     </div>
   </div>`;
 }
@@ -286,7 +291,7 @@ function plateStage(work: Project, name: string, under: Html = html``): Html {
  * painting's middle.
  */
 export function artworkDetailPage(
-  work: Project, previous?: Project, next?: Project, place?: { index: number; total: number },
+  work: Project, previous?: Project, next?: Project,
   around: readonly Project[] = [],
 ): Html {
   const name = workTitle(work);
@@ -310,7 +315,7 @@ export function artworkDetailPage(
         : ''}
       <a class="detail-back detail-section" href="${withBase('/artwork/')}">Artwork</a>
       <a class="detail-back detail-close" href="${withBase('/artwork/')}" aria-label="Close, back to the gallery">Close</a>
-      ${plateStage(work, name, place ? html`<p class="detail-index"><b>${String(place.index)}</b> of ${String(place.total)}</p>` : html``)}
+      ${plateStage(work, name)}
       <div class="detail-caption">
         <div class="detail-head">
           <h1 class="detail-title">${name}${collection ? `, ${collection}` : ''}</h1>

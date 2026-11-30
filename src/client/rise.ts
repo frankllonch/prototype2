@@ -1,7 +1,7 @@
 import { reduceMotion } from './env.ts';
 
 /** The content rising, again (THE CONTENT RISING in 00-base.css). */
-export const RISING = '.xlist';
+export const RISING = '.xlist, .wc-page, .chart';
 
 export function replayRise(): void {
   if (reduceMotion.matches) return;

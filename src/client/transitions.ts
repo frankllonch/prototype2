@@ -41,14 +41,7 @@ export function initTransitions(): void {
     delete root.dataset.leaveMs;
     target = ''; gone = false; replace = false;
   };
-  window.addEventListener('pageshow', (event) => {
-    arrive();
-    /* Back on What's Color from the back/forward cache, below the film. */
-    if (event.persisted && document.body.classList.contains('has-film')) {
-      root.classList.add('wc-swatch-drop');
-      window.setTimeout(() => root.classList.remove('wc-swatch-drop'), 600);
-    }
-  });
+  window.addEventListener('pageshow', arrive);
   window.addEventListener('popstate', arrive);
   arrive();
 

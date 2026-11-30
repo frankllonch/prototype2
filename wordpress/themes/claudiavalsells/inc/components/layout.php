@@ -12,8 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 function cv_menu(): array {
 	return [
 		[ 'label' => 'Exhibitions', 'path' => '/exhibitions/', 'phone' => 1 ],
-		[ 'label' => 'Commissioned', 'path' => '/commissioned/', 'phone' => 2 ],
-		[ 'label' => 'Artwork', 'path' => '/artwork/', 'phone' => 3 ],
+		[ 'label' => 'Artwork', 'path' => '/artwork/', 'phone' => 2 ],
+		[ 'label' => 'Commissioned', 'path' => '/commissioned/', 'phone' => 3 ],
 		[ 'label' => 'Color Chart', 'path' => '/color-chart/', 'phone' => 4 ],
 		[ 'label' => 'About', 'path' => '/about/', 'panel' => 'about', 'phone' => 5 ],
 	];

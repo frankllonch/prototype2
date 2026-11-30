@@ -27,7 +27,6 @@ import { initBook } from './book.ts';
 import { initWcFocus } from './focus.ts';
 import { initWcTexts } from './texts.ts';
 import { initGlide } from './glide.ts';
-import { initWrite } from './write.ts';
 import { initMenu } from './menu.ts';
 import { initReveal } from './reveal.ts';
 import { initLocate } from './locate.ts';
@@ -67,7 +66,6 @@ const modules: readonly (() => void)[] = [
   initWcFocus,
   initWcTexts,
   initGlide,
-  initWrite,
   initReveal,
   initLocate,
 ];

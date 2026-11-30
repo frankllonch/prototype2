@@ -127,7 +127,6 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
     --under-gap: calc(45.5 * var(--p));
     --thumb-h: calc(39.5 * var(--p));
     --thumb-gap: calc(7.5 * var(--p));
-    --work-count: calc(48.5 * var(--p));
     --work-foot: calc(60 * var(--p));
     --work-ghost: 0.05;
     /* Read by client/views.ts: the sheet's own width less the two margins, and
@@ -202,13 +201,6 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
   .detail-thumb.is-shown,
   .detail-thumb:not(.is-shown):hover,
   .detail-thumb:not(.is-shown):focus-visible { opacity: 1; }
-  .detail-index,
-  .detail-index:first-child {
-    margin: var(--work-count) 0 0;
-    font-size: inherit;
-    line-height: inherit;
-  }
-  .detail-index:first-child { margin-top: calc(var(--work-count) - var(--under-gap)); }
 
   /* Out of sight, not out of the page — and only once the script that closes on
      a touch of the ground and pages on a swipe is there to stand in for them. */
@@ -266,15 +258,6 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
   .detail-stage { order: 1; margin-top: 0; }
   .detail-caption { order: 2; margin-top: var(--work-plate); }
   .detail-plate img { max-height: var(--plate-max); width: auto; }
-
-  .detail .detail-index,
-  .detail .detail-index:first-child {
-    position: fixed;
-    left: 0; right: 0;
-    bottom: calc(var(--work-foot) + env(safe-area-inset-bottom, 0px));
-    margin: 0;
-    text-align: center;
-  }
 
   /* Close, as every sheet has it: top left, on the line of the three bars. */
   html.js .detail-back.detail-close {

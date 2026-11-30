@@ -5,8 +5,6 @@ const STAGGER_MS = 260;
 
 /** What's Color? */
 const BLOCKS = [
-  // What's Color? on the start page
-  '.wc-rise .wc-numeral', '.wc-rise .wc-names', '.wc-text-head', '.wc-text p:not(.wc-text-head)',
   // an edition's own page
   '.wc-edition > .wc-numeral', '.wc-edition > .wc-names', '.wc-book', '.wc-say',
   '.wc-cell-name', '.wc-cell-meta', '.wc-cell-text > *', '.wc-back', '.wc-foot',

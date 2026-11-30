@@ -1,6 +1,5 @@
 import { isPlainClick, phone, reduceMotion } from './env.ts';
 import { glide } from './glide.ts';
-import { writtenPoint } from './write.ts';
 
 /** Starts the film, and copes with the browser refusing autoplay. */
 function startFilm(): void {
@@ -40,7 +39,7 @@ function startFilm(): void {
     if (!away) void ask();
   };
 
-  /* Stopped once the reader has scrolled down to What's Color? */
+  /* Stopped when the film is out of sight. */
   let away = false;
   const film = video.closest<HTMLElement>('.wc-film') ?? video;
   new IntersectionObserver(
@@ -198,10 +197,8 @@ export function initFilm(): void {
   samePageLinks();
 }
 
-/** The two links in the bar that point at this page, when you are already on it. */
+/** The name in the bar, when you are already on the start page. */
 function samePageLinks(): void {
-  const names = document.getElementById('whats-color');
-
   const go = (link: HTMLAnchorElement | null, to: () => number, href: string) => {
     if (!link) return;
     link.addEventListener('click', (event) => {
@@ -218,13 +215,4 @@ function samePageLinks(): void {
   };
 
   go(document.querySelector<HTMLAnchorElement>('.wordmark'), () => 0, window.location.pathname);
-  if (names) {
-    go(
-      document.querySelector<HTMLAnchorElement>('.top-soon'),
-      // Through the writing, not past it: while the note writes itself on scroll, the travel runs
-      // the whole sentence and stops where it stands written, with the names still below.
-      () => writtenPoint() ?? names.getBoundingClientRect().top + window.scrollY,
-      '#whats-color',
-    );
-  }
 }

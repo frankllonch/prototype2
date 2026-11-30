@@ -11,7 +11,7 @@ import { singleQuotes } from './content/quotes.ts';
 import { ENDPOINT as INQUIRIES } from './content/inquiries.ts';
 import {
   artworkDetailPage, artworkPage, commissionedPage, colourChartPage, exhibitionsPage,
-  whatsColorPage, whatsColorEditionPage,
+  startPage, whatsColorPage, whatsColorEditionPage,
 } from './pages/index.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -55,8 +55,8 @@ async function main() {
   }
   await buildSiteAssets();
 
-  // What's Color?
-  await writePage('', whatsColorPage());
+  await writePage('', startPage());
+  await writePage('whats-color', whatsColorPage());
   await writePage('artwork', artworkPage(works, yearColours));
   for (const edition of EDITIONS) {
     await writePage(`whats-color/${edition.numeral.toLowerCase()}`, whatsColorEditionPage(edition));
@@ -73,7 +73,7 @@ async function main() {
     const at = wall.indexOf(work);
     const from = Math.max(0, Math.min(Math.floor(at / 2) * 2 - 4, wall.length - AROUND));
     const around = at < 0 ? [] : wall.slice(from, from + AROUND);
-    await writePage(`artwork/${work.slug}`, artworkDetailPage(work, works[i - 1], works[i + 1], { index: i + 1, total: works.length }, around));
+    await writePage(`artwork/${work.slug}`, artworkDetailPage(work, works[i - 1], works[i + 1], around));
   }
 
   const wc = EDITIONS.map((e) => `${e.numeral}:${e.participants.length}`).join(' ');
