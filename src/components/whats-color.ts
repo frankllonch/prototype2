@@ -123,7 +123,7 @@ function note(text: string): Html {
     >${parts?.[1] ?? ''}${joined ? '\u00a0' : ''}</mark>${parts?.[2] ?? ''}`;
   };
   return html`<section class="wc-note">
-    <div class="wc-lead-block">
+    <div class="wc-note-pin"><div class="wc-lead-block">
       ${join(
         paragraphs.map(
           (ws, p) => html`<p class="wc-lead${p > 0 && p === paragraphs.length - 1 ? ' wc-lead-call' : ''}">${join(
@@ -138,7 +138,7 @@ function note(text: string): Html {
           )}</p>`,
         ),
       )}
-    </div>
+    </div></div>
   </section>`;
 }
 

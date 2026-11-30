@@ -406,13 +406,25 @@
 
 /* What's Color?'s own page: the note alone on the first screen, centred, with
    the cue under it; the names come up from below as the page is scrolled. */
+/* The note holds still at the centre (sticky in a section --wc-note-run taller
+   than the screen) while the names come up under it, and stops them at half the
+   room they would have had with the note alone on the screen: the section is
+   pulled up over the names by a quarter of a screen less a quarter of the note's
+   own height (--wc-note-h, measured by client/reveal.ts). Then all go on
+   together. */
 @media (min-width: 900px) {
   .wc-page { padding-top: 0; }
   .wc-page .wc-note {
+    height: calc(100vh + var(--wc-note-run, 50vh));
+    margin-bottom: calc(var(--wc-note-h, 10vh) / 4 - 25vh);
+  }
+  .wc-page .wc-note-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
     display: grid;
     align-content: center;
-    min-height: 100vh;
-    margin-bottom: var(--wc-names-gap, 0px);
+    pointer-events: none;
   }
 }
 @supports (animation-timeline: view()) {

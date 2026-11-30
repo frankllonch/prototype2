@@ -12,7 +12,18 @@ const BLOCKS = [
   '.wc-cell-name', '.wc-cell-meta', '.wc-cell-text > *', '.wc-back', '.wc-foot',
 ].join(', ');
 
+/** The note's height, for the gap the names stop at under it (04-whats-color.css). */
+function measureNote(): void {
+  const page = document.querySelector<HTMLElement>('.wc-page');
+  const block = page?.querySelector<HTMLElement>('.wc-note .wc-lead-block');
+  if (!page || !block) return;
+  const set = () => page.style.setProperty('--wc-note-h', `${block.offsetHeight}px`);
+  new ResizeObserver(set).observe(block);
+  set();
+}
+
 export function initReveal(): void {
+  measureNote();
   if (!phone.matches || reduceMotion.matches || !('IntersectionObserver' in window)) return;
   const blocks = [...document.querySelectorAll<HTMLElement>(BLOCKS)];
   if (!blocks.length) return;

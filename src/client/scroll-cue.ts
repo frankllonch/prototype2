@@ -18,8 +18,8 @@ export function initScrollCue(): void {
       window.innerHeight * 0.1,
     );
   }
-  // What's Color?: the names under the note.
-  const names = document.querySelector<HTMLElement>('.wc-page .wc-group');
+  // What's Color?: the end of the note's hold, where the names have come up under it.
+  const note = document.querySelector<HTMLElement>('.wc-page .wc-note');
 
   /*
    * The gallery's opening is one long "keep going" too: the cue asks until the
@@ -52,8 +52,7 @@ export function initScrollCue(): void {
     const h = window.innerHeight;
     const stops: number[] = [];
     if (document.querySelector('[data-hero]')) stops.push(gridAt());
-    // The note still standing at the top, the names coming up under it.
-    if (names) stops.push(topOf(names) - h * 0.7);
+    if (note) stops.push(topOf(note) + note.offsetHeight - h);
     const next = stops.find((at) => at > y + h * 0.05);
     if (next !== undefined) glide(next);
     else glide(y + h * 0.9);
