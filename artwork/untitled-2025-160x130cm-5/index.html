@@ -9,14 +9,8 @@
 <link rel="stylesheet" href="/prototype2/site.css" />
 <link rel="modulepreload" href="/prototype2/js/index.js" />
 <script>document.documentElement.classList.add('js');
-try { var nav = performance.getEntriesByType('navigation')[0];
-  if (location.hash === '#whats-color' && (!nav || nav.type === 'navigate')
-    && !matchMedia('(prefers-reduced-motion: reduce)').matches
-    && !matchMedia('(max-width: 899px)').matches) {
-    document.documentElement.classList.add('wc-arriving', 'wc-swatch-drop');
-    setTimeout(function () { document.documentElement.classList.remove('wc-arriving') }, 1500);
-    setTimeout(function () { document.documentElement.classList.remove('wc-swatch-drop') }, 700);
-  } } catch (e) {}
+try { if (location.hash === '#whats-color' && document.documentElement.hasAttribute('data-start'))
+    location.replace(location.pathname.replace(/\/?$/, '/') + 'whats-color/') } catch (e) {}
 try { if (/^#wc-/.test(location.hash)) {
     document.documentElement.classList.add('wc-landing');
     setTimeout(function () { document.documentElement.classList.remove('wc-landing') }, 1200);
@@ -48,7 +42,7 @@ setTimeout(function () { var root = document.documentElement;
 <button type="button" class="menu-toggle" data-menu-toggle aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="menu-line"></span><span class="menu-line"></span><span class="menu-line"></span></button>
   <header class="top" id="site-menu">
     <a class="wordmark" href="/prototype2/" data-roll><span class="roll-word" aria-hidden="true" style="--n: 15"><span class="scram" data-ch="C" style="--i: 0">C</span><span class="scram" data-ch="L" style="--i: 1">L</span><span class="scram" data-ch="A" style="--i: 2">A</span><span class="scram" data-ch="U" style="--i: 3">U</span><span class="scram" data-ch="D" style="--i: 4">D</span><span class="scram" data-ch="I" style="--i: 5">I</span><span class="scram" data-ch="A" style="--i: 6">A</span> <span class="scram" data-ch="V" style="--i: 7">V</span><span class="scram" data-ch="A" style="--i: 8">A</span><span class="scram" data-ch="L" style="--i: 9">L</span><span class="scram" data-ch="S" style="--i: 10">S</span><span class="scram" data-ch="E" style="--i: 11">E</span><span class="scram" data-ch="L" style="--i: 12">L</span><span class="scram" data-ch="L" style="--i: 13">L</span><span class="scram" data-ch="S" style="--i: 14">S</span></span><span class="roll-text">CLAUDIA VALSELLS</span></a>
-    <a class="top-soon" href="/prototype2/#whats-color"  data-roll><span class="roll-word" aria-hidden="true" style="--n: 12"><span class="scram" data-ch="W" style="--i: 0">W</span><span class="scram" data-ch="h" style="--i: 1">h</span><span class="scram" data-ch="a" style="--i: 2">a</span><span class="scram" data-ch="t" style="--i: 3">t</span><span class="scram" data-ch="’" style="--i: 4">’</span><span class="scram" data-ch="s" style="--i: 5">s</span> <span class="scram" data-ch="C" style="--i: 6">C</span><span class="scram" data-ch="o" style="--i: 7">o</span><span class="scram" data-ch="l" style="--i: 8">l</span><span class="scram" data-ch="o" style="--i: 9">o</span><span class="scram" data-ch="r" style="--i: 10">r</span><span class="scram" data-ch="?" style="--i: 11">?</span></span><span class="roll-text">What’s Color?</span></a>
+    <a class="top-soon" href="/prototype2/whats-color/"  data-roll><span class="roll-word" aria-hidden="true" style="--n: 12"><span class="scram" data-ch="W" style="--i: 0">W</span><span class="scram" data-ch="h" style="--i: 1">h</span><span class="scram" data-ch="a" style="--i: 2">a</span><span class="scram" data-ch="t" style="--i: 3">t</span><span class="scram" data-ch="’" style="--i: 4">’</span><span class="scram" data-ch="s" style="--i: 5">s</span> <span class="scram" data-ch="C" style="--i: 6">C</span><span class="scram" data-ch="o" style="--i: 7">o</span><span class="scram" data-ch="l" style="--i: 8">l</span><span class="scram" data-ch="o" style="--i: 9">o</span><span class="scram" data-ch="r" style="--i: 10">r</span><span class="scram" data-ch="?" style="--i: 11">?</span></span><span class="roll-text">What’s Color?</span></a>
     <nav class="menu" aria-label="Primary">
       <a
             href="/prototype2/exhibitions/"
@@ -57,18 +51,18 @@ setTimeout(function () { var root = document.documentElement;
             style="--menu-phone: 1"
             data-roll
           ><span class="roll-word" aria-hidden="true" style="--n: 11"><span class="scram" data-ch="E" style="--i: 0">E</span><span class="scram" data-ch="x" style="--i: 1">x</span><span class="scram" data-ch="h" style="--i: 2">h</span><span class="scram" data-ch="i" style="--i: 3">i</span><span class="scram" data-ch="b" style="--i: 4">b</span><span class="scram" data-ch="i" style="--i: 5">i</span><span class="scram" data-ch="t" style="--i: 6">t</span><span class="scram" data-ch="i" style="--i: 7">i</span><span class="scram" data-ch="o" style="--i: 8">o</span><span class="scram" data-ch="n" style="--i: 9">n</span><span class="scram" data-ch="s" style="--i: 10">s</span></span><span class="roll-text">Exhibitions</span></a><a
-            href="/prototype2/commissioned/"
-            
-            
-            style="--menu-phone: 2"
-            data-roll
-          ><span class="roll-word" aria-hidden="true" style="--n: 12"><span class="scram" data-ch="C" style="--i: 0">C</span><span class="scram" data-ch="o" style="--i: 1">o</span><span class="scram" data-ch="m" style="--i: 2">m</span><span class="scram" data-ch="m" style="--i: 3">m</span><span class="scram" data-ch="i" style="--i: 4">i</span><span class="scram" data-ch="s" style="--i: 5">s</span><span class="scram" data-ch="s" style="--i: 6">s</span><span class="scram" data-ch="i" style="--i: 7">i</span><span class="scram" data-ch="o" style="--i: 8">o</span><span class="scram" data-ch="n" style="--i: 9">n</span><span class="scram" data-ch="e" style="--i: 10">e</span><span class="scram" data-ch="d" style="--i: 11">d</span></span><span class="roll-text">Commissioned</span></a><a
             href="/prototype2/artwork/"
             
             aria-current="page"
-            style="--menu-phone: 3"
+            style="--menu-phone: 2"
             data-roll
           ><span class="roll-word" aria-hidden="true" style="--n: 7"><span class="scram" data-ch="A" style="--i: 0">A</span><span class="scram" data-ch="r" style="--i: 1">r</span><span class="scram" data-ch="t" style="--i: 2">t</span><span class="scram" data-ch="w" style="--i: 3">w</span><span class="scram" data-ch="o" style="--i: 4">o</span><span class="scram" data-ch="r" style="--i: 5">r</span><span class="scram" data-ch="k" style="--i: 6">k</span></span><span class="roll-text">Artwork</span></a><a
+            href="/prototype2/commissioned/"
+            
+            
+            style="--menu-phone: 3"
+            data-roll
+          ><span class="roll-word" aria-hidden="true" style="--n: 12"><span class="scram" data-ch="C" style="--i: 0">C</span><span class="scram" data-ch="o" style="--i: 1">o</span><span class="scram" data-ch="m" style="--i: 2">m</span><span class="scram" data-ch="m" style="--i: 3">m</span><span class="scram" data-ch="i" style="--i: 4">i</span><span class="scram" data-ch="s" style="--i: 5">s</span><span class="scram" data-ch="s" style="--i: 6">s</span><span class="scram" data-ch="i" style="--i: 7">i</span><span class="scram" data-ch="o" style="--i: 8">o</span><span class="scram" data-ch="n" style="--i: 9">n</span><span class="scram" data-ch="e" style="--i: 10">e</span><span class="scram" data-ch="d" style="--i: 11">d</span></span><span class="roll-text">Commissioned</span></a><a
             href="/prototype2/color-chart/"
             
             
@@ -306,7 +300,6 @@ setTimeout(function () { var root = document.documentElement;
       />
     </picture></button>
           </div>
-      <p class="detail-index"><b>51</b> of 181</p>
     </div>
   </div>
       <div class="detail-caption">

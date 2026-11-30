@@ -4,19 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Claudia Valsells</title>
-<meta name="description" content="What’s Color? — Claudia Valsells assigns a colour to people she admires and asks them what colour means to them." />
+<meta name="description" content="Claudia Valsells — an artist working with colour as material, language and subject." />
 <link rel="preload" href="/prototype2/fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/prototype2/site.css" />
 <link rel="modulepreload" href="/prototype2/js/index.js" />
 <script>document.documentElement.classList.add('js');
-try { var nav = performance.getEntriesByType('navigation')[0];
-  if (location.hash === '#whats-color' && (!nav || nav.type === 'navigate')
-    && !matchMedia('(prefers-reduced-motion: reduce)').matches
-    && !matchMedia('(max-width: 899px)').matches) {
-    document.documentElement.classList.add('wc-arriving', 'wc-swatch-drop');
-    setTimeout(function () { document.documentElement.classList.remove('wc-arriving') }, 1500);
-    setTimeout(function () { document.documentElement.classList.remove('wc-swatch-drop') }, 700);
-  } } catch (e) {}
+try { if (location.hash === '#whats-color' && document.documentElement.hasAttribute('data-start'))
+    location.replace(location.pathname.replace(/\/?$/, '/') + 'whats-color/') } catch (e) {}
 try { if (/^#wc-/.test(location.hash)) {
     document.documentElement.classList.add('wc-landing');
     setTimeout(function () { document.documentElement.classList.remove('wc-landing') }, 1200);
@@ -48,7 +42,7 @@ setTimeout(function () { var root = document.documentElement;
 <button type="button" class="menu-toggle" data-menu-toggle aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="menu-line"></span><span class="menu-line"></span><span class="menu-line"></span></button>
   <header class="top" id="site-menu">
     <a class="wordmark" href="/prototype2/" data-roll><span class="roll-word" aria-hidden="true" style="--n: 15"><span class="scram" data-ch="C" style="--i: 0">C</span><span class="scram" data-ch="L" style="--i: 1">L</span><span class="scram" data-ch="A" style="--i: 2">A</span><span class="scram" data-ch="U" style="--i: 3">U</span><span class="scram" data-ch="D" style="--i: 4">D</span><span class="scram" data-ch="I" style="--i: 5">I</span><span class="scram" data-ch="A" style="--i: 6">A</span> <span class="scram" data-ch="V" style="--i: 7">V</span><span class="scram" data-ch="A" style="--i: 8">A</span><span class="scram" data-ch="L" style="--i: 9">L</span><span class="scram" data-ch="S" style="--i: 10">S</span><span class="scram" data-ch="E" style="--i: 11">E</span><span class="scram" data-ch="L" style="--i: 12">L</span><span class="scram" data-ch="L" style="--i: 13">L</span><span class="scram" data-ch="S" style="--i: 14">S</span></span><span class="roll-text">CLAUDIA VALSELLS</span></a>
-    <a class="top-soon" href="/prototype2/#whats-color" aria-current="page" data-roll><span class="roll-word" aria-hidden="true" style="--n: 12"><span class="scram" data-ch="W" style="--i: 0">W</span><span class="scram" data-ch="h" style="--i: 1">h</span><span class="scram" data-ch="a" style="--i: 2">a</span><span class="scram" data-ch="t" style="--i: 3">t</span><span class="scram" data-ch="’" style="--i: 4">’</span><span class="scram" data-ch="s" style="--i: 5">s</span> <span class="scram" data-ch="C" style="--i: 6">C</span><span class="scram" data-ch="o" style="--i: 7">o</span><span class="scram" data-ch="l" style="--i: 8">l</span><span class="scram" data-ch="o" style="--i: 9">o</span><span class="scram" data-ch="r" style="--i: 10">r</span><span class="scram" data-ch="?" style="--i: 11">?</span></span><span class="roll-text">What’s Color?</span></a>
+    <a class="top-soon" href="/prototype2/whats-color/"  data-roll><span class="roll-word" aria-hidden="true" style="--n: 12"><span class="scram" data-ch="W" style="--i: 0">W</span><span class="scram" data-ch="h" style="--i: 1">h</span><span class="scram" data-ch="a" style="--i: 2">a</span><span class="scram" data-ch="t" style="--i: 3">t</span><span class="scram" data-ch="’" style="--i: 4">’</span><span class="scram" data-ch="s" style="--i: 5">s</span> <span class="scram" data-ch="C" style="--i: 6">C</span><span class="scram" data-ch="o" style="--i: 7">o</span><span class="scram" data-ch="l" style="--i: 8">l</span><span class="scram" data-ch="o" style="--i: 9">o</span><span class="scram" data-ch="r" style="--i: 10">r</span><span class="scram" data-ch="?" style="--i: 11">?</span></span><span class="roll-text">What’s Color?</span></a>
     <nav class="menu" aria-label="Primary">
       <a
             href="/prototype2/exhibitions/"
@@ -57,18 +51,18 @@ setTimeout(function () { var root = document.documentElement;
             style="--menu-phone: 1"
             data-roll
           ><span class="roll-word" aria-hidden="true" style="--n: 11"><span class="scram" data-ch="E" style="--i: 0">E</span><span class="scram" data-ch="x" style="--i: 1">x</span><span class="scram" data-ch="h" style="--i: 2">h</span><span class="scram" data-ch="i" style="--i: 3">i</span><span class="scram" data-ch="b" style="--i: 4">b</span><span class="scram" data-ch="i" style="--i: 5">i</span><span class="scram" data-ch="t" style="--i: 6">t</span><span class="scram" data-ch="i" style="--i: 7">i</span><span class="scram" data-ch="o" style="--i: 8">o</span><span class="scram" data-ch="n" style="--i: 9">n</span><span class="scram" data-ch="s" style="--i: 10">s</span></span><span class="roll-text">Exhibitions</span></a><a
-            href="/prototype2/commissioned/"
+            href="/prototype2/artwork/"
             
             
             style="--menu-phone: 2"
             data-roll
-          ><span class="roll-word" aria-hidden="true" style="--n: 12"><span class="scram" data-ch="C" style="--i: 0">C</span><span class="scram" data-ch="o" style="--i: 1">o</span><span class="scram" data-ch="m" style="--i: 2">m</span><span class="scram" data-ch="m" style="--i: 3">m</span><span class="scram" data-ch="i" style="--i: 4">i</span><span class="scram" data-ch="s" style="--i: 5">s</span><span class="scram" data-ch="s" style="--i: 6">s</span><span class="scram" data-ch="i" style="--i: 7">i</span><span class="scram" data-ch="o" style="--i: 8">o</span><span class="scram" data-ch="n" style="--i: 9">n</span><span class="scram" data-ch="e" style="--i: 10">e</span><span class="scram" data-ch="d" style="--i: 11">d</span></span><span class="roll-text">Commissioned</span></a><a
-            href="/prototype2/artwork/"
+          ><span class="roll-word" aria-hidden="true" style="--n: 7"><span class="scram" data-ch="A" style="--i: 0">A</span><span class="scram" data-ch="r" style="--i: 1">r</span><span class="scram" data-ch="t" style="--i: 2">t</span><span class="scram" data-ch="w" style="--i: 3">w</span><span class="scram" data-ch="o" style="--i: 4">o</span><span class="scram" data-ch="r" style="--i: 5">r</span><span class="scram" data-ch="k" style="--i: 6">k</span></span><span class="roll-text">Artwork</span></a><a
+            href="/prototype2/commissioned/"
             
             
             style="--menu-phone: 3"
             data-roll
-          ><span class="roll-word" aria-hidden="true" style="--n: 7"><span class="scram" data-ch="A" style="--i: 0">A</span><span class="scram" data-ch="r" style="--i: 1">r</span><span class="scram" data-ch="t" style="--i: 2">t</span><span class="scram" data-ch="w" style="--i: 3">w</span><span class="scram" data-ch="o" style="--i: 4">o</span><span class="scram" data-ch="r" style="--i: 5">r</span><span class="scram" data-ch="k" style="--i: 6">k</span></span><span class="roll-text">Artwork</span></a><a
+          ><span class="roll-word" aria-hidden="true" style="--n: 12"><span class="scram" data-ch="C" style="--i: 0">C</span><span class="scram" data-ch="o" style="--i: 1">o</span><span class="scram" data-ch="m" style="--i: 2">m</span><span class="scram" data-ch="m" style="--i: 3">m</span><span class="scram" data-ch="i" style="--i: 4">i</span><span class="scram" data-ch="s" style="--i: 5">s</span><span class="scram" data-ch="s" style="--i: 6">s</span><span class="scram" data-ch="i" style="--i: 7">i</span><span class="scram" data-ch="o" style="--i: 8">o</span><span class="scram" data-ch="n" style="--i: 9">n</span><span class="scram" data-ch="e" style="--i: 10">e</span><span class="scram" data-ch="d" style="--i: 11">d</span></span><span class="roll-text">Commissioned</span></a><a
             href="/prototype2/color-chart/"
             
             
@@ -85,7 +79,7 @@ setTimeout(function () { var root = document.documentElement;
   </header>
 
 <main id="main">
-      <h1 class="sr-only">What’s Color?</h1>
+      <h1 class="sr-only">Claudia Valsells</h1>
       <section
     class="wc-film"
     style="--film-poster: url('/prototype2/video/whats-color-poster.jpg')"
@@ -118,362 +112,12 @@ setTimeout(function () { var root = document.documentElement;
     </button>
     <noscript><style>.wc-film-video::-webkit-media-controls { display: none !important; }</style></noscript>
   </section>
-      <div class="wc" id="whats-color">
-    <!--
-      The title the film gives way to. Decorative and hidden from the reading
-      order: the page already has its heading, and announcing the same words
-      twice would only make a screen reader say them twice.
-    -->
-    <!--
-      The whole opening — the name of the project and the note under it —
-      rides up from behind the film as one. Only the title is kept out of the
-      reading order: the page already carries its heading, and the note is
-      real text that has to be read.
-    -->
-    <section class="wc-write">
-    <div class="wc-write-pin">
-      <div class="wc-lead-block">
-        <p class="wc-lead"><span
-      class="wc-word"
-      style="animation-range: cover 29.41% cover 30.41%"
-    >I</span> <span
-      class="wc-word"
-      style="animation-range: cover 29.84% cover 30.84%"
-    >assign</span> <span
-      class="wc-word"
-      style="animation-range: cover 30.28% cover 31.27%"
-    >a</span> <span
-      class="wc-word"
-      style="animation-range: cover 30.71% cover 31.70%"
-    >color</span> <span
-      class="wc-word"
-      style="animation-range: cover 31.14% cover 32.13%"
-    >to</span> <span
-      class="wc-word"
-      style="animation-range: cover 31.57% cover 32.57%"
-    >people</span> <span
-      class="wc-word"
-      style="animation-range: cover 32.00% cover 33.00%"
-    >who</span> <span
-      class="wc-word"
-      style="animation-range: cover 32.44% cover 33.43%"
-    >inspire</span> <span
-      class="wc-word"
-      style="animation-range: cover 32.87% cover 33.86%"
-    >me</span> <span
-      class="wc-word"
-      style="animation-range: cover 33.30% cover 34.29%"
-    >—</span> <span
-      class="wc-word"
-      style="animation-range: cover 33.73% cover 34.73%"
-    >philosophers,</span> <span
-      class="wc-word"
-      style="animation-range: cover 34.16% cover 35.16%"
-    >historians,</span> <span
-      class="wc-word"
-      style="animation-range: cover 34.60% cover 35.59%"
-    >thinkers,</span> <span
-      class="wc-word"
-      style="animation-range: cover 35.03% cover 36.02%"
-    >writers,</span> <span
-      class="wc-word"
-      style="animation-range: cover 35.46% cover 36.45%"
-    >architects,</span> <span
-      class="wc-word"
-      style="animation-range: cover 35.89% cover 36.89%"
-    >photographers</span> <span
-      class="wc-word"
-      style="animation-range: cover 36.33% cover 37.32%"
-    >and</span> <span
-      class="wc-word"
-      style="animation-range: cover 36.76% cover 37.75%"
-    >other</span> <span
-      class="wc-word"
-      style="animation-range: cover 37.19% cover 38.18%"
-    >artists</span> <span
-      class="wc-word"
-      style="animation-range: cover 37.62% cover 38.62%"
-    >—</span> <span
-      class="wc-word"
-      style="animation-range: cover 38.05% cover 39.05%"
-    >and</span> <span
-      class="wc-word"
-      style="animation-range: cover 38.49% cover 39.48%"
-    >ask</span> <span
-      class="wc-word"
-      style="animation-range: cover 38.92% cover 39.91%"
-    >each</span> <span
-      class="wc-word"
-      style="animation-range: cover 39.35% cover 40.34%"
-    >of</span> <span
-      class="wc-word"
-      style="animation-range: cover 39.78% cover 40.78%"
-    >them</span> <span
-      class="wc-word"
-      style="animation-range: cover 40.21% cover 41.21%"
-    >a</span> <span
-      class="wc-word"
-      style="animation-range: cover 40.65% cover 41.64%"
-    >simple</span> <span
-      class="wc-word"
-      style="animation-range: cover 41.08% cover 43.07%"
-    >question:</span> <span
-      class="wc-word"
-      style="animation-range: cover 41.94% cover 44.92%"
-    ><mark
-          class="wc-ask wc-ask-start"
-        >WHAT’S </mark></span><span
-      class="wc-word"
-      style="animation-range: cover 43.24% cover 46.22%"
-    ><mark
-          class="wc-ask wc-ask-end"
-        >COLOR?</mark></span> <span
-      class="wc-word"
-      style="animation-range: cover 50.58% cover 51.58%"
-    >It</span> <span
-      class="wc-word"
-      style="animation-range: cover 51.02% cover 52.01%"
-    >has</span> <span
-      class="wc-word"
-      style="animation-range: cover 51.45% cover 52.44%"
-    >run</span> <span
-      class="wc-word"
-      style="animation-range: cover 51.88% cover 52.87%"
-    >three</span> <span
-      class="wc-word"
-      style="animation-range: cover 52.31% cover 53.31%"
-    >times,</span> <span
-      class="wc-word"
-      style="animation-range: cover 52.75% cover 53.74%"
-    >twice</span> <span
-      class="wc-word"
-      style="animation-range: cover 53.18% cover 54.17%"
-    >in</span> <span
-      class="wc-word"
-      style="animation-range: cover 53.61% cover 54.60%"
-    >Barcelona</span> <span
-      class="wc-word"
-      style="animation-range: cover 54.04% cover 55.04%"
-    >(2020</span> <span
-      class="wc-word"
-      style="animation-range: cover 54.47% cover 55.47%"
-    >and</span> <span
-      class="wc-word"
-      style="animation-range: cover 54.91% cover 55.90%"
-    >2024)</span> <span
-      class="wc-word"
-      style="animation-range: cover 55.34% cover 56.33%"
-    >and</span> <span
-      class="wc-word"
-      style="animation-range: cover 55.77% cover 56.76%"
-    >once</span> <span
-      class="wc-word"
-      style="animation-range: cover 56.20% cover 57.20%"
-    >in</span> <span
-      class="wc-word"
-      style="animation-range: cover 56.63% cover 57.63%"
-    >Madrid</span> <span
-      class="wc-word"
-      style="animation-range: cover 57.07% cover 58.06%"
-    >(2021).</span> <span
-      class="wc-word"
-      style="animation-range: cover 57.50% cover 58.49%"
-    >The</span> <span
-      class="wc-word"
-      style="animation-range: cover 57.93% cover 58.92%"
-    >fourth</span> <span
-      class="wc-word"
-      style="animation-range: cover 58.36% cover 59.36%"
-    >will</span> <span
-      class="wc-word"
-      style="animation-range: cover 58.79% cover 59.79%"
-    >be</span> <span
-      class="wc-word"
-      style="animation-range: cover 59.23% cover 60.22%"
-    >in</span> <span
-      class="wc-word"
-      style="animation-range: cover 59.66% cover 60.65%"
-    >April</span>&nbsp;<span
-      class="wc-word"
-      style="animation-range: cover 60.09% cover 61.08%"
-    >2027.</span></p><p class="wc-lead wc-lead-call"><span
-      class="wc-word"
-      style="animation-range: cover 60.52% cover 61.52%"
-    >Click</span> <span
-      class="wc-word"
-      style="animation-range: cover 60.95% cover 61.95%"
-    >on</span> <span
-      class="wc-word"
-      style="animation-range: cover 61.39% cover 62.38%"
-    >their</span> <span
-      class="wc-word"
-      style="animation-range: cover 61.82% cover 62.81%"
-    >names</span> <span
-      class="wc-word"
-      style="animation-range: cover 62.25% cover 63.25%"
-    >to</span> <span
-      class="wc-word"
-      style="animation-range: cover 62.68% cover 63.68%"
-    >see</span> <span
-      class="wc-word"
-      style="animation-range: cover 63.12% cover 64.11%"
-    >what</span> <span
-      class="wc-word"
-      style="animation-range: cover 63.55% cover 64.54%"
-    >they</span>&nbsp;<span
-      class="wc-word"
-      style="animation-range: cover 63.98% cover 64.97%"
-    >said.</span></p>
-      </div>
-    </div>
-  </section>
-    <section class="wc-group">
-    <div class="wc-rise">
-      <!-- The numeral is a doorway to its edition, dressed as a name: the
-           same band on hover, the same farewell when clicked. -->
-      <p class="wc-numeral">
-        <a
-          class="wc-name wc-numeral-link"
-          href="/prototype2/whats-color/iii/"
-          aria-label="What&rsquo;s Color? (III)"
-          >(III)</a
-        >
-      </p>
-      <h2 class="sr-only">What’s Color? (III)</h2>
-      <p class="wc-names">
-    <a class="wc-name" href="/prototype2/whats-color/iii/#wc-alvaro-galmes" style="--swatch: #ebad02; --swatch-ink: var(--ink)">Álvaro Galmés</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-marta-d-riezu" style="--swatch: #82ad7b; --swatch-ink: var(--paper)">Marta D. Riezu</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/" style="--swatch: #0a0a0a; --swatch-ink: var(--paper)">María Prats</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/" style="--swatch: #f7e9b2; --swatch-ink: var(--ink)">Carlota Guerrero</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-lucia-boned" style="--swatch: #16396e; --swatch-ink: var(--paper)">Lucia Boned</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-albert-riera-galceran" style="--swatch: #ff85a9; --swatch-ink: var(--paper)">Albert Riera Galcerán</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/" style="--swatch: #2b6db6; --swatch-ink: var(--paper)">Guillermo Santomà</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-cristina-stolhe" style="--swatch: #023831; --swatch-ink: var(--paper)">Cristina Stolhe</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-jose-quintanar" style="--swatch: #ffe270; --swatch-ink: var(--ink)">José Quintanar</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-luis-cervero" style="--swatch: #00034d; --swatch-ink: var(--paper)">Luís Cerveró</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/" style="--swatch: #f2b391; --swatch-ink: var(--ink)">Irene Royo</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/" style="--swatch: #86a7b8; --swatch-ink: var(--paper)">Adrià Cañameras</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-isabel-martinez" style="--swatch: #f23d67; --swatch-ink: var(--paper)">Isabel Martinez</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/" style="--swatch: #b84300; --swatch-ink: var(--paper)">Salva López</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/" style="--swatch: #d4916a; --swatch-ink: var(--paper)">Berta Blanca Ivanow</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-marc-gomez-del-moral" style="--swatch: #edd3b2; --swatch-ink: var(--ink)">Marc Gómez del Moral</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-jose-javier-serrano" style="--swatch: #00a3cc; --swatch-ink: var(--paper)">Jose Javier Serrano</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-raquel-quevedo" style="--swatch: #daded7; --swatch-ink: var(--ink)">Raquel Quevedo</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/" style="--swatch: #d2cecd; --swatch-ink: var(--ink)">Xavi Mañosa</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-arnau-blanch" style="--swatch: #779fbf; --swatch-ink: var(--paper)">Arnau Blanch</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-maria-medem" style="--swatch: #85497b; --swatch-ink: var(--paper)">María Medem</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-ana-cuba" style="--swatch: #ffb08f; --swatch-ink: var(--ink)">Ana Cuba</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-belen-gayan" style="--swatch: #00899e; --swatch-ink: var(--paper)">Belén Gayán</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-juan-diego-valera" style="--swatch: #cdddcb; --swatch-ink: var(--ink)">Juan Diego Valera</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/iii/#wc-julia-ruiz-cabello" style="--swatch: #c24700; --swatch-ink: var(--paper)">Julia Ruiz Cabello</a>
-  </p>
-    </div>
-  </section><section class="wc-group">
-    <div class="wc-rise">
-      <!-- The numeral is a doorway to its edition, dressed as a name: the
-           same band on hover, the same farewell when clicked. -->
-      <p class="wc-numeral">
-        <a
-          class="wc-name wc-numeral-link"
-          href="/prototype2/whats-color/ii/"
-          aria-label="What&rsquo;s Color? (II)"
-          >(II)</a
-        >
-      </p>
-      <h2 class="sr-only">What’s Color? (II)</h2>
-      <p class="wc-names">
-    <a class="wc-name" href="/prototype2/whats-color/ii/#wc-plantea-estudio" style="--swatch: #8d4c3b; --swatch-ink: var(--paper)">Plantea Estudio</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-kal-a" style="--swatch: #4b4e5a; --swatch-ink: var(--paper)">Kal-a</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-elii" style="--swatch: #134270; --swatch-ink: var(--paper)">Elii</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-hanghar" style="--swatch: #a8a691; --swatch-ink: var(--paper)">HANGHAR</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/" style="--swatch: #3e1912; --swatch-ink: var(--paper)">Nomos arquitectos</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-montse-vicens" style="--swatch: #fff0db; --swatch-ink: var(--ink)">Montse Vicens</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-isabel-francoy" style="--swatch: #bf7d19; --swatch-ink: var(--paper)">Isabel Francoy</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-tomas-lopez-amat" style="--swatch: #411e1f; --swatch-ink: var(--paper)">Tomás López Amat</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-stefano-colli" style="--swatch: #779fbf; --swatch-ink: var(--paper)">Stefano Colli</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-conticert" style="--swatch: #763027; --swatch-ink: var(--paper)">ContiCert</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-un-parell-d-arquitectes" style="--swatch: #829ba4; --swatch-ink: var(--paper)">Un parell d’arquitectes</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/" style="--swatch: #ab9789; --swatch-ink: var(--paper)">Naso ++</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-isla-arquitectos" style="--swatch: #ac6758; --swatch-ink: var(--paper)">Isla arquitectos</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-auxi-galvez" style="--swatch: #7a6e7d; --swatch-ink: var(--paper)">Auxi Gálvez</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-escobedo-soliz" style="--swatch: #155472; --swatch-ink: var(--paper)">Escobedo Soliz</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-antoni-arola" style="--swatch: #a55117; --swatch-ink: var(--paper)">Antoni Arola</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-barbara-aurell" style="--swatch: #e05f09; --swatch-ink: var(--paper)">Barbara Aurell</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-laura-castanya" style="--swatch: #d7943b; --swatch-ink: var(--paper)">Laura Castanya</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/" style="--swatch: #be8e88; --swatch-ink: var(--paper)">Andrea Batlló y Adrià Escolano</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-marc-morro" style="--swatch: #97432c; --swatch-ink: var(--paper)">Marc Morro</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-anna-vidal" style="--swatch: #2250b3; --swatch-ink: var(--paper)">Anna Vidal</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-gema-sach" style="--swatch: #be8e88; --swatch-ink: var(--paper)">Gema Sach</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-mariona-espinet" style="--swatch: #87222c; --swatch-ink: var(--paper)">Mariona Espinet</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-isabel-sendra" style="--swatch: #c29a97; --swatch-ink: var(--paper)">Isabel Sendra</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-amoo" style="--swatch: #592222; --swatch-ink: var(--paper)">AMOO</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/#wc-loca-studio" style="--swatch: #eb7373; --swatch-ink: var(--paper)">Loca Studio</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/" style="--swatch: #fab75f; --swatch-ink: var(--ink)">Paula Arroyo</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/ii/" style="--swatch: #cdddcb; --swatch-ink: var(--ink)">Cierto Estudio</a>
-  </p>
-    </div>
-  </section><section class="wc-group">
-    <div class="wc-rise">
-      <!-- The numeral is a doorway to its edition, dressed as a name: the
-           same band on hover, the same farewell when clicked. -->
-      <p class="wc-numeral">
-        <a
-          class="wc-name wc-numeral-link"
-          href="/prototype2/whats-color/i/"
-          aria-label="What&rsquo;s Color? (I)"
-          >(I)</a
-        >
-      </p>
-      <h2 class="sr-only">What’s Color? (I)</h2>
-      <p class="wc-names">
-    <a class="wc-name" href="/prototype2/whats-color/i/#wc-marina-garces" style="--swatch: #b15f60; --swatch-ink: var(--paper)">Marina Garcés</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/#wc-olafur-eliasson" style="--swatch: #fbc644; --swatch-ink: var(--ink)">Olafur Eliasson</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/#wc-li-edelkoort" style="--swatch: #f1d7ae; --swatch-ink: var(--ink)">Li Edelkoort</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/#wc-rupi-kaur" style="--swatch: #efc7ab; --swatch-ink: var(--ink)">Rupi Kaur</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/#wc-ramon-andres" style="--swatch: #164f41; --swatch-ink: var(--paper)">Ramón Andrés</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/#wc-victoria-cirlot" style="--swatch: #8d252f; --swatch-ink: var(--paper)">Victoria Cirlot</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/#wc-tortell-poltrona" style="--swatch: #e83a41; --swatch-ink: var(--paper)">Tortell Poltrona</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/#wc-angelica-dass" style="--swatch: #da7f2e; --swatch-ink: var(--paper)">Angelica Dass</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/#wc-jaume-funes" style="--swatch: #5aba9f; --swatch-ink: var(--paper)">Jaume Funes</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/#wc-oscar-tusquets" style="--swatch: #b9593f; --swatch-ink: var(--paper)">Oscar Tusquets</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/#wc-david-bueno-i-torrens" style="--swatch: #cdddcb; --swatch-ink: var(--ink)">David Bueno i Torrens</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/#wc-flavia-company" style="--swatch: #fbbe41; --swatch-ink: var(--ink)">Flavia Company</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/#wc-siri-hustvedt" style="--swatch: #e19645; --swatch-ink: var(--paper)">Siri Hustvedt</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/#wc-henry-giroux" style="--swatch: #eb5d41; --swatch-ink: var(--paper)">Henry Giroux</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/" style="--swatch: #a8a594; --swatch-ink: var(--paper)">Carolin Emcke</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/" style="--swatch: #244e9d; --swatch-ink: var(--paper)">Valeria Luiselli</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/" style="--swatch: #006780; --swatch-ink: var(--paper)">David Attenborough</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/" style="--swatch: #6d69a4; --swatch-ink: var(--paper)">Judy Wajcmann</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/" style="--swatch: #d59a2b; --swatch-ink: var(--paper)">Alessandro Baricco</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/" style="--swatch: #ec692b; --swatch-ink: var(--paper)">Arno Stern</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/" style="--swatch: #85709d; --swatch-ink: var(--paper)">Fina Birulés</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/" style="--swatch: #5c7e52; --swatch-ink: var(--paper)">Stefano Mancuso</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/" style="--swatch: #a9a2a1; --swatch-ink: var(--paper)">David Le Breton</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/" style="--swatch: #a1d2cb; --swatch-ink: var(--ink)">Noah Harari</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/" style="--swatch: #9abad6; --swatch-ink: var(--ink)">Himali Singh Soin</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/" style="--swatch: #056e59; --swatch-ink: var(--paper)">César Bona</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/" style="--swatch: #b9975b; --swatch-ink: var(--paper)">Kristine McDivitt Tompkins</a><span class="wc-sep">, </span><a class="wc-name" href="/prototype2/whats-color/i/" style="--swatch: #008abd; --swatch-ink: var(--paper)">Francesco Tonucci</a>
-  </p>
-    </div>
-  </section>
-    <section class="wc-texts" aria-label="About the three editions">
-    <div
-    class="wc-text"
-    data-edition="iii"
-    style="--wc-text-align: left"
-  >
-    <div class="wc-text-closed"><p class="wc-text-head"><a href="/prototype2/whats-color/iii/">WHAT’S COLOR (III)</a></p><p>
-        ‘WHAT’S COLOR?’ is a personal project I started in 2020 where I assign a color to people who inspire and admire me and whom I ask about their personal relationship with color. <button type="button" class="wc-more" aria-expanded="false">
-              Read more...
-            </button>
-      </p></div>
-    <div class="wc-text-open">
-      <p class="wc-text-head"><a href="/prototype2/whats-color/iii/">WHAT’S COLOR (III)</a></p><p>
-              ‘WHAT’S COLOR?’ is a personal project I started in 2020 where I assign a color to people who inspire and admire me and whom I ask about their personal relationship with color. I presented this third edition at Llibreria Terranova in Barcelona during April 2024. <button type="button" class="wc-less">Read less</button>
-            </p>
-    </div>
-  </div><div
-    class="wc-text"
-    data-edition="ii"
-    style="--wc-text-align: left"
-  >
-    <div class="wc-text-closed"><p class="wc-text-head"><a href="/prototype2/whats-color/ii/">WHAT’S COLOR (II)</a></p><p>
-        ‘The memory of one of my architecture teachers taking off one of his reddish-brown English shoes, rolling up the tour of his pants to show the navy blue color of his socks, and cutting out a piece of clothing from the striped Oxford shirt. All this spectacle in the middle of a construction site to show respectively the color of the wood, the color of the carpet and the different shades of the walls, is an image that I remember with some nostalgia, but that cannot be repeated today.’ <button type="button" class="wc-more" aria-expanded="false">
-              Read more...
-            </button>
-      </p></div>
-    <div class="wc-text-open">
-      <p class="wc-text-head"><a href="/prototype2/whats-color/ii/">WHAT’S COLOR (II)</a></p><p>
-              ‘The memory of one of my architecture teachers taking off one of his reddish-brown English shoes, rolling up the tour of his pants to show the navy blue color of his socks, and cutting out a piece of clothing from the striped Oxford shirt. All this spectacle in the middle of a construction site to show respectively the color of the wood, the color of the carpet and the different shades of the walls, is an image that I remember with some nostalgia, but that cannot be repeated today.’
-            </p><p>
-              Text commissioned by the architect Cristian Cirici on the occasion of my my first color chart self edited in 2000.
-            </p><p>
-              ‘From the scientific experiment to the artistic concern, from Munsell’s diagrams and Goethe’s studies to Le Corbusier’s Salubra and the almost infinite possible combinations of electronics, the color chart has always existed to facilitate the communication of color. A mere organic, hierarchical and chromatic division in its origin, a method of plastic expression and aesthetic positioning in its development, this instrument, which came to democratize design and encourage the creative impulse, has seen in its years of life how the use of color by the architectural sector has been diminishing, limited perhaps because of certain social prejudices and canons encouraged by advertising and the market. The pristine white, the sad black, the nondescript gray, the garish red.
-            </p><p>
-              Monopolized the business of colors available by the painting companies, relegated the work of the colorist to the background due to ignorance or fear of architects and clients to make a mistake or be branded as eccentric; it is in this context that the artist Claudia Valsells had an idea: to create a specific chromatic selection for this sector.
-            </p><p>
-              In this exhibition we wanted to highlight the work of the colorist, the process of selecting and prescribing colors for a project and the color chart as a tool that facilitates and enables communication between architects and designers. For this reason we have compiled in the exhibition a series of work tools that Claudia, an artist linked to color since her beginnings as a mural painter, used for the elaboration of her own chart: notebooks, mixers, spatulas, annotations, paint covers. It is therefore a retrospective, documentary and personal exhibition, where experiences, stories and testimonies are mixed.
-            </p><p>
-              The result of more than twenty years of work by the artist, collaborating with architects and designers in the definition of colors, this color chart is composed of 142 colors applied with real paint, which allows to see the exact reproduction of the color as it will look once applied on the surface. This range of colors, developed for use in architecture, both exterior and interior, allows the colorist to demonstrate Valsells’ natural ability and chromatic instinct, the knowledge of the language that color implies.
-            </p><p>
-              This color chart, and the work of its author, Claudia Valsells, is an invitation to explore, to play, and to dare to prescribe colors. Any color from this palette can be achieved, and it is worth the effort to see exactly what one is looking for. We want to reopen the dialogue on the use of color in architecture, to offer one more tool, among many others, that encourages that return to color, with knowledge, dialogue and vision.’ <button type="button" class="wc-less">Read less</button>
-            </p>
-    </div>
-  </div><div
-    class="wc-text"
-    data-edition="i"
-    style="--wc-text-align: justify"
-  >
-    <div class="wc-text-closed"><p class="wc-text-head"><a href="/prototype2/whats-color/i/">WHAT’S COLOR (I)</a></p><p>
-        Throughout the lockdown I was away from my studio and my art form – painting.
-      </p><p>
-        I found great comfort reading pieces by philosophers, historians, thinkers, writers, and other artists. They helped me better understand humanity and its role in this globalized world.
-      </p><p>
-        During the past months I have invited them to consider and answer the question: ‘What does color mean to you?’
-      </p><p>
-        First of all, to open up a dialogue, to grasp new ways of seeing colors, other perspectives, but also to better understand the world. <button type="button" class="wc-more" aria-expanded="false">
-              Read more...
-            </button>
-      </p></div>
-    <div class="wc-text-open">
-      <p class="wc-text-head"><a href="/prototype2/whats-color/i/">WHAT’S COLOR (I)</a></p><p>
-              Throughout the lockdown I was away from my studio and my art form – painting.
-            </p><p>
-              I found great comfort reading pieces by philosophers, historians, thinkers, writers, and other artists. They helped me better understand humanity and its role in this globalized world.
-            </p><p>
-              During the past months I have invited them to consider and answer the question: ‘What does color mean to you?’
-            </p><p>
-              First of all, to open up a dialogue, to grasp new ways of seeing colors, other perspectives, but also to better understand the world. I wanted to think of color in a broader context, outside of the artistic view, and to discover the notion of color as it is thought of by others. <button type="button" class="wc-less">Read less</button>
-            </p>
-    </div>
-  </div>
-  </section>
-  </div>
+      <div class="start-below" aria-hidden="true"></div>
     </main>
-<footer class="site-foot">
-    <p>
-      Artwork Inquiries: <a href="mailto:editorial@alzuetagallery.com">editorial@alzuetagallery.com</a><br />
-      Other’s: <a href="mailto:claudia@claudiacolor.com">claudia@claudiacolor.com</a><br />
-      Instagram: <a href="https://www.instagram.com/claudiavalsells/" target="_blank" rel="noopener">@claudiavalsells</a>
-    </p>
-    <p><b>Claudia Valsells</b> © All Rights Reserved<br />Web design by Frank Llonch &amp; Laia Puig</p>
-  </footer>
 
 
-<button type="button" class="scroll-cue scroll-cue-negative" data-scroll-cue aria-label="Scroll down">
-    <svg viewBox="0 0 28 16" aria-hidden="true" focusable="false">
-      <path
-        d="M1.5 1.5 L14 13 L26.5 1.5"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="square"
-      />
-    </svg>
-  </button>
+
+
 <div class="cursor" data-cursor aria-hidden="true"><span class="cursor-label"></span></div>
 <div class="panel-veil" data-panel-veil></div>
 <section class="about" id="about" data-panel aria-label="About">

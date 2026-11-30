@@ -9,14 +9,8 @@
 <link rel="stylesheet" href="/prototype2/site.css" />
 <link rel="modulepreload" href="/prototype2/js/index.js" />
 <script>document.documentElement.classList.add('js');
-try { var nav = performance.getEntriesByType('navigation')[0];
-  if (location.hash === '#whats-color' && (!nav || nav.type === 'navigate')
-    && !matchMedia('(prefers-reduced-motion: reduce)').matches
-    && !matchMedia('(max-width: 899px)').matches) {
-    document.documentElement.classList.add('wc-arriving', 'wc-swatch-drop');
-    setTimeout(function () { document.documentElement.classList.remove('wc-arriving') }, 1500);
-    setTimeout(function () { document.documentElement.classList.remove('wc-swatch-drop') }, 700);
-  } } catch (e) {}
+try { if (location.hash === '#whats-color' && document.documentElement.hasAttribute('data-start'))
+    location.replace(location.pathname.replace(/\/?$/, '/') + 'whats-color/') } catch (e) {}
 try { if (/^#wc-/.test(location.hash)) {
     document.documentElement.classList.add('wc-landing');
     setTimeout(function () { document.documentElement.classList.remove('wc-landing') }, 1200);
@@ -48,7 +42,7 @@ setTimeout(function () { var root = document.documentElement;
 <button type="button" class="menu-toggle" data-menu-toggle aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="menu-line"></span><span class="menu-line"></span><span class="menu-line"></span></button>
   <header class="top" id="site-menu">
     <a class="wordmark" href="/prototype2/" data-roll><span class="roll-word" aria-hidden="true" style="--n: 15"><span class="scram" data-ch="C" style="--i: 0">C</span><span class="scram" data-ch="L" style="--i: 1">L</span><span class="scram" data-ch="A" style="--i: 2">A</span><span class="scram" data-ch="U" style="--i: 3">U</span><span class="scram" data-ch="D" style="--i: 4">D</span><span class="scram" data-ch="I" style="--i: 5">I</span><span class="scram" data-ch="A" style="--i: 6">A</span> <span class="scram" data-ch="V" style="--i: 7">V</span><span class="scram" data-ch="A" style="--i: 8">A</span><span class="scram" data-ch="L" style="--i: 9">L</span><span class="scram" data-ch="S" style="--i: 10">S</span><span class="scram" data-ch="E" style="--i: 11">E</span><span class="scram" data-ch="L" style="--i: 12">L</span><span class="scram" data-ch="L" style="--i: 13">L</span><span class="scram" data-ch="S" style="--i: 14">S</span></span><span class="roll-text">CLAUDIA VALSELLS</span></a>
-    <a class="top-soon" href="/prototype2/#whats-color"  data-roll><span class="roll-word" aria-hidden="true" style="--n: 12"><span class="scram" data-ch="W" style="--i: 0">W</span><span class="scram" data-ch="h" style="--i: 1">h</span><span class="scram" data-ch="a" style="--i: 2">a</span><span class="scram" data-ch="t" style="--i: 3">t</span><span class="scram" data-ch="’" style="--i: 4">’</span><span class="scram" data-ch="s" style="--i: 5">s</span> <span class="scram" data-ch="C" style="--i: 6">C</span><span class="scram" data-ch="o" style="--i: 7">o</span><span class="scram" data-ch="l" style="--i: 8">l</span><span class="scram" data-ch="o" style="--i: 9">o</span><span class="scram" data-ch="r" style="--i: 10">r</span><span class="scram" data-ch="?" style="--i: 11">?</span></span><span class="roll-text">What’s Color?</span></a>
+    <a class="top-soon" href="/prototype2/whats-color/"  data-roll><span class="roll-word" aria-hidden="true" style="--n: 12"><span class="scram" data-ch="W" style="--i: 0">W</span><span class="scram" data-ch="h" style="--i: 1">h</span><span class="scram" data-ch="a" style="--i: 2">a</span><span class="scram" data-ch="t" style="--i: 3">t</span><span class="scram" data-ch="’" style="--i: 4">’</span><span class="scram" data-ch="s" style="--i: 5">s</span> <span class="scram" data-ch="C" style="--i: 6">C</span><span class="scram" data-ch="o" style="--i: 7">o</span><span class="scram" data-ch="l" style="--i: 8">l</span><span class="scram" data-ch="o" style="--i: 9">o</span><span class="scram" data-ch="r" style="--i: 10">r</span><span class="scram" data-ch="?" style="--i: 11">?</span></span><span class="roll-text">What’s Color?</span></a>
     <nav class="menu" aria-label="Primary">
       <a
             href="/prototype2/exhibitions/"
@@ -57,18 +51,18 @@ setTimeout(function () { var root = document.documentElement;
             style="--menu-phone: 1"
             data-roll
           ><span class="roll-word" aria-hidden="true" style="--n: 11"><span class="scram" data-ch="E" style="--i: 0">E</span><span class="scram" data-ch="x" style="--i: 1">x</span><span class="scram" data-ch="h" style="--i: 2">h</span><span class="scram" data-ch="i" style="--i: 3">i</span><span class="scram" data-ch="b" style="--i: 4">b</span><span class="scram" data-ch="i" style="--i: 5">i</span><span class="scram" data-ch="t" style="--i: 6">t</span><span class="scram" data-ch="i" style="--i: 7">i</span><span class="scram" data-ch="o" style="--i: 8">o</span><span class="scram" data-ch="n" style="--i: 9">n</span><span class="scram" data-ch="s" style="--i: 10">s</span></span><span class="roll-text">Exhibitions</span></a><a
-            href="/prototype2/commissioned/"
-            
-            
-            style="--menu-phone: 2"
-            data-roll
-          ><span class="roll-word" aria-hidden="true" style="--n: 12"><span class="scram" data-ch="C" style="--i: 0">C</span><span class="scram" data-ch="o" style="--i: 1">o</span><span class="scram" data-ch="m" style="--i: 2">m</span><span class="scram" data-ch="m" style="--i: 3">m</span><span class="scram" data-ch="i" style="--i: 4">i</span><span class="scram" data-ch="s" style="--i: 5">s</span><span class="scram" data-ch="s" style="--i: 6">s</span><span class="scram" data-ch="i" style="--i: 7">i</span><span class="scram" data-ch="o" style="--i: 8">o</span><span class="scram" data-ch="n" style="--i: 9">n</span><span class="scram" data-ch="e" style="--i: 10">e</span><span class="scram" data-ch="d" style="--i: 11">d</span></span><span class="roll-text">Commissioned</span></a><a
             href="/prototype2/artwork/"
             
             aria-current="page"
-            style="--menu-phone: 3"
+            style="--menu-phone: 2"
             data-roll
           ><span class="roll-word" aria-hidden="true" style="--n: 7"><span class="scram" data-ch="A" style="--i: 0">A</span><span class="scram" data-ch="r" style="--i: 1">r</span><span class="scram" data-ch="t" style="--i: 2">t</span><span class="scram" data-ch="w" style="--i: 3">w</span><span class="scram" data-ch="o" style="--i: 4">o</span><span class="scram" data-ch="r" style="--i: 5">r</span><span class="scram" data-ch="k" style="--i: 6">k</span></span><span class="roll-text">Artwork</span></a><a
+            href="/prototype2/commissioned/"
+            
+            
+            style="--menu-phone: 3"
+            data-roll
+          ><span class="roll-word" aria-hidden="true" style="--n: 12"><span class="scram" data-ch="C" style="--i: 0">C</span><span class="scram" data-ch="o" style="--i: 1">o</span><span class="scram" data-ch="m" style="--i: 2">m</span><span class="scram" data-ch="m" style="--i: 3">m</span><span class="scram" data-ch="i" style="--i: 4">i</span><span class="scram" data-ch="s" style="--i: 5">s</span><span class="scram" data-ch="s" style="--i: 6">s</span><span class="scram" data-ch="i" style="--i: 7">i</span><span class="scram" data-ch="o" style="--i: 8">o</span><span class="scram" data-ch="n" style="--i: 9">n</span><span class="scram" data-ch="e" style="--i: 10">e</span><span class="scram" data-ch="d" style="--i: 11">d</span></span><span class="roll-text">Commissioned</span></a><a
             href="/prototype2/color-chart/"
             
             
@@ -86,38 +80,38 @@ setTimeout(function () { var root = document.documentElement;
 
 <main id="main"><article class="detail">
       <div class="detail-ghost" aria-hidden="true"><picture class="">
-      <source type="image/avif" srcset="/prototype2/media/3756c0b25e64a093c4b49edf6-400.avif 400w, /prototype2/media/3756c0b25e64a093c4b49edf6-800.avif 800w, /prototype2/media/3756c0b25e64a093c4b49edf6-1205.avif 1205w" sizes="43vw" />
-      <source type="image/webp" srcset="/prototype2/media/3756c0b25e64a093c4b49edf6-400.webp 400w, /prototype2/media/3756c0b25e64a093c4b49edf6-800.webp 800w, /prototype2/media/3756c0b25e64a093c4b49edf6-1205.webp 1205w" sizes="43vw" />
+      <source type="image/avif" srcset="/prototype2/media/21f49090c0391034ce6b7d6b8-400.avif 400w, /prototype2/media/21f49090c0391034ce6b7d6b8-800.avif 800w, /prototype2/media/21f49090c0391034ce6b7d6b8-1600.avif 1600w" sizes="43vw" />
+      <source type="image/webp" srcset="/prototype2/media/21f49090c0391034ce6b7d6b8-400.webp 400w, /prototype2/media/21f49090c0391034ce6b7d6b8-800.webp 800w, /prototype2/media/21f49090c0391034ce6b7d6b8-1600.webp 1600w" sizes="43vw" />
       <img
-        src="/prototype2/media/3756c0b25e64a093c4b49edf6-1205.jpg"
+        src="/prototype2/media/21f49090c0391034ce6b7d6b8-1600.jpg"
         alt=""
-        width="1205"
-        height="1434"
-        style="aspect-ratio:1205 / 1434"
+        width="2232"
+        height="2657"
+        style="aspect-ratio:2232 / 2657"
         loading="lazy"
         decoding="async"
       />
     </picture><picture class="">
-      <source type="image/avif" srcset="/prototype2/media/5963c4aeedd147ffc8b6d7f46-400.avif 400w, /prototype2/media/5963c4aeedd147ffc8b6d7f46-800.avif 800w, /prototype2/media/5963c4aeedd147ffc8b6d7f46-1412.avif 1412w" sizes="43vw" />
-      <source type="image/webp" srcset="/prototype2/media/5963c4aeedd147ffc8b6d7f46-400.webp 400w, /prototype2/media/5963c4aeedd147ffc8b6d7f46-800.webp 800w, /prototype2/media/5963c4aeedd147ffc8b6d7f46-1412.webp 1412w" sizes="43vw" />
+      <source type="image/avif" srcset="/prototype2/media/a5da0e0d7fad6bd3c715ff036-400.avif 400w, /prototype2/media/a5da0e0d7fad6bd3c715ff036-800.avif 800w, /prototype2/media/a5da0e0d7fad6bd3c715ff036-1600.avif 1600w" sizes="43vw" />
+      <source type="image/webp" srcset="/prototype2/media/a5da0e0d7fad6bd3c715ff036-400.webp 400w, /prototype2/media/a5da0e0d7fad6bd3c715ff036-800.webp 800w, /prototype2/media/a5da0e0d7fad6bd3c715ff036-1600.webp 1600w" sizes="43vw" />
       <img
-        src="/prototype2/media/5963c4aeedd147ffc8b6d7f46-1412.jpg"
+        src="/prototype2/media/a5da0e0d7fad6bd3c715ff036-1600.jpg"
         alt=""
-        width="1412"
-        height="1680"
-        style="aspect-ratio:1412 / 1680"
+        width="3198"
+        height="3807"
+        style="aspect-ratio:3198 / 3807"
         loading="lazy"
         decoding="async"
       />
     </picture><picture class="">
-      <source type="image/avif" srcset="/prototype2/media/6f366a6cc6762364cee0459b5-400.avif 400w, /prototype2/media/6f366a6cc6762364cee0459b5-800.avif 800w, /prototype2/media/6f366a6cc6762364cee0459b5-1139.avif 1139w" sizes="43vw" />
-      <source type="image/webp" srcset="/prototype2/media/6f366a6cc6762364cee0459b5-400.webp 400w, /prototype2/media/6f366a6cc6762364cee0459b5-800.webp 800w, /prototype2/media/6f366a6cc6762364cee0459b5-1139.webp 1139w" sizes="43vw" />
+      <source type="image/avif" srcset="/prototype2/media/16787654c59519b0cee47e35d-400.avif 400w, /prototype2/media/16787654c59519b0cee47e35d-800.avif 800w, /prototype2/media/16787654c59519b0cee47e35d-1600.avif 1600w" sizes="43vw" />
+      <source type="image/webp" srcset="/prototype2/media/16787654c59519b0cee47e35d-400.webp 400w, /prototype2/media/16787654c59519b0cee47e35d-800.webp 800w, /prototype2/media/16787654c59519b0cee47e35d-1600.webp 1600w" sizes="43vw" />
       <img
-        src="/prototype2/media/6f366a6cc6762364cee0459b5-1139.jpg"
+        src="/prototype2/media/16787654c59519b0cee47e35d-1600.jpg"
         alt=""
-        width="1139"
-        height="1356"
-        style="aspect-ratio:1139 / 1356"
+        width="2981"
+        height="3549"
+        style="aspect-ratio:2981 / 3549"
         loading="lazy"
         decoding="async"
       />
@@ -306,7 +300,6 @@ setTimeout(function () { var root = document.documentElement;
       />
     </picture></button>
           </div>
-      <p class="detail-index"><b>134</b> of 181</p>
     </div>
   </div>
       <div class="detail-caption">
