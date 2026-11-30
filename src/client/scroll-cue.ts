@@ -52,8 +52,6 @@ export function initScrollCue(): void {
     const h = window.innerHeight;
     const stops: number[] = [];
     if (document.querySelector('[data-hero]')) stops.push(gridAt());
-    const reel = Number.parseFloat(chart?.dataset.chartReel ?? '');
-    if (Number.isFinite(reel)) stops.push(reel);
     // The note still standing at the top, the names coming up under it.
     if (names) stops.push(topOf(names) - h * 0.7);
     const next = stops.find((at) => at > y + h * 0.05);

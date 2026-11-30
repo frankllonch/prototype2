@@ -44,12 +44,6 @@
 }
 .chart-hold:has(.chart-reel) + .chart-order { margin-top: var(--chart-reel-gap); }
 
-/* The page goes on until the photographs stand over the foot of the screen,
-   and is held there while the scroll drives them
-   sideways, as About's are: client/chart.ts sets `--hold-top` and the run of
-   scroll after it. */
-.chart-hold.is-held > .chart-held { position: sticky; top: var(--hold-top); }
-
 .chart-stage {
   padding-top: var(--chart-top);
 }
@@ -81,8 +75,8 @@
 
 /* ----------------------------------------------------------- the fade-ins */
 
-/* Everything under the statement comes in out of a blur as it reaches the
-   screen, as About's record does (client/chart.ts). */
+/* Everything under the cost comes in out of a blur as it reaches the screen,
+   as About's record does (client/chart.ts). */
 @media (prefers-reduced-motion: no-preference) {
   html.js .chart-in {
     opacity: 0;

@@ -42,12 +42,11 @@ export function colourChart(): Html {
   <div class="chart-page">
     <!--
       The opening: the title and the statement, with the photographs under
-      it, held while the scroll drives them in (client/chart.ts). Without the
-      script it is simply the top of the page.
+      it, which the scroll carries round (client/chart.ts).
     -->
-    <div class="chart-hold" data-chart-hold><div class="chart-held" data-chart-held>
-    <div class="chart-opening" data-chart-opening>
-      <div class="chart-stage" data-chart-stage>
+    <div class="chart-hold"><div class="chart-held">
+    <div class="chart-opening">
+      <div class="chart-stage">
         <div class="chart-statement">
           <h1 class="chart-title">${TITLE}</h1>
           ${join(statement.map((p) => html`<p>${raw(p)}</p>`))}
@@ -64,7 +63,7 @@ export function colourChart(): Html {
       it the same href simply walks to the form, which is standing open at the
       foot of the page.
     -->
-    <a class="chart-order chart-in" href="#inquiries" data-inquiries-open>
+    <a class="chart-order" href="#inquiries" data-inquiries-open>
       Order yours
       <!--
         The arrow is drawn rather than typed, about its own centre, because it
@@ -79,7 +78,7 @@ export function colourChart(): Html {
       </svg>
     </a>
 
-    ${price ? html`<p class="chart-price chart-in">Cost: <b>${price}</b></p>` : ''}
+    ${price ? html`<p class="chart-price">Cost: <b>${price}</b></p>` : ''}
 
     ${join(set.map(columns))}
 
@@ -98,12 +97,11 @@ export function colourChart(): Html {
 /**
  * The photographs of the chart in use, in a reel between the statement and Order
  * yours: About's reel, the same loop and the same big chevrons in the margins,
- * driven in from the right by the scroll and carried
- * along as the page goes on (`client/chart.ts`, which borrows About's loop from
+ * carried along by the scroll (`client/chart.ts`, which borrows About's loop from
  * `client/about.ts`).
  */
 function chartReel(images: readonly ProjectImage[]): Html {
-  return html`<div class="chart-reel about-reel chart-in" data-about-reel data-chart-reel>
+  return html`<div class="chart-reel about-reel" data-about-reel data-chart-reel>
     <div class="about-reel-track" data-about-track>
       ${join(
         images.map(
