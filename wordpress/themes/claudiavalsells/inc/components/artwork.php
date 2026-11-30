@@ -9,8 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 const CV_TILT_FROM = 2021;
 
 /**
- * The painting, and under it its other pictures and `$under` (the work's place
- * in the archive) — plateStage() in src/pages/index.ts.
+ * The painting, and under it its other pictures and `$under`
+ * — plateStage() in src/pages/index.ts.
  */
 function cv_plate_stage( array $work, string $under = '' ): string {
 	if ( ! $work['image'] ) {
@@ -60,7 +60,7 @@ function cv_plate_stage( array $work, string $under = '' ): string {
 }
 
 /**
- * The page: the plate with the work's place in the archive under it, the caption
+ * The page: the plate, the caption
  * — title and medium, then size and year — and the way through the
  * collection.
  */
@@ -75,10 +75,6 @@ function cv_artwork_detail( WP_Post $post ): string {
 		? '<a href="' . esc_url( get_permalink( $p ) ) . '" rel="' . $rel . '" data-replace>' . $label . '</a>'
 		: '<span></span>';
 
-	$place = false !== $index
-		? '<p class="detail-index"><b>' . ( $index + 1 ) . '</b> of ' . count( $works ) . '</p>'
-		: '';
-
 	$ghost = '';
 	foreach ( cv_work_around( $post ) as $cover ) {
 		$ghost .= cv_image( $cover, '43vw', [ 'alt' => '' ] );
@@ -89,7 +85,7 @@ function cv_artwork_detail( WP_Post $post ): string {
 		. ( $ghost ? '<div class="detail-ghost" aria-hidden="true">' . $ghost . '</div>' : '' )
 		. '<a class="detail-back detail-section" href="' . $gallery . '">Artwork</a>'
 		. '<a class="detail-back detail-close" href="' . $gallery . '" aria-label="Close, back to the gallery">Close</a>'
-		. cv_plate_stage( $work, $place )
+		. cv_plate_stage( $work )
 		. '<div class="detail-caption"><div class="detail-head"><h1 class="detail-title">' . esc_html( $work['title'] ) . '</h1>'
 		. ( $work['materials'] ? '<p class="detail-medium">' . esc_html( $work['materials'] ) . '</p>' : '' )
 		. '</div><div class="detail-facts">'

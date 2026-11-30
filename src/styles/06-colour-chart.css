@@ -44,19 +44,7 @@
 }
 .chart-hold:has(.chart-reel) + .chart-order { margin-top: var(--chart-reel-gap); }
 
-/* Once the statement is typed the page goes on until the photographs stand over
-   the foot of the screen, and is held there while the scroll drives them
-   sideways, as About's are: client/chart.ts sets `--hold-top` and the run of
-   scroll after it. */
-.chart-hold.is-held > .chart-held { position: sticky; top: var(--hold-top); }
-
-/* The opening holds still while the statement is typed by the scroll: the stage
-   is stuck to the top of the screen and a run of empty height under it
-   (`.chart-runway`, made by client/chart.ts, which also sets the stage's `top`
-   so a stage taller than the screen shows its foot) is what the reader travels. */
 .chart-stage {
-  position: sticky;
-  top: 0;
   padding-top: var(--chart-top);
 }
 
@@ -84,30 +72,6 @@
 
 .chart-statement p { margin: 0 0 1em; }
 .chart-statement p:last-child { margin-bottom: 0; }
-
-/* ------------------------------------------------------------- the typing */
-
-/* Typed in by the script, a word at a time: the statement is hidden only where
-   there is a script to type it, and the words it has written are shown one by
-   one. */
-@media (prefers-reduced-motion: no-preference) {
-  html.js .chart:not(.is-typed) .chart-statement { visibility: hidden; }
-  html.js .chart:not(.is-typed) .chart-word.is-written { visibility: visible; }
-
-  /* And everything under it comes in out of a blur, as About's record does. */
-  html.js .chart-in {
-    opacity: 0;
-    filter: blur(10px);
-    transform: translateY(14px);
-    transition:
-      opacity 0.9s var(--ease) var(--pop-delay, 0s),
-      filter 0.9s var(--ease) var(--pop-delay, 0s),
-      transform 0.9s var(--ease) var(--pop-delay, 0s);
-  }
-  html.js .chart-in.is-in { opacity: 1; filter: none; transform: none; }
-  /* Out of sight is out of reach: a hidden control takes no click. */
-  html.js .chart-in:not(.is-in) { pointer-events: none; }
-}
 
 /* ------------------------------------------------------------- the ordering */
 

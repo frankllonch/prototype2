@@ -52,19 +52,8 @@ export function whatsColorNames(
 }
 /** The opening view entire. */
 export function whatsColorOpening(editions: readonly Edition[]): Html {
-  return html`<div class="wc" id="whats-color">
-    <!--
-      The title the film gives way to. Decorative and hidden from the reading
-      order: the page already has its heading, and announcing the same words
-      twice would only make a screen reader say them twice.
-    -->
-    <!--
-      The whole opening — the name of the project and the note under it —
-      rides up from behind the film as one. Only the title is kept out of the
-      reading order: the page already carries its heading, and the note is
-      real text that has to be read.
-    -->
-    ${writeOn(LEAD)}
+  return html`<div class="wc wc-page" id="whats-color">
+    ${note(LEAD)}
     ${join(editions.map(namesOfEdition))}
     ${whatsColorTexts(editions)}
   </div>`;
@@ -118,73 +107,37 @@ function openingText(edition: Edition): Html {
 
 /** One edition's people, under its numeral. */
 
-/** The note, written as you scroll. */
-function writeOn(text: string): Html {
+/** The note above the names, with the question in its band. */
+function note(text: string): Html {
   const paragraphs = text
     .trim()
     .split(/\n\s*\n/)
     .map((p) => p.trim().split(/\s+/));
-  const words = paragraphs.flat();
-  /** Screens of height the section spends; one is shown, the rest written. */
-  const SCREENS = 2.4;
-  /** The cover timeline's whole travel, in screens of scroll. */
-  const COVER = SCREENS + 1;
-  /**
-   * The writing starts the moment the stage pins — never before, so the sentence
-   * only ever exists at the fixed centre of the view and no word appears while
-   * the paragraph is still travelling.
-   */
-  const START = 1;
-  /** And ends at 85% of the pinned stretch; the last 15% is the held beat. */
-  const END = 1 + 0.85 * (SCREENS - 1);
   const marked = (w: string) => w.length > 1 && /[A-Z]/.test(w) && w === w.toUpperCase();
-  // The question arrives a little slower than any other word — and then the writing stops dead.
-  const weights: number[] = words.map((w) => (marked(w) ? 3 : 1));
-  const ask = words.findIndex(marked);
-  if (ask > 0) weights[ask - 1] = 2;
-  const lastAsk = words.map(marked).lastIndexOf(true);
-  const PAUSE = 14;
-  const total = weights.reduce((a, b) => a + b, 0) + (lastAsk >= 0 ? PAUSE : 0);
-  let at = 0;
-  let i = 0;
-  const word = (w: string, last: boolean): Html => {
-    const n = i++;
-    const from = START + (at / total) * (END - START);
-    at += weights[n] ?? 1;
-    if (n === lastAsk) at += PAUSE;
-    const width = ((weights[n] ?? 1) / total) * (END - START) * 2.3;
-    const to = Math.min(from + width, END + 0.04);
-    const joined = marked(w) && !last && marked(words[n + 1] ?? '');
-    const parts = marked(w) ? /^(.*?)([.,:;]*)$/.exec(w) : null;
-    const mark = parts
-      ? html`<mark
-          class="wc-ask${n === 0 || !marked(words[n - 1] ?? '') ? ' wc-ask-start' : ''}${joined ? '' : ' wc-ask-end'}"
-        >${parts[1] ?? ''}${joined ? '\u00a0' : ''}</mark>${parts[2] ?? ''}`
-      : w;
-    return html`<span
-      class="wc-word"
-      style="animation-range: cover ${((from / COVER) * 100).toFixed(2)}% cover ${((to / COVER) * 100).toFixed(2)}%"
-    >${mark}</span>`;
+  const word = (w: string, prev: string, next: string, last: boolean): Html => {
+    if (!marked(w)) return html`${w}`;
+    const joined = !last && marked(next);
+    const parts = /^(.*?)([.,:;]*)$/.exec(w);
+    return html`<mark
+      class="wc-ask${marked(prev) ? '' : ' wc-ask-start'}${joined ? '' : ' wc-ask-end'}"
+    >${parts?.[1] ?? ''}${joined ? '\u00a0' : ''}</mark>${parts?.[2] ?? ''}`;
   };
-  return html`<section class="wc-write">
-    <div class="wc-write-pin">
-      <div class="wc-lead-block">
-        ${join(
-          paragraphs.map(
-            (ws, p) => html`<p class="wc-lead${p > 0 && p === paragraphs.length - 1 ? ' wc-lead-call' : ''}">${join(
-              ws.map((w, k) => {
-                const last = k === ws.length - 1;
-                const joinedOn = marked(w) && !last && marked(ws[k + 1] ?? '');
-                // The last two words are held together, so a paragraph never ends on one word
-                // stranded at the left of a justified block; joined words already carry their
-                // space inside the colour.
-                const gap = last || joinedOn ? '' : k === ws.length - 2 ? raw('&nbsp;') : ' ';
-                return html`${word(w, last)}${gap}`;
-              }),
-            )}</p>`,
-          ),
-        )}
-      </div>
+  return html`<section class="wc-note">
+    <div class="wc-lead-block">
+      ${join(
+        paragraphs.map(
+          (ws, p) => html`<p class="wc-lead${p > 0 && p === paragraphs.length - 1 ? ' wc-lead-call' : ''}">${join(
+            ws.map((w, k) => {
+              const last = k === ws.length - 1;
+              const joinedOn = marked(w) && !last && marked(ws[k + 1] ?? '');
+              // The last two words are held together, so a paragraph never ends on one word
+              // stranded at the left of a justified block; joined words carry their space in the colour.
+              const gap = last || joinedOn ? '' : k === ws.length - 2 ? raw('&nbsp;') : ' ';
+              return html`${word(w, ws[k - 1] ?? '', ws[k + 1] ?? '', last)}${gap}`;
+            }),
+          )}</p>`,
+        ),
+      )}
     </div>
   </section>`;
 }
@@ -254,7 +207,7 @@ export function whatsColorEdition(edition: Edition): Html {
       the roster, so this points past the film the way the bar's own heading
       does.
     -->
-    <p class="wc-back"><a href="${withBase('/#whats-color')}">All of What&rsquo;s Color?</a></p>
+    <p class="wc-back"><a href="${withBase('/whats-color/')}">All of What&rsquo;s Color?</a></p>
     ${chart(edition)}
     <!--
       The line the phone sheets close an edition on, under the link above.

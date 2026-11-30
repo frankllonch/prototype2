@@ -3,20 +3,8 @@ export const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)'
 export const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 /** The phone layout: everything below 900px wide. */
 export const phone = window.matchMedia('(max-width: 899px)');
-/** A screen held upright. Only the phone layout asks: see `scrollWrites`. */
-export const portrait = window.matchMedia('(orientation: portrait)');
-
 /** The gallery's opening is running: the paintings cannot be pointed at, and nothing else under the pointer scrolls. */
 export const piling = (): boolean => document.documentElement.classList.contains('stack-running');
-
-/**
- * Whether the scroll writes the words here — the note on What's Color and the
- * statement on the Colour Chart, typed in as the page is scrolled down and taken
- * away as it is scrolled back up.
- */
-export const scrollWrites = (upright: MediaQueryList = portrait): boolean =>
-  !reduceMotion.matches &&
-  (!phone.matches || upright.matches);
 
 /** The letters of a word as a reader counts them; by code point where Intl.Segmenter is missing. */
 export function graphemes(text: string): string[] {

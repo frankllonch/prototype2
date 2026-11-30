@@ -23,12 +23,12 @@ const SET = ['Features', 'Technical characteristics'];
 function columns(section: ChartSection): Html {
   const cols = [0, 1, 2].map((c) => section.blocks.map((b, n) => ({ b, n })).filter(({ n }) => n % 3 === c));
   return html`<section class="chart-section">
-    <h2 class="chart-section-title chart-in">${section.title}</h2>
+    <h2 class="chart-section-title">${section.title}</h2>
     <div class="chart-cols">
       ${join(
         cols.map(
           (col) => html`<div class="chart-col">${join(
-            col.map(({ b, n }) => html`<p class="chart-in" style="--n:${n}">${raw(b)}</p>`),
+            col.map(({ b }) => html`<p>${raw(b)}</p>`),
           )}</div>`,
         ),
       )}
@@ -40,24 +40,19 @@ export function colourChart(): Html {
   const set = SET.map((t) => sections.find((s) => s.title === t)).filter((s): s is ChartSection => !!s);
   return html`<div class="chart" data-chart>
   <div class="chart-page">
-    <!--
-      The opening: the title and the statement, held in place while the
-      reader scrolls the rest of it into being (client/chart.ts adds the run
-      of scroll behind it). Then, with the photographs under it, held again
-      while they are driven in. Without the script it is simply the top of the page.
-    -->
-    <div class="chart-hold" data-chart-hold><div class="chart-held" data-chart-held>
-    <div class="chart-opening" data-chart-opening>
-      <div class="chart-stage" data-chart-stage>
-        <div class="chart-statement" data-chart-type>
+    <!-- The opening: the title and the statement, the photographs under it. -->
+    <div class="chart-hold">
+    <div class="chart-opening">
+      <div class="chart-stage">
+        <div class="chart-statement">
           <h1 class="chart-title">${TITLE}</h1>
-          ${join(statement.map((p, i) => html`<p${i === 0 ? raw(' data-chart-auto') : ''}>${raw(p)}</p>`))}
+          ${join(statement.map((p) => html`<p>${raw(p)}</p>`))}
         </div>
       </div>
     </div>
 
     ${photographs.length ? chartReel(photographs) : ''}
-    </div></div>
+    </div>
 
     <!--
       An anchor rather than a button, and to a real section further down the
@@ -65,7 +60,7 @@ export function colourChart(): Html {
       it the same href simply walks to the form, which is standing open at the
       foot of the page.
     -->
-    <a class="chart-order chart-in" href="#inquiries" data-inquiries-open>
+    <a class="chart-order" href="#inquiries" data-inquiries-open>
       Order yours
       <!--
         The arrow is drawn rather than typed, about its own centre, because it
@@ -80,7 +75,7 @@ export function colourChart(): Html {
       </svg>
     </a>
 
-    ${price ? html`<p class="chart-price chart-in">Cost: <b>${price}</b></p>` : ''}
+    ${price ? html`<p class="chart-price">Cost: <b>${price}</b></p>` : ''}
 
     ${join(set.map(columns))}
 
@@ -89,7 +84,7 @@ export function colourChart(): Html {
       are on the page now, in the reel under the statement, and the line only
       answers the pointer in a colour, as the index rows do.
     -->
-    <p class="chart-thanks chart-in"><span class="hrow">Thanks to everyone!</span></p>
+    <p class="chart-thanks"><span class="hrow">Thanks to everyone!</span></p>
 
     <!-- The copyright line is the site footer's now (layout.ts, siteFoot). -->
   </div>
@@ -98,13 +93,11 @@ export function colourChart(): Html {
 
 /**
  * The photographs of the chart in use, in a reel between the statement and Order
- * yours: About's reel, the same loop and the same big chevrons in the margins,
- * driven in from the right by the scroll once the statement is typed and carried
- * along as the page goes on (`client/chart.ts`, which borrows About's loop from
- * `client/about.ts`).
+ * yours: About's reel, the same loop and the same big chevrons in the margins
+ * (`client/chart.ts`, which borrows About's loop from `client/about.ts`).
  */
 function chartReel(images: readonly ProjectImage[]): Html {
-  return html`<div class="chart-reel about-reel chart-in" data-about-reel data-chart-reel>
+  return html`<div class="chart-reel about-reel" data-about-reel data-chart-reel>
     <div class="about-reel-track" data-about-track>
       ${join(
         images.map(

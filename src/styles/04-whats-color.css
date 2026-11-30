@@ -404,9 +404,10 @@
   to { transform: translateY(calc(0.15 * var(--film-h))); }
 }
 
-/* No air above the title: its mask has to begin exactly where the film ends. */
-.has-film .wc {
-  padding-top: 0;
+/* What's Color?'s own page: the note's first line on the line where Exhibitions,
+   Commissioned and the Color Chart begin. */
+@media (min-width: 900px) {
+  .wc-page { padding-top: calc(max(calc(var(--bar) + 2rem), 20.745vw) + 0.78125vw); }
 }
 
 /* Someone who has asked for less motion gets the opening frame as a still. */
@@ -878,28 +879,21 @@ html:has(body.has-film) {
   }
 }
 
-/* The note, written as you scroll. */
-@media (prefers-reduced-motion: reduce) and (min-width: 900px) {
-  .wc-write {
-    display: grid;
-    align-items: center;
-    min-height: 100vh;
-  }
-}
-.wc-write {
+/* The note, above the names. */
+.wc-note {
   margin: 0 0 calc(var(--wc-zoom, 1) * var(--wc-lead-gap, 7vw));
 }
 /* The note and its invitation as one block: 1516 of the sheet's 1824, centred. */
-.wc-write .wc-lead-block {
+.wc-note .wc-lead-block {
   width: 100%;
   max-width: var(--wc-lead-measure, 83.1%);
   margin: 0 auto;
 }
-.wc-write .wc-lead {
+.wc-note .wc-lead {
   margin: 0;
 }
 /* A blank line, then the invitation, semibold in capitals. */
-.wc-write .wc-lead-call {
+.wc-note .wc-lead-call {
   margin-top: 1em;
   font-weight: 600;
   text-transform: uppercase;
@@ -922,70 +916,6 @@ html:has(body.has-film) {
   background-size: calc(100% - 0.033em) 0.905em;
 }
 
-/* From 900 up. */
-@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
-  .wc-write {
-    height: var(--wc-write-length, 370vh);
-    /* Pulled up under the film, so the stage pins — and the writing can begin,
-       at the fixed centre — while the film's last stretch is still leaving the
-       top of the screen. */
-    margin-top: calc(-1 * var(--wc-write-early, 30vh));
-    /* Pulled up by half a screen: while the finished sentence holds the centre,
-       the names climb the lower half of the view, stop a breath beneath it. */
-    margin-bottom: calc(var(--wc-write-meet, 12vh) + var(--wc-write-air, 6.77vw) - 50vh);
-    view-timeline: --wc-write block;
-  }
-  .wc-write-pin {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    display: grid;
-    place-items: center;
-    /* Nothing in here is for pointing at, and the pin is a positioned box: once
-       the names are pulled up into its empty lower half, a positioned box sits
-       above them for hit-testing and their links go dead. */
-    pointer-events: none;
-  }
-}
-
-/* The words, hidden until their turn: on the section's own timeline where the
-   engine has one, and by client/write.ts where it has not (Safari before 26). */
-@media (prefers-reduced-motion: no-preference) and (min-width: 900px), (prefers-reduced-motion: no-preference) and (orientation: portrait) {
-  @supports (animation-timeline: view()) {
-    .wc-word {
-      opacity: 0;
-      /* Each word arrives whole, the moment its turn comes: no fade-in, so there
-         is never a half-written word ahead of the reader. */
-      animation: wc-word-in steps(1, jump-start) both;
-      animation-timeline: --wc-write;
-      /* Each word's own animation-range rides on the element. */
-    }
-  }
-  @supports not (animation-timeline: view()) {
-    html.js .wc-word:not(.is-written) { opacity: 0; }
-  }
-}
-
-@keyframes wc-word-in {
-  to { opacity: 1; }
-}
-
-/* The names hold off until the sentence stands written. */
-@supports (animation-timeline: view()) and (timeline-scope: --wc-write) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
-    #whats-color {
-      timeline-scope: --wc-write;
-    }
-    #whats-color .wc-rise {
-      animation: wc-rise-in linear both;
-      animation-timeline: --wc-write;
-      animation-range: 65.8% 70%;
-    }
-  }
-}
-@keyframes wc-rise-in {
-  from { opacity: 0; }
-}
 
 
 /* The three editions' writing at the foot of the opening view, as the start-page
@@ -1171,16 +1101,16 @@ a.wc-bar:focus-visible {
   #whats-color { padding: var(--wc-phone-top) var(--phone-pad) var(--wc-phone-foot); }
 
   /* ---- the note: ranged left, ragged, no word cut */
-  .wc-write { margin: 0 0 var(--wc-phone-note-gap); }
-  .wc-write .wc-lead-block { max-width: var(--wc-phone-note-measure); margin: 0; }
-  .wc-write .wc-lead {
+  .wc-note { margin: 0 0 var(--wc-phone-note-gap); }
+  .wc-note .wc-lead-block { max-width: var(--wc-phone-note-measure); margin: 0; }
+  .wc-note .wc-lead {
     font-size: var(--wc-phone-text);
     line-height: var(--wc-phone-text-lead);
     text-align: left;
     -webkit-hyphens: manual;
     hyphens: manual;
   }
-  .wc-write .wc-lead + .wc-lead { margin-top: var(--wc-phone-line); }
+  .wc-note .wc-lead + .wc-lead { margin-top: var(--wc-phone-line); }
 
   /* ---- the numerals and the names Set the same on an edition's own page, so
      neither rule is tied to the opening view. */
@@ -1229,30 +1159,6 @@ a.wc-bar:focus-visible {
   }
 }
 
-/* The note typed by the scroll on a phone held upright: the page opens blank
-   with the cue asking for the scroll, the note's words step in as it comes, down
-   to the invitation, and step out again as it goes back up. */
-@media (prefers-reduced-motion: no-preference) and (max-width: 899px) and (orientation: portrait) {
-  #whats-color { padding-top: 0; }
-  .wc-write {
-    /* THE knob for "the typing is too fast / too slow" by hand. */
-    height: var(--wc-phone-write-length, 370svh);
-    margin: 0 0 var(--wc-phone-note-gap);
-    view-timeline: --wc-write block;
-  }
-  .wc-write-pin {
-    position: sticky;
-    top: 0;
-    padding-top: var(--wc-phone-top);
-    /* Nothing in here is for pointing at, as on the desktop's stage. */
-    pointer-events: none;
-  }
-  /* The cue over the blank page, standing clear of the screen's foot. */
-  html.js .has-film .scroll-cue {
-    display: block;
-    bottom: calc(24 * var(--p));
-  }
-}
 
 /* -------------------------------------- the phone: an edition's own page */
 

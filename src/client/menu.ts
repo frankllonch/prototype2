@@ -1,5 +1,4 @@
 import { cssMs, isPlainClick, phone, reduceMotion, targetElement } from './env.ts';
-import { typeIn } from './write.ts';
 import { replayRise } from './rise.ts';
 
 /**
@@ -20,7 +19,6 @@ export function initMenu(): void {
     location.href,
   ).pathname;
   const wordmark = bar.querySelector<HTMLAnchorElement>('.wordmark');
-  const names = bar.querySelector<HTMLAnchorElement>('.top-soon');
 
   /** The same test the head makes. */
   const wantsStart = () =>
@@ -74,41 +72,14 @@ export function initMenu(): void {
   const collapse = () => leave(() => { root.classList.add('is-menu-collapsed'); sync(); });
   const expand = () => { root.classList.remove('is-menu-collapsed'); sync(); };
 
-  /** The step `toNames` makes is marked, so `toStart` can tell it is standing on it. */
-  const onStep = () => (history.state as { start?: boolean } | null)?.start === true;
-
   /** To the start screen: the top of the page, and its plain address. */
   const toStart = () => {
     root.classList.add('is-start');
     root.classList.remove('is-menu-open', 'is-menu-collapsed');
-    if (onStep()) history.back();
-    else history.replaceState(null, '', location.pathname + location.search);
+    history.replaceState(null, '', location.pathname + location.search);
     window.scrollTo(0, 0);
     sync();
   };
-  /** From it to What's Color?, which is one step on, so Back returns here. */
-  const toNames = () => {
-    // A collapse still running would put the paper back over the typing.
-    window.clearTimeout(closing);
-    root.classList.remove('is-menu-closing');
-    document.dispatchEvent(new Event('cueagain'));
-    const was = atStart();
-    // Asked for from inside the bar, which is about to go out of sight and would take the
-    // keyboard's place with it.
-    const within = bar.contains(document.activeElement);
-    root.classList.remove('is-start', 'is-menu-open', 'is-menu-collapsed');
-    if (location.hash !== '#whats-color') {
-      if (was) history.pushState({ start: true }, '', '#whats-color');
-      else history.replaceState(null, '', '#whats-color');
-    }
-    // The page's head, put back while the menu is still fading over it.
-    const section = document.getElementById('whats-color');
-    window.scrollTo(0, section ? section.getBoundingClientRect().top + window.scrollY : 0);
-    typeIn();
-    sync();
-    if (within) toggle.focus({ preventScroll: true });
-  };
-
   // The bars close what is showing and go nowhere: the sections leave and the name stays with the
   // bars, over the paper, on the start screen and over any other page alike.
   toggle.addEventListener('click', () => {
@@ -143,7 +114,6 @@ export function initMenu(): void {
     }
     event.preventDefault();
     if (startPage && link === wordmark) return toStart();
-    if (startPage && link === names) return toNames();
     // The page you are on: back to it, and out of any panel open on it.
     const within = bar.contains(document.activeElement);
     leave(() => {
@@ -168,7 +138,6 @@ export function initMenu(): void {
   const settle = (byAddress = false) => {
     if (!wantsStart()) root.classList.remove('is-start', 'is-menu-collapsed');
     else if (byAddress) root.classList.add('is-start');
-    else if (!atStart() && location.hash === '') history.replaceState(history.state, '', '#whats-color');
     if (!phone.matches || atStart()) root.classList.remove('is-menu-open', 'is-menu-held');
     if (!phone.matches || (!atStart() && !raised())) root.classList.remove('is-menu-collapsed');
     sync();

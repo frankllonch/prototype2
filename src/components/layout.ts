@@ -29,8 +29,8 @@ interface LayoutProps {
 /** The menu, in document order. `phone` is the item's place on the phone's menu screen (CSS `order`). */
 const MENU = [
   { label: 'Exhibitions', href: '/exhibitions/', phone: 1 },
-  { label: 'Commissioned', href: '/commissioned/', phone: 2 },
-  { label: 'Artwork', href: '/artwork/', phone: 3 },
+  { label: 'Artwork', href: '/artwork/', phone: 2 },
+  { label: 'Commissioned', href: '/commissioned/', phone: 3 },
   { label: 'Color Chart', href: '/color-chart/', phone: 4 },
   { label: 'About', href: '/#about', panel: 'about', phone: 5 },
 ] as const;
@@ -47,7 +47,7 @@ function topBar(path: string): Html {
   return html`<button type="button" class="menu-toggle" data-menu-toggle aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="menu-line"></span><span class="menu-line"></span><span class="menu-line"></span></button>
   <header class="top" id="site-menu">
     <a class="wordmark" href="${withBase('/')}" data-roll>${rolled('CLAUDIA VALSELLS')}</a>
-    <a class="top-soon" href="${withBase('/#whats-color')}" ${path === '/' || path.startsWith('/whats-color/') ? raw('aria-current="page"') : ''} data-roll>${rolled('What\u2019s Color?')}</a>
+    <a class="top-soon" href="${withBase('/whats-color/')}" ${path.startsWith('/whats-color/') ? raw('aria-current="page"') : ''} data-roll>${rolled('What\u2019s Color?')}</a>
     <nav class="menu" aria-label="Primary">
       ${join(
         MENU.map(
@@ -283,16 +283,9 @@ function siteFoot(className = ''): Html {
 
 /** Runs in the head, before the first paint. Comment lines are dropped from the page. */
 const HEAD_SCRIPT = String.raw`document.documentElement.classList.add('js');
-// Arriving at /#whats-color: the page stays covered until client/write.ts has moved it to the
-// written sentence; the timers uncover it if that never runs.
-try { var nav = performance.getEntriesByType('navigation')[0];
-  if (location.hash === '#whats-color' && (!nav || nav.type === 'navigate')
-    && !matchMedia('(prefers-reduced-motion: reduce)').matches
-    && !matchMedia('(max-width: 899px)').matches) {
-    document.documentElement.classList.add('wc-arriving', 'wc-swatch-drop');
-    setTimeout(function () { document.documentElement.classList.remove('wc-arriving') }, 1500);
-    setTimeout(function () { document.documentElement.classList.remove('wc-swatch-drop') }, 700);
-  } } catch (e) {}
+// The old address of What's Color?, under the film, goes to its own page.
+try { if (location.hash === '#whats-color' && document.documentElement.hasAttribute('data-start'))
+    location.replace(location.pathname.replace(/\/?$/, '/') + 'whats-color/') } catch (e) {}
 // Arriving on one answer of What's Color (/whats-color/ii/#wc-…): covered until client/focus.ts
 // has put the page on it; the timer uncovers it if that never runs.
 try { if (/^#wc-/.test(location.hash)) {

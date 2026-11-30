@@ -204,7 +204,6 @@ html.js .hero[data-hero]+.grid[data-stack] {
   --under-gap: 2.35vh;
   --thumb-h: 7.42vh;
   --thumb-gap: 1.42vh;
-  --index-gap: 3.91vh;
   --caption-break: 2.36em;
   --view-spill: 0.5;
   /* Read by client/views.ts: the width the painting and the caption share, and
@@ -320,20 +319,6 @@ html.js .hero[data-hero]+.grid[data-stack] {
 }
 /* The medium as it is written, straight under the title. */
 .detail-facts { margin-top: var(--caption-break); }
-
-/* "87 of 154", its capitals --index-gap under the small pictures, or under the
-   painting itself when there are none. */
-.detail-index {
-  --index-lead: 1;
-  margin: calc(var(--index-gap) - (var(--index-lead) / 2 - 0.317) * 1em) 0 0;
-  font-size: var(--t-30);
-  line-height: var(--index-lead);
-  white-space: nowrap;
-}
-.detail-index:first-child {
-  margin-top: calc(var(--index-gap) - var(--under-gap) - (var(--index-lead) / 2 - 0.317) * 1em);
-}
-.detail-index b { font-weight: 600; }
 
 /* A phone has a sheet of its own: 05-artwork.css, THE WORK ON A PHONE. */
 
