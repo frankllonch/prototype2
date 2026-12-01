@@ -1,7 +1,7 @@
-import { html, join, raw, type Html } from './html.ts';
+import { html, join, type Html } from './html.ts';
 import { responsiveImage } from './image.ts';
 import type { ProjectImage } from '../content/types.ts';
-import { PHONE_MERGED, SHOW_GROUPS, kindOf, phoneOrder, placeOf, rowId, type Show, type ShowGroup } from '../content/exhibitions-list.ts';
+import { SHOW_GROUPS, kindOf, placeOf, rowId, type Show, type ShowGroup } from '../content/exhibitions-list.ts';
 
 /**
  * The exhibitions index, after the designer's layout: one line per show — what
@@ -9,10 +9,9 @@ import { PHONE_MERGED, SHOW_GROUPS, kindOf, phoneOrder, placeOf, rowId, type Sho
  * a rule between them and nothing else.
  */
 export function exhibitionList(shows: readonly Show[], covers: ReadonlyMap<string, ProjectImage>): Html {
-  const order = phoneOrder(shows);
   return html`<div class="xlist exh-list">
     <h2 class="sr-only">Exhibitions</h2>
-    ${join(SHOW_GROUPS.map((name) => group(name, shows.filter((s) => s.group === name), covers, order)))}
+    ${join(SHOW_GROUPS.map((name) => group(name, shows.filter((s) => s.group === name), covers)))}
   </div>`;
 }
 
@@ -24,21 +23,18 @@ function group(
   name: ShowGroup,
   shows: readonly Show[],
   covers: ReadonlyMap<string, ProjectImage>,
-  order: ReadonlyMap<Show, number>,
 ): Html {
   if (!shows.length) return html``;
-  const merged = PHONE_MERGED.includes(name);
-  const first = Math.min(...shows.map((s) => order.get(s) ?? 0));
-  return html`<section class="xgroup" data-group="${name}"${merged ? raw(' data-phone="merged"') : ''}>
-    <h2 class="xgroup-name"${merged ? '' : raw(` style="--phone-order:${first}"`)}>${name}</h2>
+  return html`<section class="xgroup" data-group="${name}">
+    <h2 class="xgroup-name">${name}</h2>
     <div class="xrows">
-      ${join(shows.map((s) => row(s, order.get(s) ?? 0, covers.get(s.commission ?? s.slug ?? ''))))}
+      ${join(shows.map((s) => row(s, covers.get(s.commission ?? s.slug ?? ''))))}
     </div>
   </section>`;
 }
 
 /** A row: the show's name, what kind it was and where, and the year at the margin. */
-function row(s: Show, order: number, cover?: ProjectImage): Html {
+function row(s: Show, cover?: ProjectImage): Html {
   // The group above already says what kind of show it was — on the desktop.
   const place = placeOf(s.venue);
   const lead = kindOf(s.venue);
@@ -58,6 +54,6 @@ function row(s: Show, order: number, cover?: ProjectImage): Html {
 
   const panel = s.commission ? `commissioned-${s.commission}` : s.slug ? `exhibition-${s.slug}` : undefined;
   return panel
-    ? html`<a class="xrow hrow" id="${rowId(s)}" href="#${panel}" data-panel-open="${panel}" style="--phone-order:${order}">${inner}</a>`
-    : html`<div class="xrow hrow" id="${rowId(s)}" style="--phone-order:${order}">${inner}</div>`;
+    ? html`<a class="xrow hrow" id="${rowId(s)}" href="#${panel}" data-panel-open="${panel}">${inner}</a>`
+    : html`<div class="xrow hrow" id="${rowId(s)}">${inner}</div>`;
 }
