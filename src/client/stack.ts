@@ -1,6 +1,7 @@
 import { phone, reduceMotion, targetElement } from './env.ts';
 import { glide } from './glide.ts';
 import { MOTION, SCATTER, WATER, scrollSpan, seeded } from './pile.ts';
+import { arrived } from './arrive.ts';
 
 /**
  * The opening: every painting gathered into one pile in the middle of the
@@ -12,6 +13,12 @@ export const SCROLL_SPAN = scrollSpan();
 /** Where a glide into the gallery lands: a little past the opening's end, as a whole pixel short of it leaves the grid unsettled. */
 export const gridAt = (): number => Math.ceil(window.innerHeight * SCROLL_SPAN) + 8;
 const WATCHDOG = 4000;      // ms: if the pile cannot be measured by now, show the grid
+/** ms: the longest the opening holds the scroll while its paintings arrive. */
+const HOLD_MAX = 6000;
+
+/* THE HOLD — the opening does not scroll until its paintings have arrived; `pileReady` resolves when it may. */
+let freed: () => void = () => undefined;
+export const pileReady = new Promise<void>((resolve) => { freed = resolve; });
 
 /* WebKit — Safari, and every browser on iOS. */
 const webkit = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent)
@@ -28,17 +35,17 @@ export function initStack(): void {
   const root = document.documentElement;
 
   // Pages without a pile (exhibitions, commissioned) must not wait for one.
-  if (!grid || !hero) { reveal(); return; }
+  if (!grid || !hero) { freed(); reveal(); return; }
 
   const tiles = [...grid.querySelectorAll<HTMLElement>('.tile')];
   // Nor on a phone: the gallery there is two plain columns, there from the start (05-artwork.css).
-  if (!tiles.length || reduceMotion.matches || phone.matches) { hero.remove(); reveal(); return; }
+  if (!tiles.length || reduceMotion.matches || phone.matches) { freed(); hero.remove(); reveal(); return; }
 
-  /* Coming back from a painting is not arriving at the gallery. */
+  /* Coming back from a painting: the grid at once, where the reader left it, and the pile still above it. */
   const entry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-  if (entry?.type === 'back_forward') { hero.remove(); reveal(); return; }
+  const returning = entry?.type === 'back_forward';
 
-  root.classList.add('stack-running');
+  if (!returning) root.classList.add('stack-running');
   // Safari's sharp pile: the paintings' own layers (01-grid.css, .is-webkit).
   if (webkit) grid.classList.add('is-webkit');
 
@@ -52,8 +59,10 @@ export function initStack(): void {
    * The pile only makes sense from the top of the page, so the browser is told
    * not to restore a scroll on this arrival.
    */
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.scrollTo(0, 0);
+  if (!returning) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+  }
 
   /*
    * What is moved is the picture inside each tile: writing to the tile itself has the browser
@@ -68,7 +77,7 @@ export function initStack(): void {
   /** Set once the pile has been given up on; it never runs again. */
   let disabled = false;
   /** Whether the grid was fully settled on the previous frame. */
-  let settled = false;
+  let settled = returning;
   /** Whether the tiles carry their pile order; it never changes mid-motion. */
   let ordered = false;
   /** The pending release of the tiles' layers once the grid has come to rest. */
@@ -179,10 +188,10 @@ export function initStack(): void {
       const r = pictures[i]!.getBoundingClientRect();
       return event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom;
     });
-    if (hit) glide(gridAt());
+    if (hit) void pileReady.then(() => glide(gridAt()));
   });
 
-  let counted = false;
+  let counted = returning;
   const count = (members: HTMLElement[]) => {
     counted = true;
     const began = performance.now();
@@ -194,12 +203,10 @@ export function initStack(): void {
         tile.style.setProperty('--count-late', `${((performance.now() - began) / 1000).toFixed(2)}s`);
         tile.dataset.count = 'in';
       };
+      // In once its picture is decoded; one that never arrives is taken off the grid (client/arrive.ts).
       const img = tile.querySelector('img');
-      if (!img || img.complete) enter();
-      else {
-        img.addEventListener('load', enter, { once: true });
-        img.addEventListener('error', enter, { once: true });
-      }
+      if (!img) enter();
+      else void arrived(img).then((ok) => { if (ok) enter(); });
     });
   };
   /** Nothing is left waiting for the count: rule 3, never leave a tile hidden. */
@@ -357,6 +364,7 @@ export function initStack(): void {
     endCount();
     grid!.classList.remove('is-stacked', 'is-layered');
     window.clearTimeout(watchdog);
+    release();
     reveal();
   }
 
@@ -375,7 +383,45 @@ export function initStack(): void {
     window.setTimeout(relayout, 560);
   };
 
-  const watchdog = window.setTimeout(() => { if (!measured) giveUp(); }, WATCHDOG);
+  const watchdog = window.setTimeout(() => { if (!measured && !settled) giveUp(); }, WATCHDOG);
+
+  /* The hold (above): the wheel, a finger, the keys and the scrollbar all leave the page at the top. */
+  const SCROLL_KEYS = new Set([' ', 'Spacebar', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'End', 'Home']);
+  let holding = false;
+  const stop = (event: Event) => { if (event.cancelable) event.preventDefault(); };
+  const stopKeys = (event: KeyboardEvent) => {
+    if (!SCROLL_KEYS.has(event.key)) return;
+    if (targetElement(event)?.closest('input, textarea, select, [contenteditable]')) return;
+    stop(event);
+  };
+  const stayTop = () => { if (window.scrollY > 0) window.scrollTo(0, 0); };
+  function release(): void {
+    if (holding) {
+      holding = false;
+      root.classList.remove('stack-loading');
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchmove', stop);
+      window.removeEventListener('keydown', stopKeys);
+      window.removeEventListener('scroll', stayTop);
+    }
+    freed();
+  }
+  if (returning) {
+    reveal();
+    release();
+  } else {
+    holding = true;
+    root.classList.add('stack-loading');
+    window.addEventListener('wheel', stop, { passive: false });
+    window.addEventListener('touchmove', stop, { passive: false });
+    window.addEventListener('keydown', stopKeys);
+    window.addEventListener('scroll', stayTop, { passive: true });
+    const all = tiles.flatMap((tile) => tile.querySelector('img') ?? []);
+    void Promise.race([
+      Promise.all(all.map((img) => arrived(img))),
+      new Promise((resolve) => { window.setTimeout(resolve, HOLD_MAX); }),
+    ]).then(release);
+  }
 
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', relayout, { passive: true });

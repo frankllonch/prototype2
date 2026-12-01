@@ -30,6 +30,7 @@ import { initGlide } from './glide.ts';
 import { initMenu } from './menu.ts';
 import { initReveal } from './reveal.ts';
 import { initLocate } from './locate.ts';
+import { initArrive } from './arrive.ts';
 
 const root = document.documentElement;
 // The head removes this class if the scripts are late (components/layout.ts); put back here.
@@ -44,6 +45,7 @@ const modules: readonly (() => void)[] = [
   initTransitions,
   initControls,
   initStack,
+  initArrive,
   initYears,
   initHoverList,
   initPanels,
