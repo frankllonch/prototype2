@@ -172,7 +172,7 @@ Not done yet, in order:
    the static site, each on purpose, each needing a yes or a no:
    - **The record on About** is read out of the Exhibitions entries (one list
      to maintain) rather than retyped, so a few lines read differently from
-     her sheet. Her sheet also sets each entry's place in a lighter weight
+     her sheet. Decided on 1 December 2026: it stays read from the entries. Her sheet also sets each entry's place in a lighter weight
      (`.about-show-place`); WordPress has no place field yet, so every line
      under a title there is regular weight. The fairs break into their second
      column at the same row on both sides.
