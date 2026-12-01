@@ -43,8 +43,6 @@ export function initFigures(): void {
       if (visible) visible.textContent = `${shown + 1} / ${figures.length}`;
     };
     show(0);
-    // EXPLORATORY (sheet-motion.ts): the scroll may turn the photographs too.
-    stage?.addEventListener('figureshow', (event) => show((event as CustomEvent<number>).detail));
 
     // A swipe across the photograph turns it, as the arrows do.
     if (stage && figures.length > 1) {
