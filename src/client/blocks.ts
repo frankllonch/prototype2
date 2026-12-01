@@ -1,6 +1,6 @@
 import { reduceMotion } from './env.ts';
 
-/** Every group of Exhibitions and Commissioned after the first, each one blurred in whole (01-grid.css). */
+/** Every group of Exhibitions and Commissioned after the first, each one sliding up whole (01-grid.css). */
 const BLOCKS = '.xlist > .xgroup:not(:first-of-type)';
 
 let seen: IntersectionObserver | undefined;
