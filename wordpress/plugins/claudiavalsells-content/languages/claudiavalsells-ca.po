@@ -2333,6 +2333,18 @@ msgstr "L’adreça de la galeria. Si es deixa buit, van a l’adreça de dalt."
 msgid "%s is the address the Inquiries form on Artwork writes to, the gallery’s. Left empty, those messages go to the address above."
 msgstr "%s és l’adreça a la qual escriu el formulari de consultes d’Obra, la de la galeria. Si es deixa buit, aquests missatges van a l’adreça de dalt."
 
+#: includes
+msgid "Collection code"
+msgstr "Codi de col·lecció"
+
+#: includes
+msgid "e.g. CV2026. Shown after the reference."
+msgstr "p. ex. CV2026. Es mostra després de la referència."
+
+#: includes
+msgid "Picture"
+msgstr "Imatge"
+
 #~ msgid "Settings → Site texts: “Where the order form sends”."
 #~ msgstr "Opcions → Textos del lloc: «Envia les consultes a»."
 

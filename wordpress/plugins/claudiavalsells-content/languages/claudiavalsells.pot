@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Claudia Valsells — Content plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Claudia Valsells — Content 0.2.0\n"
+"Project-Id-Version: Claudia Valsells — Content 0.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/claudiavalsells-content\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T12:30:34+00:00\n"
+"POT-Creation-Date: 2026-12-01T13:17:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: claudiavalsells\n"
@@ -50,14 +50,15 @@ msgid "This work"
 msgstr ""
 
 #: includes/editor.php:35
-#: includes/editor.php:47
-#: includes/editor.php:59
-#: includes/editor.php:99
-#: includes/post-types.php:304
+#: includes/editor.php:48
+#: includes/editor.php:60
+#: includes/editor.php:100
+#: includes/post-types.php:305
 msgid "Year"
 msgstr ""
 
 #: includes/editor.php:36
+#: includes/post-types.php:321
 msgid "Dimensions"
 msgstr ""
 
@@ -74,6 +75,7 @@ msgid "e.g. Acrylic on canvas"
 msgstr ""
 
 #: includes/editor.php:38
+#: includes/post-types.php:320
 msgid "Inventory reference"
 msgstr ""
 
@@ -82,305 +84,313 @@ msgid "Your own, e.g. L585. Shown on the site as the painting’s name."
 msgstr ""
 
 #: includes/editor.php:39
+msgid "Collection code"
+msgstr ""
+
+#: includes/editor.php:39
+msgid "e.g. CV2026. Shown after the reference."
+msgstr ""
+
+#: includes/editor.php:40
 msgid "Available"
 msgstr ""
 
-#: includes/editor.php:40
+#: includes/editor.php:41
 msgid "The picture shows the painting alone"
 msgstr ""
 
-#: includes/editor.php:40
+#: includes/editor.php:41
 msgid "On: the grid can draw it to scale. Off for a photograph of a room with the painting in it."
 msgstr ""
 
-#: includes/editor.php:41
+#: includes/editor.php:42
 msgid "Photograph of the work in place"
 msgstr ""
 
-#: includes/editor.php:41
+#: includes/editor.php:42
 msgid "The painting on the wall, if the main picture is a cut-out. Shown beside it on the work’s page."
 msgstr ""
 
-#: includes/editor.php:45
+#: includes/editor.php:46
 msgid "This project"
 msgstr ""
 
-#: includes/editor.php:47
+#: includes/editor.php:48
 msgid "The year it began. A new project goes to the top of its group; the Order field in the side panel moves it."
 msgstr ""
 
-#: includes/editor.php:48
+#: includes/editor.php:49
 msgid "When, as shown"
 msgstr ""
 
-#: includes/editor.php:48
+#: includes/editor.php:49
 msgid "e.g. 2016 – 2020, or 2023 – Currently. Left empty, the year is shown."
 msgstr ""
 
-#: includes/editor.php:49
+#: includes/editor.php:50
 msgid "Client"
 msgstr ""
 
-#: includes/editor.php:50
-#: includes/editor.php:65
+#: includes/editor.php:51
+#: includes/editor.php:66
 msgid "Name on its page"
 msgstr ""
 
-#: includes/editor.php:50
+#: includes/editor.php:51
 msgid "The bold name at the top of the project’s page, e.g. Color Chart. Left empty, the title above is used."
 msgstr ""
 
-#: includes/editor.php:51
-#: includes/editor.php:66
+#: includes/editor.php:52
+#: includes/editor.php:67
 msgid "Under the name"
 msgstr ""
 
-#: includes/editor.php:51
+#: includes/editor.php:52
 msgid "Who it was for or with, one line per line, written as it should read: FOR NANI MARQUINA."
 msgstr ""
 
-#: includes/editor.php:52
-#: includes/editor.php:67
+#: includes/editor.php:53
+#: includes/editor.php:68
 msgid "When, on its page"
 msgstr ""
 
-#: includes/editor.php:52
+#: includes/editor.php:53
 msgid "e.g. 2023 - ON GOING. Left empty, the same as in the list."
 msgstr ""
 
-#: includes/editor.php:56
+#: includes/editor.php:57
 msgid "This exhibition"
 msgstr ""
 
-#: includes/editor.php:58
+#: includes/editor.php:59
 msgid "Where"
 msgstr ""
 
-#: includes/editor.php:58
+#: includes/editor.php:59
 msgid "e.g. Alzueta Gallery, Barcelona"
 msgstr ""
 
-#: includes/editor.php:60
+#: includes/editor.php:61
 msgid "From"
 msgstr ""
 
-#: includes/editor.php:60
+#: includes/editor.php:61
 msgid "A month, or a month and a day: May 27"
 msgstr ""
 
-#: includes/editor.php:61
+#: includes/editor.php:62
 msgid "To"
 msgstr ""
 
-#: includes/editor.php:61
+#: includes/editor.php:62
 msgid "Only when it ran across months."
 msgstr ""
 
-#: includes/editor.php:62
+#: includes/editor.php:63
 msgid "Ended in year"
 msgstr ""
 
-#: includes/editor.php:62
+#: includes/editor.php:63
 msgid "Only when it ran into another year."
 msgstr ""
 
-#: includes/editor.php:63
+#: includes/editor.php:64
 msgid "In the record as"
 msgstr ""
 
-#: includes/editor.php:63
+#: includes/editor.php:64
 msgid "Which column of About lists it."
 msgstr ""
 
-#: includes/editor.php:64
+#: includes/editor.php:65
 msgid "Note"
 msgstr ""
 
-#: includes/editor.php:65
+#: includes/editor.php:66
 msgid "Only if it should differ from the title above, which the list shows."
 msgstr ""
 
-#: includes/editor.php:66
+#: includes/editor.php:67
 msgid "Where it was, one line per line, as the page should break it. Left empty, Where is used."
 msgstr ""
 
-#: includes/editor.php:67
+#: includes/editor.php:68
 msgid "e.g. From May 27 to June 26 2026. Left empty, it is made from the dates above."
 msgstr ""
 
-#: includes/editor.php:68
+#: includes/editor.php:69
 msgid "Artists"
 msgstr ""
 
-#: includes/editor.php:68
+#: includes/editor.php:69
 msgid "A group show’s artists, as one line of names. Shown above the text."
 msgstr ""
 
-#: includes/editor.php:69
+#: includes/editor.php:70
 msgid "What’s Color? answers"
 msgstr ""
 
-#: includes/editor.php:69
+#: includes/editor.php:70
 msgid "I, II or III: the page closes on a link to that edition’s answers."
 msgstr ""
 
-#: includes/editor.php:70
+#: includes/editor.php:71
 msgid "Opens a commissioned project"
 msgstr ""
 
-#: includes/editor.php:70
+#: includes/editor.php:71
 msgid "The last part of that project’s address, e.g. silla-8-aoo-2019-2020. Its page opens from this row."
 msgstr ""
 
-#: includes/editor.php:74
+#: includes/editor.php:75
 msgid "This edition"
 msgstr ""
 
-#: includes/editor.php:76
+#: includes/editor.php:77
 msgid "Numeral"
 msgstr ""
 
-#: includes/editor.php:76
+#: includes/editor.php:77
 msgid "I, II, III…"
 msgstr ""
 
-#: includes/editor.php:77
+#: includes/editor.php:78
 msgid "Introduction on the opening page"
 msgstr ""
 
-#: includes/editor.php:77
+#: includes/editor.php:78
 msgid "Only if it should differ from the text above. Left empty, the opening page shows the text above."
 msgstr ""
 
-#: includes/editor.php:78
+#: includes/editor.php:79
 msgid "Opening page: cut after"
 msgstr ""
 
-#: includes/editor.php:78
+#: includes/editor.php:79
 msgid "The words the short version ends on, copied from the introduction. The rest shows behind “Read more”. Left empty, the whole introduction shows."
 msgstr ""
 
-#: includes/editor.php:79
+#: includes/editor.php:80
 msgid "Opening page: setting"
 msgstr ""
 
-#: includes/editor.php:79
+#: includes/editor.php:80
 msgid "Ragged right"
 msgstr ""
 
-#: includes/editor.php:79
+#: includes/editor.php:80
 msgid "Justified"
 msgstr ""
 
-#: includes/editor.php:83
+#: includes/editor.php:84
 msgid "This person"
 msgstr ""
 
-#: includes/editor.php:85
+#: includes/editor.php:86
 msgid "What they do"
 msgstr ""
 
-#: includes/editor.php:86
+#: includes/editor.php:87
 msgid "Known as"
 msgstr ""
 
-#: includes/editor.php:86
+#: includes/editor.php:87
 msgid "The name they publish under, if different."
 msgstr ""
 
-#: includes/editor.php:87
+#: includes/editor.php:88
 msgid "Colour reference"
 msgstr ""
 
-#: includes/editor.php:87
+#: includes/editor.php:88
 msgid "e.g. AC011"
 msgstr ""
 
-#: includes/editor.php:88
+#: includes/editor.php:89
 msgid "Colour name"
 msgstr ""
 
-#: includes/editor.php:88
+#: includes/editor.php:89
 msgid "e.g. Powder red"
 msgstr ""
 
-#: includes/editor.php:89
+#: includes/editor.php:90
 msgid "Colour, as a hex value"
 msgstr ""
 
-#: includes/editor.php:89
+#: includes/editor.php:90
 msgid "e.g. #d98f93. Left empty, the colour comes from the colour reference, or else from the colour’s name."
 msgstr ""
 
-#: includes/editor.php:90
+#: includes/editor.php:91
 msgid "Answered in images"
 msgstr ""
 
-#: includes/editor.php:96
+#: includes/editor.php:97
 msgid "The card"
 msgstr ""
 
-#: includes/editor.php:98
+#: includes/editor.php:99
 msgid "City"
 msgstr ""
 
-#: includes/editor.php:99
+#: includes/editor.php:100
 msgid "The year under her name on the card."
 msgstr ""
 
-#: includes/editor.php:100
+#: includes/editor.php:101
 msgid "Emails"
 msgstr ""
 
-#: includes/editor.php:100
+#: includes/editor.php:101
 msgid "One per line."
 msgstr ""
 
-#: includes/editor.php:101
+#: includes/editor.php:102
 msgid "Private collections"
 msgstr ""
 
-#: includes/editor.php:101
+#: includes/editor.php:102
 msgid "One per line: Name | Place"
 msgstr ""
 
-#: includes/editor.php:102
+#: includes/editor.php:103
 msgid "Closing line"
 msgstr ""
 
-#: includes/editor.php:106
+#: includes/editor.php:107
 msgid "The chart"
 msgstr ""
 
-#: includes/editor.php:108
+#: includes/editor.php:109
 msgid "Price"
 msgstr ""
 
-#: includes/editor.php:108
+#: includes/editor.php:109
 msgid "As it should read, e.g. 60,50€"
 msgstr ""
 
-#: includes/editor.php:109
+#: includes/editor.php:110
 msgid "The bands"
 msgstr ""
 
-#: includes/editor.php:109
+#: includes/editor.php:110
 msgid "One colour per line, as a hex value, top to bottom."
 msgstr ""
 
-#: includes/editor.php:118
+#: includes/editor.php:119
 msgid "Statement, in capitals"
 msgstr ""
 
-#: includes/editor.php:119
+#: includes/editor.php:120
 msgid "Credits, smaller"
 msgstr ""
 
-#: includes/editor.php:120
+#: includes/editor.php:121
 msgid "Call to act, leaning"
 msgstr ""
 
-#: includes/editor.php:121
+#: includes/editor.php:122
 msgid "Thanks and credits, at the foot"
 msgstr ""
 
@@ -1325,6 +1335,10 @@ msgstr ""
 
 #: includes/post-types.php:174
 msgid "Which edition of What’s Color? this person answered in."
+msgstr ""
+
+#: includes/post-types.php:316
+msgid "Picture"
 msgstr ""
 
 #: includes/settings.php:38

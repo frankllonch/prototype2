@@ -82,6 +82,9 @@ function normalise(html: string, origin: 'static' | 'wp'): string {
   // the crop's pixels on one side and the upload's on the other can differ in the fourth.
   s = s.replace(/style="[^"]*"/g, (m) => m.replace(/\d+\.\d{4,}/g, (n) => Number(n).toFixed(3)));
   s = s.replace(/\s+/g, ' ').replace(/\s+>/g, '>').replace(/\s+\/>/g, ' />').replace(/>\s+/g, '>').replace(/\s+</g, '<').trim();
+  // A tile's materials, read only by the lightbox nothing opens: WordPress keeps the technique the
+  // page shows in that field, the static build the extractor's reading.
+  s = s.replace(/ data-materials="[^"]*"/g, '');
   // The order form posts to the plugin's endpoint; the static build to whatever INQUIRIES_ENDPOINT
   // was set to, or nowhere.
   s = s.replace(/(<form class="inq-form"[^>]*?) action="[^"]*"/g, '$1');

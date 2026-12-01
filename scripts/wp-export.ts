@@ -1,4 +1,5 @@
 /** Writes everything the WordPress import needs into wordpress/import/. */
+import { collectionOf, referenceOf, techniqueOf } from '../src/content/caption.ts';
 import { copyFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -258,8 +259,10 @@ async function exportWorks() {
       date: work.metadata.date ?? null,
       year: work.metadata.year ?? null,
       dimensions: work.metadata.dimensions ?? '',
-      materials: work.metadata.materials ?? '',
-      reference: work.metadata.reference ?? '',
+      // The fields hold what the page shows, so that the panel is the one place to change it.
+      materials: techniqueOf(work) ?? '',
+      reference: referenceOf(work) ?? '',
+      collection: collectionOf(work) ?? '',
       available: Boolean(work.metadata.available),
       // The main image is the cut-out where there is one; the photograph it was cut from stays
       // beside it.

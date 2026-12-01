@@ -239,6 +239,7 @@ function cvc_register_meta(): void {
 	cvc_field( 'artwork', '_cv_dimensions', 'string' );
 	cvc_field( 'artwork', '_cv_materials', 'string' );
 	cvc_field( 'artwork', '_cv_reference', 'string' );
+	cvc_field( 'artwork', '_cv_collection', 'string' );
 	cvc_field( 'artwork', '_cv_available', 'boolean', false );
 	cvc_field( 'artwork', '_cv_plate', 'boolean', true );
 	cvc_field( 'artwork', '_cv_photo_id', 'integer', 0 );
@@ -307,11 +308,53 @@ function cvc_year_column( array $columns ): array {
 	return $out;
 }
 
+/** The paintings list: each row with its picture, reference and size, since most share a title. */
+add_filter( 'manage_artwork_posts_columns', function ( array $columns ): array {
+	$out = [];
+	foreach ( $columns as $key => $label ) {
+		if ( 'title' === $key ) {
+			$out['cv_picture'] = __( 'Picture', 'claudiavalsells' );
+		}
+		$out[ $key ] = $label;
+		if ( 'title' === $key ) {
+			$out['cv_reference']  = __( 'Inventory reference', 'claudiavalsells' );
+			$out['cv_dimensions'] = __( 'Dimensions', 'claudiavalsells' );
+		}
+	}
+	return $out;
+}, 9 );
+
 add_action( 'manage_posts_custom_column', function ( string $column, int $post_id ) {
 	if ( 'cv_year' === $column ) {
 		$year = (int) get_post_meta( $post_id, '_cv_year', true );
 		echo $year ? esc_html( (string) $year ) : '—';
 	}
+	if ( 'cv_picture' === $column ) {
+		$picture = (int) get_post_thumbnail_id( $post_id );
+		echo $picture ? wp_get_attachment_image( $picture, 'medium', false, [ 'style' => 'width:56px;height:56px;object-fit:contain' ] ) : '—';
+	}
+	if ( 'cv_reference' === $column || 'cv_dimensions' === $column ) {
+		$value = (string) get_post_meta( $post_id, 'cv_reference' === $column ? '_cv_reference' : '_cv_dimensions', true );
+		echo '' !== $value ? esc_html( $value ) : '—';
+	}
+}, 10, 2 );
+
+add_action( 'admin_head-edit.php', function () {
+	echo '<style>.column-cv_picture{width:64px}.column-cv_year{width:6em}</style>';
+} );
+
+/** Searching the paintings list also reads the fields: a reference, a size, a technique. */
+add_filter( 'posts_search', function ( string $search, WP_Query $q ): string {
+	global $wpdb;
+	$term = trim( (string) $q->get( 's' ) );
+	if ( '' === $search || '' === $term || ! is_admin() || ! $q->is_main_query() || 'artwork' !== $q->get( 'post_type' ) ) {
+		return $search;
+	}
+	$fields = $wpdb->prepare(
+		"EXISTS ( SELECT 1 FROM {$wpdb->postmeta} cvm WHERE cvm.post_id = {$wpdb->posts}.ID AND cvm.meta_key IN ( '_cv_reference', '_cv_dimensions', '_cv_materials', '_cv_collection' ) AND cvm.meta_value LIKE %s )",
+		'%' . $wpdb->esc_like( $term ) . '%'
+	);
+	return preg_replace( '/^\s*AND\s*\(/', " AND ( $fields OR (", $search, 1 ) . ')';
 }, 10, 2 );
 
 add_filter( 'manage_edit-artwork_sortable_columns', fn( $c ) => $c + [ 'cv_year' => 'cv_year' ] );

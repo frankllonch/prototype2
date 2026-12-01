@@ -115,9 +115,13 @@ function cv_work( WP_Post $p ): array {
 	}
 	$dimensions = (string) cv_meta( $p->ID, '_cv_dimensions' );
 	$materials  = (string) cv_meta( $p->ID, '_cv_materials' );
-	$collection = preg_match( '/\bcv\s?((?:19|20)\d{2})\b/i', implode( ' ', $lines ), $m ) ? 'CV' . $m[1] : '';
+	// The panel's fields are what the page shows; an entry without them falls back on its text.
+	$collection = (string) cv_meta( $p->ID, '_cv_collection' );
+	if ( '' === $collection && preg_match( '/\bcv\s?((?:19|20)\d{2})\b/i', implode( ' ', $lines ), $m ) ) {
+		$collection = 'CV' . $m[1];
+	}
 	$size       = cv_size_of( $dimensions );
-	$technique  = cv_technique_of( $lines, $materials );
+	$technique  = '' !== $materials ? $materials : cv_technique_of( $lines, $materials );
 
 	return $cache[ $p->ID ] = [
 		'id'         => $p->ID,
@@ -163,7 +167,7 @@ function cv_size_of( string $dimensions ): string {
 	return preg_match( '/\d$/', $dimensions ) ? "$dimensions cm" : $dimensions;
 }
 
-/** The technique as the caption names it in English, or else the Materials field. */
+/** The technique as the caption names it in English, for an entry whose Materials field is empty. */
 function cv_technique_of( array $lines, string $materials ): string {
 	$technique = '/\b(mixed media|mix media|mixed technique|acrylic paint|acrylic|oil|collage and gouache|gouache and collage|goauche and collage|gouache|goauche)\s+on\s+(canvas|linen|paper)\b/i';
 	if ( preg_match( $technique, implode( "\n", $lines ), $m ) ) {
