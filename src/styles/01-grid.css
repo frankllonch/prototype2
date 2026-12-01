@@ -581,33 +581,45 @@ html.js .hero[data-hero]+.grid[data-stack] {
    unit of that frame (09-phone.css). */
 @media (max-width: 899px) {
   .xlist.exh-list {
-    --exh-top: calc(97 * var(--p));          /* top of the page → the first row; its name starts 10 lower, at 107 */
+    --exh-top: calc(107 * var(--p));         /* top of the page → the top of SOLO SHOWS */
     --exh-foot: calc(106 * var(--p));        /* under the last rule */
-    --exh-size: calc(16 * var(--p));         /* the type: name, kind, place, year, group name */
+    --exh-size: calc(16 * var(--p));         /* the type: name, kind, place, year */
     --exh-line: calc(16 * var(--p));         /* its line, baseline to baseline */
     --row-top: calc(10 * var(--p));          /* rule → the first line of a row */
     --row-bottom: calc(7 * var(--p));        /* the last line → the rule under it */
     --exh-title-col: calc(214 * var(--p));   /* how far a name runs before it turns */
-    --exh-group-gap: calc(40 * var(--p));    /* above ART FAIRS and PRIVATE COLLECTIONS */
+    --exh-head-size: calc(30.5 * var(--p));  /* SOLO SHOWS, GROUP SHOWS, ART FAIRS, PRIVATE COLLECTIONS */
+    --exh-head-gap: calc(19 * var(--p));     /* a heading → its first row */
+    --exh-group-gap: calc(61 * var(--p));    /* a group's last row → the next heading */
 
-    display: flex;
-    flex-direction: column;
     padding: var(--exh-top) var(--phone-pad) var(--exh-foot);
   }
 
-  .exh-list .xgroup,
+  .exh-list .xgroup {
+    display: block;
+    margin: var(--exh-group-gap) 0 0;
+  }
+
+  .exh-list .xgroup:first-of-type {
+    margin-top: 0;
+  }
+
   .exh-list .xrows {
     display: contents;
   }
 
   /* name | year. */
   .xlist.exh-list .xrow {
-    order: var(--phone-order, 0);
     grid-template-columns: minmax(0, 1fr) auto;
     -webkit-tap-highlight-color: transparent;
   }
 
-  .exh-list :is(.xgroup-name, .exh-title, .exh-kind, .exh-venue, .exh-note, .exh-year) {
+  /* No rule under a group's last row, but under the very last one. */
+  .xlist.exh-list .xgroup:not(:last-child) .xrow:last-child {
+    border-bottom: 0;
+  }
+
+  .exh-list :is(.exh-title, .exh-kind, .exh-venue, .exh-note, .exh-year) {
     display: block;
     font-size: var(--exh-size);
     line-height: var(--exh-line);
@@ -643,28 +655,14 @@ html.js .hero[data-hero]+.grid[data-stack] {
     display: block;
   }
 
-  /* A group's name, as a row: the name's own semibold, the row's padding and its
-     rule, placed just ahead of the group's first row. */
+  /* Each group under its own big name, with no rule. */
   .exh-list .xgroup-name {
-    order: var(--phone-order, 0);
-    margin: var(--exh-group-gap) 0 0;
-    padding: var(--row-top) 0 var(--row-bottom);
-    border-bottom: 1px solid var(--ink);
-  }
-
-  /* The solo and the group shows are not together under their names any more, so
-     those two are kept for a reader and taken from the eye (`.sr-only`, in
-     00-base.css, spelt out). */
-  .exh-list .xgroup[data-phone='merged'] .xgroup-name {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
+    display: block;
+    margin: 0 0 var(--exh-head-gap);
     padding: 0;
-    border: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    font-size: var(--exh-head-size);
+    line-height: 1;
+    letter-spacing: 0;
   }
 }
 

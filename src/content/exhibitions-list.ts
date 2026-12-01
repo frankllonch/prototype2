@@ -121,20 +121,3 @@ export function kindOf(venue: string | undefined): { readonly kind: string; read
   const lead = venue ? KIND.exec(venue) : null;
   return lead ? { kind: lead[1]!, at: Boolean(lead[2]) } : undefined;
 }
-
-/** The groups the phone sheet runs together, in the order they take within a year. */
-export const PHONE_MERGED: readonly ShowGroup[] = ['Solo shows', 'Group shows'];
-
-/** Where each show stands on the phone, counted from 1. */
-export function phoneOrder(shows: readonly Show[]): ReadonlyMap<Show, number> {
-  const merged = (s: Show) => PHONE_MERGED.indexOf(s.group);
-  const run = shows
-    .filter((s) => merged(s) >= 0)
-    .map((show, index) => ({ show, index }))
-    .sort((a, b) => (b.show.year ?? 0) - (a.show.year ?? 0) || merged(a.show) - merged(b.show) || a.index - b.index)
-    .map((entry) => entry.show);
-  const rest = SHOW_GROUPS
-    .filter((name) => !PHONE_MERGED.includes(name))
-    .flatMap((name) => shows.filter((s) => s.group === name));
-  return new Map([...run, ...rest].map((show, i) => [show, i + 1]));
-}

@@ -282,7 +282,7 @@
 
   .chart-thanks {
     margin: var(--chart-phone-thanks-gap) 0 0;
-    text-align: left;
+    text-align: center;
     font-size: var(--chart-phone-large);
     font-weight: 400;
     line-height: 1;

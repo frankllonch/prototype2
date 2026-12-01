@@ -333,6 +333,8 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
 
   .years,
   html.js .years {
+    position: fixed;
+    z-index: 30;
     top: auto; bottom: 0; left: 0; right: 0;
     box-sizing: border-box;
     height: calc(var(--wheel-foot) * 2 + var(--wheel-type) * var(--wheel-zoom) + env(safe-area-inset-bottom, 0px));
@@ -375,6 +377,8 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
      year stands, at 30 to the years' 40 as on a wide screen. */
   .side-inquiries,
   html.js .side-inquiries {
+    position: fixed;
+    z-index: 30;
     top: auto;
     left: 50%;
     bottom: calc(18 * var(--p) * 2 + 28 * var(--p) * 1.25 + env(safe-area-inset-bottom, 0px));
