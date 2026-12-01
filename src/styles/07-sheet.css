@@ -99,6 +99,11 @@
   font-size: var(--type);
   line-height: var(--s-lead);
   font-weight: 400;
+  /* Room under the last line for its descenders: the scroll's cut (sheet-motion.ts) masks the
+     text to this box, and the credits sit on a line exactly their own size, so the g of 'Images'
+     would otherwise be cut off. The margin gives the room back, so nothing moves. */
+  padding-bottom: 0.5em;
+  margin-bottom: -0.5em;
 }
 /* A paragraph's gap is one empty line, as the sheets have it. */
 .sheet-prose p { margin: 0 0 calc(var(--s-lead) * 1em); }
