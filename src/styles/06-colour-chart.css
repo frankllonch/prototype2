@@ -224,8 +224,6 @@
     --chart-phone-small-lead: calc(16 * var(--p));    /* and its leading */
     --chart-phone-head-gap: calc(20 * var(--p));      /* a section's title to its text */
     --chart-phone-thanks-gap: calc(120 * var(--p));   /* the last section to the thanks */
-    --chart-phone-rule: calc(1.5 * var(--p));         /* the line under the thanks: how thick */
-    --chart-phone-rule-drop: calc(3.75 * var(--p));   /* and how far under the baseline */
     --chart-phone-foot: calc(92.75 * var(--p));       /* under the thanks to the end of the page */
   }
 
@@ -286,12 +284,6 @@
     font-size: var(--chart-phone-large);
     font-weight: 400;
     line-height: 1;
-  }
-  .chart-thanks .hrow {
-    text-decoration: underline;
-    text-decoration-thickness: var(--chart-phone-rule);
-    text-underline-offset: var(--chart-phone-rule-drop);
-    text-decoration-skip-ink: none;
   }
 
   .chart-footer { display: none; }
