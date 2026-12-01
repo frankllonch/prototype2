@@ -101,11 +101,11 @@ Plugins → Add New.
 |---|---|
 | Artwork | One entry per painting: the picture, year, dimensions, materials, reference, available, and the photograph of it in place |
 | Commissioned | The projects, in groups (Commissioned, Education, Solidary) |
-| Exhibitions | Every show and fair. One with text or photographs opens as a page; one without is a line in the list. "In the record as" decides which About column lists it |
+| Exhibitions | Every show and fair. One with text or photographs opens as a page; one without is a line in the list. "In the record as" decides which group of the list and which About column it stands in. For its page: the name, the lines under it and the dates as the designer's sheet sets them, a group show's artists, the What's Color? edition whose answers it links to, and the commissioned project a row opens instead of a page of its own |
 | What's Color? | The editions: each entry's text is Claudia's paragraphs in the order the page sets them between the people. Under it, Answers: one person per entry, filed under an edition |
-| Pages → About | The card (city, year, phone, emails), the biography with its photographs, the collections |
-| Pages → Color Chart | The text, the price, and the photographs "Thanks to everyone!" opens (every picture on the page, in order). The bands field is kept but no longer drawn |
-| Settings → Site texts | The description, the What's Color? note, and where the order form sends. The opening screen's lines are still there but the site no longer has an opening screen, so they change nothing |
+| Pages → About | The card (city, year, emails), the biography with its photographs, the collections. The two emails are also the footer's: the first for artwork inquiries, the second for everything else |
+| Pages → Color Chart | The statement, then each section as a Heading and its paragraphs (Features, Technical characteristics), the price, and the photographs of the reel (every picture on the page, in order). The bands field is kept but no longer drawn |
+| Settings → Site texts | The description, the What's Color? note, the Instagram address of the footer, and where the two forms send (the Color Chart's orders, and the Inquiries on Artwork, which can go to the gallery's own address). The opening screen's lines are still there but the site no longer has an opening screen, so they change nothing |
 
 Order of things: works newest year first; exhibitions and commissioned work in
 the order they were listed, with anything new on top. An entry saved without
@@ -135,13 +135,25 @@ description, canonical, the tags search engines and link previews read, the
 preloads — reported apart from the body. A page that differs means a PHP
 component has not been brought along with its TypeScript one.
 
-Three things follow on their own with `wp:assets`: the client bundle
+Four things follow on their own with `wp:assets`: the client bundle
 (`assets/js/index.js`, built by `scripts/assets.ts` exactly as the static site's), where everything
 sits on What's Color's three sheets (`src/content/whats-color-sheet.ts`,
-written to `assets/whats-color-sheets.json`), and the one line break the
+written to `assets/whats-color-sheets.json`), the one line break the
 phone's commissioned list sets by design (`BREAK_AFTER` in
-`src/content/groups.ts`, written to `assets/index-breaks.json`). A re-traced
-sheet needs no PHP.
+`src/content/groups.ts`, written to `assets/index-breaks.json`), and what the
+head of every page says before the first paint: the bar's hover, the hues the
+highlights are drawn from and the head's script (`src/components/layout.ts`,
+written to `assets/chrome.json`). A re-traced sheet needs no PHP.
+
+The single quotation marks are set by the same pass on both sides: every page
+WordPress serves goes through `inc/quotes.php`, a port of
+`src/content/quotes.ts`. The pass reads white space between tags, so a list
+row in PHP keeps the line breaks its TypeScript component has.
+
+An exhibition's sheet is content, not theme: `wp:export` writes each show's
+masthead, text and reel as the Exhibitions page sets them
+(`src/content/show-sheets.ts`), and the import puts them in the entry's fields
+and text.
 
 When the dataset changes (new photographs, a renamed show), `wp:export` and
 `wp:import` again. The importer moves to the bin any entry it made earlier
@@ -149,12 +161,14 @@ that the bundle no longer names, unless it was edited in WordPress since.
 
 ## The order desk
 
-The Colour Chart's form posts to `/wp-json/cv/v1/inquiries`. The same checks the
+The Colour Chart's form and the Inquiries form on Artwork post to
+`/wp-json/cv/v1/inquiries`, each saying which it is (`desk`). The same checks the
 Cloudflare worker made (`server/inquiries/`) are made here: a honeypot, the
 time the form was open, field shapes, header-safe values, a per-sender rate
 limit and a daily ceiling. Mail goes out with `wp_mail()`; on the host, WP Mail
-SMTP (or the host's own mailer) carries it. The address it sends to is in
-Settings → Site texts and nowhere on the page.
+SMTP (or the host's own mailer) carries it. The addresses it sends to are in
+Settings → Site texts and nowhere on the page: one for orders, and one for the
+Artwork inquiries, which go to the first when the second is empty.
 
 On this Mac there is no mail server in Docker, so on a site whose environment
 is `local` and whose address is this machine's, every message is written to

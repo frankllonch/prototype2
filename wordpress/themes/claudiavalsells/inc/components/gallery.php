@@ -10,14 +10,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Density levels, after tylermitchell.co's 50 / 200 / 500. */
 const CV_DENSITIES = [
-	[ 'unit' => '14.51vw', 'label' => 24 ],
-	[ 'unit' => '9.07vw', 'label' => 60 ],
-	[ 'unit' => '7.26vw', 'label' => 154 ],
+	[ 'unit' => '14.51vw', 'label' => 25 ],
+	[ 'unit' => '9.07vw', 'label' => 50 ],
+	[ 'unit' => '7.26vw', 'label' => 100 ],
 ];
-const CV_DEFAULT_DENSITY = 2;
+// The Artwork page opens at 25.
+const CV_DEFAULT_DENSITY = 0;
 
 /** One tile. */
-function cv_tile( array $item, int $index, bool $priority, ?string $panels = null, ?int $anchor = null, ?float $scaled = null ): string {
+function cv_tile( array $item, int $index, bool $priority, ?string $panels = null, ?int $anchor = null, ?float $scaled = null, bool $pile_front = false ): string {
 	$name   = $item['title'];
 	$href   = $panels ? ( $item['url'] ?: "#{$panels}-{$item['slug']}" ) : $item['url'];
 	$style  = '--a:' . number_format( cv_aspect( $item['image'] ), 4, '.', '' );
@@ -41,7 +42,14 @@ function cv_tile( array $item, int $index, bool $priority, ?string $panels = nul
 		! empty( $item['available'] ) ? 'true' : 'false',
 		$index,
 		esc_attr( $name . ( $year ? ", $year" : '' ) ),
-		cv_image( $item['image'], '(max-width: 899px) 43vw, 260px', [ 'priority' => $priority, 'class' => 'tile-image', 'alt' => $item['alt'] ?? null ] )
+		// The paintings at the front of the opening pile are shown far bigger than their tile.
+		cv_image(
+			$item['image'],
+			$pile_front
+				? '(max-width: 899px) 43vw, max(260px, calc(38vh * ' . number_format( cv_aspect( $item['image'] ), 3, '.', '' ) . '))'
+				: '(max-width: 899px) 43vw, 260px',
+			[ 'priority' => $priority, 'class' => 'tile-image', 'alt' => $item['alt'] ?? null ]
+		)
 	);
 }
 
@@ -81,7 +89,7 @@ function cv_grid( array $o ): string {
 		if ( $first ) {
 			$seen[ $year ] = true;
 		}
-		$tiles .= cv_tile( $item, $i, $i < $eager, $panels, $first ? (int) $year : null, $scale_of( $item, $i ) );
+		$tiles .= cv_tile( $item, $i, $i < $eager, $panels, $first ? (int) $year : null, $scale_of( $item, $i ), $stack && $i < $eager );
 	}
 
 	return sprintf(
@@ -100,10 +108,10 @@ function cv_grid( array $o ): string {
  * Density steps and, where the works are catalogued with their measurements, a
  * switch between showing them all at one height and at their relative sizes.
  */
-function cv_grid_controls( array $years = [], bool $scalable = false, ?int $total = null ): string {
+function cv_grid_controls( array $years = [], bool $scalable = false ): string {
 	$out = '<div class="controls" data-controls><div class="control-group" role="group" aria-label="Grid size">';
 	foreach ( CV_DENSITIES as $i => $d ) {
-		$label  = ( $i === count( CV_DENSITIES ) - 1 && $total ) ? $total : $d['label'];
+		$label  = $d['label'];
 		$active = CV_DEFAULT_DENSITY === $i;
 		$out   .= sprintf(
 			'<button type="button" class="control%s" data-density="%s" aria-pressed="%s">%s</button>',
@@ -147,4 +155,9 @@ function cv_year_rail( array $years ): string {
 		);
 	}
 	return $out . '</nav>';
+}
+
+/** "Inquiries" in the Artwork row, lit on hover like the Exhibitions and Commissioned rows. */
+function cv_side_inquiries(): string {
+	return '<a class="side-inquiries hrow" href="#inquiries" data-inquiries-open>Inquiries</a>';
 }

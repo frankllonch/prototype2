@@ -13,7 +13,7 @@ import {
 } from '../content/whats-color-sheet.ts';
 
 /** The editions with a colour chart at their foot, by numeral. */
-const CHARTS: Record<string, readonly ChartBar[] | undefined> = {};
+export const CHARTS: Record<string, readonly ChartBar[] | undefined> = {};
 
 /** The editions the designer composed by hand, by numeral. */
 const SHEETS: Record<string, readonly SheetSlot[] | undefined> = {

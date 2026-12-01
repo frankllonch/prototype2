@@ -75,6 +75,13 @@ main local site.
   transparent cut-outs at their new resolution. Pictures are made at six
   sizes, not nine — a third less disk and import time — and always on the
   server, so every upload gets its WebP.
+- **Caught up again, 1 December 2026**, with two weeks of design changes: the
+  start page as the film alone and What's Color? on a page of its own
+  (`/whats-color/`), the contact footer, the single quotation marks, the
+  Artwork row along the foot with its gallery Inquiries form, the painting's
+  caption (reference and collection, technique, size), the Exhibitions list in
+  four groups with the designer's sheets and reels, About's record linking to
+  its rows, and the Color Chart with its title, reel and sections.
 - **Reviewed, and in two languages.** A second review of all of the above —
   five readers, each finding checked three ways — confirmed fifteen faults and
   every one is fixed: chiefly, an import cut short at any point now finishes
@@ -165,7 +172,7 @@ Not done yet, in order:
    the static site, each on purpose, each needing a yes or a no:
    - **The record on About** is read out of the Exhibitions entries (one list
      to maintain) rather than retyped, so a few lines read differently from
-     her sheet. Her sheet also sets each entry's place in a lighter weight
+     her sheet. Decided on 1 December 2026: it stays read from the entries. Her sheet also sets each entry's place in a lighter weight
      (`.about-show-place`); WordPress has no place field yet, so every line
      under a title there is regular weight. The fairs break into their second
      column at the same row on both sides.

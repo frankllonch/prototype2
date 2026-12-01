@@ -286,6 +286,12 @@ final class CVC_Importer {
 			'_cv_to'       => $e['to'],
 			'_cv_kind'     => $e['kind'],
 			'_cv_note'     => $e['note'],
+			'_cv_commission' => $e['commission'] ?? '',
+			'_cv_heading'    => $e['heading'] ?? '',
+			'_cv_lines'      => $e['lines'] ?? '',
+			'_cv_page_when'  => $e['pageWhen'] ?? '',
+			'_cv_artists'    => $e['artists'] ?? '',
+			'_cv_answers'    => $e['answers'] ?? '',
 		] );
 		if ( ! $id ) {
 			return;
@@ -360,7 +366,6 @@ final class CVC_Importer {
 		$id    = $this->post( 'page', 'about', [ 'post_title' => 'About' ], [
 			'_cv_city'        => $about['card']['city'],
 			'_cv_born'        => $about['card']['year'],
-			'_cv_phone'       => $about['card']['phone'],
 			'_cv_emails'      => implode( "\n", $about['card']['emails'] ),
 			'_cv_collections' => implode( "\n", array_map( fn( $c ) => $c['name'] . ' | ' . $c['place'], $about['collections'] ) ),
 			'_cv_copyright'   => $about['copyright'],
@@ -661,6 +666,13 @@ final class CVC_Importer {
 					break;
 				case 'html':
 					$out[] = "<!-- wp:html -->\n{$b['html']}\n<!-- /wp:html -->";
+					break;
+				case 'group':
+					$class = (string) ( $b['className'] ?? '' );
+					$attrs = $class ? wp_json_encode( [ 'className' => $class ] ) . ' ' : '';
+					$out[] = "<!-- wp:group {$attrs}-->\n<div class=\"" . esc_attr( trim( "wp-block-group $class" ) ) . '">'
+						. $this->blocks( $b['blocks'] ?? [], $parent )
+						. "</div>\n<!-- /wp:group -->";
 					break;
 				case 'image':
 					$id = $this->attachment( $b['image'], $parent );

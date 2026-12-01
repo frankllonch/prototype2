@@ -86,7 +86,7 @@ const EDITION_REELS: Readonly<Record<string, readonly ProjectImage[]>> = {
   'what-s-color-ii-for-architects-and-designers': REEL_II.map(plateImage),
 };
 
-function showReel(slug: string, derived: Exhibition | undefined): readonly ProjectImage[] {
+export function showReel(slug: string, derived: Exhibition | undefined): readonly ProjectImage[] {
   const edition = EDITION_REELS[slug];
   if (edition) return edition;
   const own = showPhotos.get(slug)?.images ?? [];
@@ -94,7 +94,7 @@ function showReel(slug: string, derived: Exhibition | undefined): readonly Proje
 }
 
 /** The same for a commissioned project. */
-const commissionReel = (p: Project): readonly ProjectImage[] => leadWith(p.images, COMMISSION_LEADS[p.slug]);
+export const commissionReel = (p: Project): readonly ProjectImage[] => leadWith(p.images, COMMISSION_LEADS[p.slug]);
 
 /** Exhibitions: a list rather than a gallery, after the designer's layout. */
 export function exhibitionsPage(items: readonly Exhibition[], commissioned: readonly Project[] = []): Html {

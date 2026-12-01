@@ -1,9 +1,5 @@
 <?php
-/**
- * The Color Chart — `colourChartPage` in src/pages/index.ts: a page of type,
- * the statement written by the scroll on a desktop and simply standing on a
- * phone.
- */
+/** The Color Chart — `colourChartPage` in src/pages/index.ts: the statement, the photographs' reel, the way to order, and the chart's sections. */
 $cv_chart = cv_chart( get_queried_object() );
 
 cv_page( [

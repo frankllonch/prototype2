@@ -2291,6 +2291,56 @@ msgstr "Cambiar la fotografía"
 msgid "Remove"
 msgstr "Quitar"
 
+msgid "Only if it should differ from the title above, which the list shows."
+msgstr "Solo si debe ser distinto del título de arriba, que es el que muestra la lista."
+
+msgid "Where it was, one line per line, as the page should break it. Left empty, Where is used."
+msgstr "Dónde fue, una línea por línea, tal como la página debe partirlo. Si se deja vacío, se usa Dónde."
+
+msgid "e.g. From May 27 to June 26 2026. Left empty, it is made from the dates above."
+msgstr "p. ej. From May 27 to June 26 2026. Si se deja vacío, se compone con las fechas de arriba."
+
+msgid "Artists"
+msgstr "Artistas"
+
+msgid "A group show’s artists, as one line of names. Shown above the text."
+msgstr "Los artistas de una exposición colectiva, en una sola línea de nombres. Se muestra encima del texto."
+
+msgid "What’s Color? answers"
+msgstr "Respuestas de What’s Color?"
+
+msgid "I, II or III: the page closes on a link to that edition’s answers."
+msgstr "I, II o III: la página termina con un enlace a las respuestas de esa edición."
+
+msgid "Opens a commissioned project"
+msgstr "Abre un proyecto de encargo"
+
+msgid "The last part of that project’s address, e.g. silla-8-aoo-2019-2020. Its page opens from this row."
+msgstr "La última parte de la dirección de ese proyecto, p. ej. silla-8-aoo-2019-2020. Su página se abre desde esta fila."
+
+msgid "Thanks and credits, at the foot"
+msgstr "Agradecimientos y créditos, al pie"
+
+#, php-format
+msgid "The card is in the panel on the right, under %1$s: %2$s, %3$s and %4$s, one email per line."
+msgstr "La tarjeta está en el panel de la derecha, en %1$s: %2$s, %3$s y %4$s, con un correo electrónico por línea."
+
+msgid "Where the site’s two forms send: the Color Chart’s orders, and the Inquiries on Artwork. The addresses are never shown on the site."
+msgstr "Adónde se envían los dos formularios del sitio: los pedidos de la Carta de color y las consultas de Obra. Las direcciones nunca se muestran en el sitio."
+
+msgid "The address of her profile; the footer shows its handle."
+msgstr "La dirección de su perfil; el pie muestra su nombre de usuario."
+
+msgid "Send Artwork inquiries to"
+msgstr "Enviar las consultas de Obra a"
+
+msgid "The gallery’s address. Left empty, they go to the address above."
+msgstr "La dirección de la galería. Si se deja vacío, van a la dirección de arriba."
+
+#, php-format
+msgid "%s is the address the Inquiries form on Artwork writes to, the gallery’s. Left empty, those messages go to the address above."
+msgstr "%s es la dirección a la que escribe el formulario de consultas de Obra, la de la galería. Si se deja vacío, esos mensajes van a la dirección de arriba."
+
 #~ msgid "Settings → Site texts: “Where the order form sends”."
 #~ msgstr "Ajustes → Textos del sitio: «Enviar las consultas a»."
 

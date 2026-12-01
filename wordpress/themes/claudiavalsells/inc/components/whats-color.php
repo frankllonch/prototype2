@@ -37,12 +37,11 @@ function cv_wc_names( array $participants, ?string $within = null ): string {
 
 /** The opening view entire. */
 function cv_wc_opening( array $editions ): string {
-	$out = '<div class="wc" id="whats-color">' . cv_wc_write_on( (string) cv_option( 'cv_lead' ) );
+	$out = '<div class="wc wc-page" id="whats-color">' . cv_wc_note( (string) cv_option( 'cv_lead' ) );
 	foreach ( $editions as $edition ) {
-		// The inner wrapper is what fades in once the note stands written; the group itself belongs
-		// to the farewell.
+		// The numeral is a doorway to its edition, dressed as a name.
 		$out .= '<section class="wc-group"><div class="wc-rise">'
-			. '<p class="wc-numeral" aria-hidden="true">(' . esc_html( $edition['numeral'] ) . ')</p>'
+			. '<p class="wc-numeral"><a class="wc-name wc-numeral-link" href="' . esc_url( $edition['url'] ) . '" aria-label="What&rsquo;s Color? (' . esc_attr( $edition['numeral'] ) . ')">(' . esc_html( $edition['numeral'] ) . ')</a></p>'
 			. '<h2 class="sr-only">What&rsquo;s Color? (' . esc_html( $edition['numeral'] ) . ')</h2>'
 			. cv_wc_names( $edition['roster'] ?: $edition['participants'] )
 			. '</div></section>';
@@ -50,16 +49,8 @@ function cv_wc_opening( array $editions ): string {
 	return $out . cv_wc_texts( $editions ) . '</div>';
 }
 
-/**
- * The note, written as the reader scrolls — writeOn() in whats-color.ts, to
- * the number: each word revealed over its own slice of the section's travel, the
- * question given almost three times a word's share and followed by a held pause,
- * the slices fractions of a travel the stylesheet sets (--wc-write-length must
- * agree with SCREENS).
- */
-function cv_wc_write_on( string $text ): string {
-	// No note, no section: an empty one would still take its screens of scrolling, with nothing
-	// written in them.
+/** The note above the names, with the question in its band — note() in whats-color.ts. */
+function cv_wc_note( string $text ): string {
 	if ( '' === trim( $text ) ) {
 		return '';
 	}
@@ -67,50 +58,18 @@ function cv_wc_write_on( string $text ): string {
 		fn( $p ) => preg_split( '/\s+/u', trim( $p ) ),
 		preg_split( '/\R\s*\R/u', trim( $text ) )
 	);
-	$words   = array_merge( ...$paragraphs );
-	$screens = 2.4;
-	$cover   = $screens + 1;
-	$start   = 1;
-	$end     = 1 + 0.85 * ( $screens - 1 );
-	$marked  = fn( string $w ) => mb_strlen( $w ) > 1 && preg_match( '/[A-Z]/', $w ) && $w === mb_strtoupper( $w );
-	$weights = array_map( fn( $w ) => $marked( $w ) ? 3 : 1, $words );
-	$ask     = -1;
-	$last    = -1;
-	foreach ( $words as $i => $w ) {
-		if ( $marked( $w ) ) {
-			$ask  = $ask < 0 ? $i : $ask;
-			$last = $i;
-		}
-	}
-	if ( $ask > 0 ) {
-		$weights[ $ask - 1 ] = 2;
-	}
-	$pause = 14;
-	$total = array_sum( $weights ) + ( $last >= 0 ? $pause : 0 );
-	$at    = 0;
-	$i     = 0;
-	$count = count( $paragraphs );
-	$out   = '<section class="wc-write"><div class="wc-write-pin"><div class="wc-lead-block">';
+	$marked = fn( string $w ) => mb_strlen( $w ) > 1 && preg_match( '/[A-Z]/', $w ) && $w === mb_strtoupper( $w );
+	$count  = count( $paragraphs );
+	$out    = '<section class="wc-note"><div class="wc-note-pin"><div class="wc-lead-block">';
 	foreach ( $paragraphs as $p => $list ) {
 		$out .= '<p class="wc-lead' . ( $p > 0 && $p === $count - 1 ? ' wc-lead-call' : '' ) . '">';
 		$len  = count( $list );
 		foreach ( $list as $k => $word ) {
-			$n    = $i++;
-			$from = $start + ( $at / $total ) * ( $end - $start );
-			$at  += $weights[ $n ];
-			if ( $n === $last ) {
-				$at += $pause;
-			}
-			$width  = ( $weights[ $n ] / $total ) * ( $end - $start ) * 2.3;
-			$to     = min( $from + $width, $end + 0.04 );
 			$is_end = $k === $len - 1;
 			$joined = $marked( $word ) && ! $is_end && $marked( $list[ $k + 1 ] );
-			// %F, not %f: written the same whatever the server's locale, which in Spanish or Catalan
-			// would put a comma in the number and void the rule.
-			$range = sprintf( 'animation-range: cover %.2F%% cover %.2F%%', $from / $cover * 100, $to / $cover * 100 );
 			if ( $marked( $word ) && preg_match( '/^(.*?)([.,:;]*)$/u', $word, $parts ) ) {
 				$class = 'wc-ask'
-					. ( 0 === $n || ! $marked( $words[ $n - 1 ] ) ? ' wc-ask-start' : '' )
+					. ( $k > 0 && $marked( $list[ $k - 1 ] ) ? '' : ' wc-ask-start' )
 					. ( $joined ? '' : ' wc-ask-end' );
 				$inner = '<mark class="' . $class . '">' . esc_html( $parts[1] ) . ( $joined ? "\u{00A0}" : '' ) . '</mark>' . esc_html( $parts[2] );
 			} else {
@@ -118,8 +77,7 @@ function cv_wc_write_on( string $text ): string {
 			}
 			// The last two words of a paragraph held together, so it never ends on one word; joined
 			// words already carry their space inside the colour.
-			$gap  = $is_end || $joined ? '' : ( $k === $len - 2 ? '&nbsp;' : ' ' );
-			$out .= '<span class="wc-word" style="' . $range . '">' . $inner . '</span>' . $gap;
+			$out .= $inner . ( $is_end || $joined ? '' : ( $k === $len - 2 ? '&nbsp;' : ' ' ) );
 		}
 		$out .= '</p>';
 	}
@@ -154,6 +112,11 @@ function cv_wc_texts( array $editions ): string {
 	return $out . '</section>';
 }
 
+/** 'AC071 Pompeian red', or just the name where there is no code (edition II). */
+function cv_wc_colour_line( array $p ): string {
+	return implode( ' ', array_filter( [ $p['code'], $p['colourName'] ], 'strlen' ) );
+}
+
 /**
  * One participant's answer, for an edition the designer has not composed: the
  * name large, what they do beside it, the colour set in that colour, the answer
@@ -165,9 +128,9 @@ function cv_wc_answer( array $p ): string {
 		. ( $p['alias'] ? '<span class="wc-answer-alias">' . esc_html( $p['alias'] ) . '</span>' : '' )
 		. '</h2><p class="wc-answer-meta">'
 		. ( $p['role'] ? '<span class="wc-answer-role">' . esc_html( $p['role'] ) . '</span>' : '' );
-	if ( $p['code'] ) {
+	if ( $p['code'] || $p['colourName'] ) {
 		$out .= '<span class="wc-answer-code" style="' . sprintf( '--swatch: %s; --swatch-ink: var(--%s)', esc_attr( $p['colour'] ), cv_ink_on( $p['colour'] ) ) . '"><span class="wc-code-band">'
-			. esc_html( $p['code'] . ( $p['colourName'] ? ' ' . $p['colourName'] : '' ) ) . '</span></span>';
+			. esc_html( cv_wc_colour_line( $p ) ) . '</span></span>';
 	}
 	$out .= '</p>';
 	if ( $p['answer'] ) {
@@ -188,7 +151,7 @@ function cv_wc_edition( array $edition ): string {
 		. cv_wc_names( $edition['roster'] ?: $edition['participants'], $edition['numeral'] )
 		. ( $table ? cv_wc_sheet( $edition, $table ) : cv_wc_edition_list( $edition ) );
 	// The names, not the film: someone at the foot of an edition asking for all of What's Color?
-	$out .= '<p class="wc-back"><a href="' . esc_url( home_url( '/#whats-color' ) ) . '">All of What&rsquo;s Color?</a></p>'
+	$out .= '<p class="wc-back"><a href="' . esc_url( home_url( '/whats-color/' ) ) . '">All of What&rsquo;s Color?</a></p>'
 		. cv_wc_chart( $edition );
 	// The line the phone sheets close an edition on.
 	$about = cv_about();
@@ -390,7 +353,7 @@ function cv_wc_cell( array $p ): string {
 		. '</h2><p class="wc-cell-meta">'
 		. ( $role ? '<span class="wc-cell-role">' . esc_html( $role ) . '</span>' : '' )
 		. ( $also ? '<span class="wc-cell-role wc-cell-also">' . esc_html( $also ) . '</span>' : '' )
-		. ( $p['code'] ? '<span class="wc-cell-code" style="' . sprintf( '--swatch: %s; --swatch-ink: var(--%s)', esc_attr( $p['colour'] ), cv_ink_on( $p['colour'] ) ) . '"><span class="wc-code-band">' . esc_html( $p['code'] . ( $p['colourName'] ? ' ' . $p['colourName'] : '' ) ) . '</span></span>' : '' )
+		. ( $p['code'] || $p['colourName'] ? '<span class="wc-cell-code" style="' . sprintf( '--swatch: %s; --swatch-ink: var(--%s)', esc_attr( $p['colour'] ), cv_ink_on( $p['colour'] ) ) . '"><span class="wc-code-band">' . esc_html( cv_wc_colour_line( $p ) ) . '</span></span>' : '' )
 		. '</p>'
 		. ( $p['answer'] ? '<div class="wc-cell-text">' . $p['answer'] . '</div>' : '' )
 		. '</article>';
@@ -418,12 +381,19 @@ function cv_wc_film(): string {
 		. '<video class="wc-film-video" autoplay muted loop playsinline preload="auto" data-poster="' . esc_url( $poster ) . '">'
 		. '<source src="' . esc_url( cv_asset( 'video/whats-color.mp4' ) ) . '" type="video/mp4" media="(min-width: 900px)" />'
 		. '</video>'
-		. '<script>(function (v) { if (!matchMedia(\'(max-width: 899px)\').matches) v.poster = v.dataset.poster })(document.currentScript.previousElementSibling)</script>'
+		. '<script>(function (v) { if (!matchMedia(\'(max-width: 899px)\').matches) v.poster = v.dataset.poster; if (matchMedia(\'(prefers-reduced-motion: reduce)\').matches) { v.removeAttribute(\'autoplay\'); v.preload = \'none\' } })(document.currentScript.previousElementSibling)</script>'
+		// Sound on and off, in the film's top left corner; client/film.ts shows it and wires it up.
+		. '<button type="button" class="wc-film-sound" aria-pressed="false" aria-label="Sound on" hidden>'
+		. '<svg viewBox="0 0 28 22" aria-hidden="true" focusable="false">'
+		. '<path d="M1.5 7.5 H6.5 L13 2 V20 L6.5 14.5 H1.5 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>'
+		. '<path class="wc-sound-off" d="M18 7.5 L25 14.5 M25 7.5 L18 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>'
+		. '<path class="wc-sound-on" d="M17 7.5 Q19.5 11 17 14.5 M20.5 3.5 Q26 11 20.5 18.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>'
+		. '</svg></button>'
 		. '<noscript><style>.wc-film-video::-webkit-media-controls { display: none !important; }</style></noscript>'
 		. '</section>';
 }
 
-/** The start page's body, with or without About already open over it. */
-function cv_wc_opening_page(): string {
-	return '<h1 class="sr-only">What’s Color?</h1>' . cv_wc_film() . cv_wc_opening( cv_editions() );
+/** The start page's body, with or without About already open over it: the film, with the bar across its middle. */
+function cv_start_page(): string {
+	return '<h1 class="sr-only">' . esc_html( get_bloginfo( 'name' ) ) . '</h1>' . cv_wc_film() . '<div class="start-below" aria-hidden="true"></div>';
 }

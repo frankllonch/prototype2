@@ -28,12 +28,13 @@ function cv_menu(): array {
 function cv_rolled( string $text ): string {
 	$letters = '';
 	$i       = 0;
+	$cell    = 'roll' === cv_chrome()['hover'] ? 'roll' : 'scram';
 	foreach ( preg_split( '//u', $text, -1, PREG_SPLIT_NO_EMPTY ) as $ch ) {
 		$letters .= '' === trim( $ch )
 			? esc_html( $ch )
-			: '<span class="roll" data-ch="' . esc_attr( $ch ) . '" style="--i: ' . $i++ . '">' . esc_html( $ch ) . '</span>';
+			: '<span class="' . $cell . '" data-ch="' . esc_attr( $ch ) . '" style="--i: ' . $i++ . '">' . esc_html( $ch ) . '</span>';
 	}
-	return '<span class="roll-word" aria-hidden="true">' . $letters . '</span><span class="roll-text">' . esc_html( $text ) . '</span>';
+	return '<span class="roll-word" aria-hidden="true" style="--n: ' . $i . '">' . $letters . '</span><span class="roll-text">' . esc_html( $text ) . '</span>';
 }
 
 /**
@@ -48,7 +49,7 @@ function cv_top_bar(): string {
 		// Decoded before it is uppercased, since the site's name arrives already escaped and an
 		// entity's letters must not be touched; escaped once after.
 		. '<a class="wordmark" href="' . esc_url( home_url( '/' ) ) . '" data-roll>' . cv_rolled( mb_strtoupper( wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ) ) . '</a>'
-		. '<a class="top-soon" href="' . esc_url( home_url( '/#whats-color' ) ) . '"' . ( '/' === $path || str_starts_with( $path, '/whats-color/' ) ? ' aria-current="page"' : '' ) . ' data-roll>' . cv_rolled( "What\u{2019}s Color?" ) . '</a>'
+		. '<a class="top-soon" href="' . esc_url( home_url( '/whats-color/' ) ) . '"' . ( str_starts_with( $path, '/whats-color/' ) ? ' aria-current="page"' : '' ) . ' data-roll>' . cv_rolled( "What\u{2019}s Color?" ) . '</a>'
 		. '<nav class="menu" aria-label="Primary">';
 	foreach ( cv_menu() as $item ) {
 		$out .= sprintf(
@@ -72,8 +73,7 @@ function cv_top_bar(): string {
  * collections and how to reach her come in last.
  */
 function cv_about_overlay( bool $open = false ): string {
-	$a    = cv_about();
-	$card = $a['card'];
+	$a = cv_about();
 
 	$out = '<section class="about' . ( $open ? ' is-open' : '' ) . '" id="about" data-panel data-panel-url="' . esc_url( $a['url'] ) . '" aria-label="About">'
 		. '<div class="about-sheet">'
@@ -121,49 +121,85 @@ function cv_about_overlay( bool $open = false ): string {
 		$out .= '</section>';
 	}
 	if ( $a['collections'] ) {
+		$rows = cv_collection_rows();
 		$out .= '<section class="about-collections"><h3 class="about-label">Private collections</h3><ul class="about-collection-list">';
 		foreach ( $a['collections'] as $c ) {
-			$out .= '<li class="about-collection"><span class="about-collection-name">' . esc_html( $c['name'] ) . '</span>'
-				. '<span class="about-collection-place">' . esc_html( $c['place'] ) . '</span></li>';
+			$out .= '<li class="about-collection">' . cv_located(
+				'<span class="about-collection-name">' . esc_html( $c['name'] ) . '</span>'
+					. '<span class="about-collection-place">' . esc_html( $c['place'] ) . '</span>',
+				in_array( cv_row_id( $c['name'] ), $rows, true ) ? cv_row_id( $c['name'] ) : ''
+			) . '</li>';
 		}
 		$out .= '</ul></section>';
 	}
-	$out .= '</div>';
-
-	// How to reach her, above the copyright: the phone and emails from the About page's side
-	// panel.
-	if ( $card['phone'] || $card['emails'] ) {
-		$out .= '<address class="about-contact">';
-		if ( $card['phone'] ) {
-			$out .= '<a href="tel:' . esc_attr( preg_replace( '/\s+/', '', $card['phone'] ) ) . '">' . esc_html( $card['phone'] ) . '</a>';
-		}
-		foreach ( $card['emails'] as $email ) {
-			$out .= '<a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a>';
-		}
-		$out .= '</address>';
-	}
-	$out .= '<p class="about-foot"><b>' . esc_html( $card['name'] ) . '</b> ' . esc_html( $a['copyright'] ) . '</p>'
-		. '</div>';
+	$out .= '</div>' . cv_site_foot( 'about-site-foot' ) . '</div>';
 	if ( $a['images'] ) {
 		$out .= '<div class="about-viewer" data-about-viewer hidden>'
 			. '<figure class="about-viewer-plate" data-about-plate></figure>'
 			. '<p class="sr-only" data-about-count data-template="Photograph {n} of {total}" aria-live="polite"></p>'
 			. '</div>';
 	}
-	// Close and the chevron stand beside the panel, so that they can be drawn as the bar is, the
-	// negative of whatever passes under them: a blend only sees what shares its stacking context.
 	return $out . '</section>'
 		. '<a class="about-close" href="' . ( $open ? esc_url( home_url( '/' ) ) : '#' ) . '" data-panel-close="about">Close</a>'
-		. '<div class="about-cue" data-about-cue aria-hidden="true"><svg viewBox="0 0 28 16" focusable="false">'
-		. '<path d="M1.5 1.5 L14 13 L26.5 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg></div>'
-		// The chevrons for the photographs, beside the panel for the same reason, and only when
-		// there is more than one to step through.
+		. '<button type="button" class="about-cue" data-about-cue aria-label="Scroll down"><svg viewBox="0 0 28 16" aria-hidden="true" focusable="false">'
+		. '<path d="M1.5 1.5 L14 13 L26.5 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg></button>'
 		. ( count( $a['images'] ) > 1
 			? '<button type="button" class="about-viewer-step is-prev" data-about-step="-1" aria-label="Previous photograph">'
 				. cv_step_chevron( -1 ) . '</button>'
 				. '<button type="button" class="about-viewer-step is-next" data-about-step="1" aria-label="Next photograph">'
 				. cv_step_chevron( 1 ) . '</button>'
 			: '' );
+}
+
+/** An entry of About's record as a link to its row in the Exhibitions list (client/locate.ts). */
+function cv_located( string $inner, string $row ): string {
+	return '' === $row
+		? $inner
+		: '<a class="about-go hrow" href="' . esc_url( home_url( '/exhibitions/' ) ) . '#' . esc_attr( $row ) . '" data-locate="' . esc_attr( $row ) . '">' . $inner . '</a>';
+}
+
+/** The anchor of a row of the Exhibitions list that has no entry of its own: `rowId` in src/content/exhibitions-list.ts. */
+function cv_row_id( string $title, ?int $year = null ): string {
+	$plain = strtolower( remove_accents( $title . ' ' . ( $year ?: '' ) ) );
+	return 'row-' . trim( (string) preg_replace( '/[^a-z0-9]+/', '-', $plain ), '-' );
+}
+
+/** The rows the Exhibitions list gives the private collections. */
+function cv_collection_rows(): array {
+	return array_map( fn( array $c ) => cv_row_id( $c['name'] ), cv_about()['collections'] );
+}
+
+/**
+ * The contact footer, after the designer's Figma footer: who to write to and
+ * where to follow her, then the copyright line and the credit — `siteFoot` in
+ * src/components/layout.ts.
+ */
+function cv_site_foot( string $class = '' ): string {
+	$a      = cv_about();
+	$emails = $a['card']['emails'];
+	$lines  = [];
+	foreach ( [ 'Artwork Inquiries', "Other\u{2019}s" ] as $i => $label ) {
+		if ( ! empty( $emails[ $i ] ) ) {
+			$lines[] = $label . ': <a href="mailto:' . esc_attr( $emails[ $i ] ) . '">' . esc_html( $emails[ $i ] ) . '</a>';
+		}
+	}
+	$instagram = cv_instagram();
+	if ( $instagram ) {
+		$lines[] = 'Instagram: <a href="' . esc_url( $instagram['url'] ) . '" target="_blank" rel="noopener">' . esc_html( $instagram['handle'] ) . '</a>';
+	}
+	return '<footer class="site-foot' . ( '' !== $class ? ' ' . esc_attr( $class ) : '' ) . '">'
+		. ( $lines ? '<p>' . implode( '<br />', $lines ) . '</p>' : '' )
+		. '<p><b>' . esc_html( $a['card']['name'] ) . '</b> ' . esc_html( $a['copyright'] ) . '<br />Web design by Frank Llonch &amp; Laia Puig</p>'
+		. '</footer>';
+}
+
+/** Her Instagram, from Settings → Site texts: the address, and the handle read off it. */
+function cv_instagram(): ?array {
+	$url = trim( (string) cv_option( 'cv_instagram', 'https://www.instagram.com/claudiavalsells/' ) );
+	if ( ! preg_match( '#^https?://[^/]+/([^/?\#]+)#', $url, $m ) ) {
+		return null;
+	}
+	return [ 'url' => $url, 'handle' => '@' . $m[1] ];
 }
 
 /**
@@ -180,12 +216,13 @@ function cv_about_reel_sizes( int $id ): string {
 function cv_about_show_list( array $shows ): string {
 	$out = '<ul class="about-show-list">';
 	foreach ( $shows as $show ) {
-		$out .= '<li class="about-show"><span class="about-show-when">' . esc_html( $show['when'] ) . '</span>'
-			. '<span class="about-show-title">' . esc_html( $show['title'] ) . '</span>';
+		// A line between the parts, as the static page has, for the quote-mark pass.
+		$inner = '<span class="about-show-when">' . esc_html( $show['when'] ) . "</span>\n"
+			. '<span class="about-show-title">' . esc_html( $show['title'] ) . "</span>\n";
 		foreach ( $show['lines'] as $line ) {
-			$out .= '<span class="about-show-line">' . esc_html( $line ) . '</span>';
+			$inner .= '<span class="about-show-line">' . esc_html( $line ) . "</span>\n";
 		}
-		$out .= '</li>';
+		$out .= '<li class="about-show">' . cv_located( $inner, (string) ( $show['row'] ?? '' ) ) . '</li>';
 	}
 	return $out . '</ul>';
 }
@@ -239,7 +276,6 @@ function cv_lightbox(): string {
 		. '</div>';
 }
 
-/** The hint that there is more below, on the pages that open on a full screen of something. */
 /**
  * The start page's chevron on its side, for every viewer's Previous and Next:
  * the cue's drawing, size and weight (components/scroll-cue.ts, stepChevron).
@@ -249,8 +285,9 @@ function cv_step_chevron( int $by ): string {
 	return '<svg class="step-chevron" viewBox="0 0 16 28" aria-hidden="true" focusable="false"><path d="' . $d . '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>';
 }
 
+/** The hint that there is more below, on the pages that open on a full screen of something. */
 function cv_scroll_cue( string $mode ): string {
-	return '<div class="scroll-cue scroll-cue-' . esc_attr( $mode ) . '" data-scroll-cue aria-hidden="true">'
-		. '<svg viewBox="0 0 28 16" focusable="false"><path d="M1.5 1.5 L14 13 L26.5 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg>'
-		. '</div>';
+	return '<button type="button" class="scroll-cue scroll-cue-' . esc_attr( $mode ) . '" data-scroll-cue aria-label="Scroll down">'
+		. '<svg viewBox="0 0 28 16" aria-hidden="true" focusable="false"><path d="M1.5 1.5 L14 13 L26.5 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg>'
+		. '</button>';
 }

@@ -5,24 +5,29 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** `$item`: title, lines (list of strings), when, text (html), images ([{id, caption}]). */
+/** `$item`: title, lines (list of strings), when, text (html), images ([{id, caption}]); a show's also kind and artists. */
 function cv_sheet_body( array $item ): string {
 	$images = $item['images'];
 	$n      = count( $images );
 	$lines  = array_values( array_filter( $item['lines'] ?? [], fn( $l ) => '' !== trim( $l ) ) );
 
-	$out = '<div class="sheet" data-reader data-sheet>'
+	$kind    = (string) ( $item['kind'] ?? '' );
+	$artists = (string) ( $item['artists'] ?? '' );
+
+	$out = '<div class="sheet' . ( $kind ? ' is-' . esc_attr( $kind ) : '' ) . '" data-reader data-sheet>'
 		. '<div class="sheet-text" data-sheet-text tabindex="-1">'
 		. '<header class="sheet-head">'
 		. '<h2 class="sheet-title">' . esc_html( $item['title'] ) . '</h2>';
 	if ( $lines ) {
-		$out .= '<p class="sheet-lines">' . implode( '<br />', array_map( 'esc_html', $lines ) ) . '</p>';
+		$out .= '<p class="sheet-lines">' . implode( ' <br class="sheet-br" />', array_map( 'esc_html', $lines ) ) . '</p>';
 	}
 	if ( '' !== $item['when'] ) {
 		$out .= '<p class="sheet-when">' . esc_html( $item['when'] ) . '</p>';
 	}
 	$out .= '</header>'
-		. '<div class="sheet-prose">' . $item['text'] . '</div>'
+		. '<div class="sheet-prose' . ( $artists ? ' has-artists' : '' ) . '">'
+		. ( $artists ? '<p class="sheet-artists">' . esc_html( $artists ) . '</p>' : '' )
+		. $item['text'] . '</div>'
 		. '</div>'
 		. '<button type="button" class="sheet-more" data-expand="text" aria-pressed="false" aria-label="Read the whole text">'
 		. '<svg viewBox="0 0 36 36" aria-hidden="true">'

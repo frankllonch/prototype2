@@ -13,7 +13,7 @@ import type { ProjectImage } from '../content/types.ts';
 const TITLE = 'Artist colour chart for architects and designers';
 
 /** The sections the sheet sets, in three columns; About a colour chart is not on it. */
-const SET = ['Features', 'Technical characteristics'];
+export const SET = ['Features', 'Technical characteristics'];
 
 /**
  * A section's blocks dealt into three columns, left to right and then down

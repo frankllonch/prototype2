@@ -68,7 +68,7 @@ function cv_negative( string $hex ): string {
 
 /** The list as custom properties for the document: `--hues`, `--hue-N`, `--neg-N`. */
 function cv_hue_vars(): string {
-	$hues = array_map( fn( $y ) => cv_vivid( $y['colour'] ), cv_years() );
+	$hues = cv_chrome()['hues'];
 	$out  = [ '--hues:' . count( $hues ) ];
 	foreach ( $hues as $i => $hue ) {
 		$out[] = "--hue-$i:$hue";

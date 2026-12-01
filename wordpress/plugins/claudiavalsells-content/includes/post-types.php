@@ -97,7 +97,7 @@ function cvc_register_post_types(): void {
 		] ),
 		'description'  => __( 'One edition of What’s Color?: Claudia’s paragraphs in the order the page sets them between the entries, and the people who answered.', 'claudiavalsells' ),
 		'public'       => true,
-		'has_archive'  => false,
+		'has_archive'  => 'whats-color',
 		'rewrite'      => [ 'slug' => 'whats-color', 'with_front' => false ],
 		'menu_icon'    => 'dashicons-color-picker',
 		'menu_position' => 8,
@@ -214,6 +214,17 @@ function cvc_sanitize_lines( $value ): string {
 	return implode( "\n", $lines );
 }
 
+/** The last part of an entry's address; on its own, sanitize_title() would take the field's key for an empty value. */
+function cvc_sanitize_slug( $value ): string {
+	return is_string( $value ) ? sanitize_title( $value ) : '';
+}
+
+/** A What's Color? edition's numeral: I, II, III… */
+function cvc_sanitize_numeral( $value ): string {
+	$numeral = is_string( $value ) ? strtoupper( trim( $value ) ) : '';
+	return preg_match( '/^[IVX]{1,6}$/', $numeral ) ? $numeral : '';
+}
+
 function cvc_sanitize_html( $value ): string {
 	return is_string( $value ) ? wp_kses_post( $value ) : '';
 }
@@ -251,6 +262,12 @@ function cvc_register_meta(): void {
 	cvc_field( 'exhibition', '_cv_to', 'string' );
 	cvc_field( 'exhibition', '_cv_kind', 'string', '', 'cvc_sanitize_kind' );
 	cvc_field( 'exhibition', '_cv_note', 'string', '', 'cvc_sanitize_lines' );
+	cvc_field( 'exhibition', '_cv_commission', 'string', '', 'cvc_sanitize_slug' );
+	cvc_field( 'exhibition', '_cv_heading', 'string', '', 'cvc_sanitize_lines' );
+	cvc_field( 'exhibition', '_cv_lines', 'string', '', 'cvc_sanitize_lines' );
+	cvc_field( 'exhibition', '_cv_page_when', 'string' );
+	cvc_field( 'exhibition', '_cv_artists', 'string' );
+	cvc_field( 'exhibition', '_cv_answers', 'string', '', 'cvc_sanitize_numeral' );
 
 	// An edition of What's Color?, and a person who answered.
 	cvc_field( 'wc_edition', '_cv_numeral', 'string' );
@@ -268,7 +285,6 @@ function cvc_register_meta(): void {
 	// About (the red card and the record) and the Colour Chart, which are pages.
 	cvc_field( 'page', '_cv_city', 'string' );
 	cvc_field( 'page', '_cv_born', 'string' );
-	cvc_field( 'page', '_cv_phone', 'string' );
 	cvc_field( 'page', '_cv_emails', 'string', '', 'cvc_sanitize_lines' );
 	cvc_field( 'page', '_cv_collections', 'string', '', 'cvc_sanitize_lines' );
 	cvc_field( 'page', '_cv_copyright', 'string' );

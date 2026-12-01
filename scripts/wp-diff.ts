@@ -20,6 +20,7 @@ function firstDir(dir: string): string | undefined {
 
 const DEFAULT_ROUTES = [
   '/',
+  '/whats-color/',
   '/artwork/',
   `/artwork/${firstDir(path.join(DIST, 'artwork')) ?? ''}/`,
   '/exhibitions/',
@@ -67,6 +68,8 @@ function normalise(html: string, origin: 'static' | 'wp'): string {
     const kept = [...attrs.matchAll(/\s(class|loading|decoding)="[^"]*"/g)].map((m) => m[0]).join('');
     return `<img${kept}>`;
   });
+  // A line break is one however it is closed: the import's parser writes <br>, the sheets <br />.
+  s = s.replace(/<br\s*\/?>/g, '<br />');
   // A <div> with no attributes, or an empty <i>, <em>, <span>, is a wrapper the source HTML left
   // behind, not a hook anything styles; the import drops them, the static build keeps them.
   s = s.replace(/<\/?div>/g, '');
@@ -75,9 +78,9 @@ function normalise(html: string, origin: 'static' | 'wp'): string {
   // WordPress — set aside until that is decided (docs/wordpress-migration.md), unless --all asks
   // for it.
   if (!all) s = s.replace(/<section class="about-shows[^"]*">[\s\S]*?<\/section>/g, '<section class="about-shows"></section>');
-  // Fractions in inline custom properties, to three places: a tile's aspect computed from the
-  // crop's pixels on one side and the upload's on the other can differ in the fourth.
-  s = s.replace(/style="[^"]*"/g, (m) => m.replace(/(\d+\.\d{3})\d+/g, '$1'));
+  // Fractions in inline custom properties, rounded to three places: a tile's aspect computed from
+  // the crop's pixels on one side and the upload's on the other can differ in the fourth.
+  s = s.replace(/style="[^"]*"/g, (m) => m.replace(/\d+\.\d{4,}/g, (n) => Number(n).toFixed(3)));
   s = s.replace(/\s+/g, ' ').replace(/\s+>/g, '>').replace(/\s+\/>/g, ' />').replace(/>\s+/g, '>').replace(/\s+</g, '<').trim();
   // The order form posts to the plugin's endpoint; the static build to whatever INQUIRIES_ENDPOINT
   // was set to, or nowhere.

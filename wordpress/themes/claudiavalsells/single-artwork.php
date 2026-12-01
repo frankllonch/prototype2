@@ -10,6 +10,7 @@ cv_page( [
 	'path'        => '/artwork/',
 	// No menu over a painting: its corners say where to go instead.
 	'bodyClass'   => 'is-detail',
+	'foot'        => false,
 ] );
 get_header();
 echo cv_artwork_detail( $cv_post );

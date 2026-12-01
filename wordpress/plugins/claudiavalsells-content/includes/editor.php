@@ -62,6 +62,12 @@ function cvc_editor_fields(): array {
 					[ 'key' => '_cv_year_end', 'label' => __( 'Ended in year', 'claudiavalsells' ), 'type' => 'number', 'help' => __( 'Only when it ran into another year.', 'claudiavalsells' ) ],
 					[ 'key' => '_cv_kind', 'label' => __( 'In the record as', 'claudiavalsells' ), 'type' => 'select', 'options' => $kinds, 'help' => __( 'Which column of About lists it.', 'claudiavalsells' ) ],
 					[ 'key' => '_cv_note', 'label' => __( 'Note', 'claudiavalsells' ), 'type' => 'textarea' ],
+					[ 'key' => '_cv_heading', 'label' => __( 'Name on its page', 'claudiavalsells' ), 'type' => 'textarea', 'help' => __( 'Only if it should differ from the title above, which the list shows.', 'claudiavalsells' ) ],
+					[ 'key' => '_cv_lines', 'label' => __( 'Under the name', 'claudiavalsells' ), 'type' => 'textarea', 'help' => __( 'Where it was, one line per line, as the page should break it. Left empty, Where is used.', 'claudiavalsells' ) ],
+					[ 'key' => '_cv_page_when', 'label' => __( 'When, on its page', 'claudiavalsells' ), 'type' => 'text', 'help' => __( 'e.g. From May 27 to June 26 2026. Left empty, it is made from the dates above.', 'claudiavalsells' ) ],
+					[ 'key' => '_cv_artists', 'label' => __( 'Artists', 'claudiavalsells' ), 'type' => 'textarea', 'help' => __( 'A group show’s artists, as one line of names. Shown above the text.', 'claudiavalsells' ) ],
+					[ 'key' => '_cv_answers', 'label' => __( 'What’s Color? answers', 'claudiavalsells' ), 'type' => 'text', 'help' => __( 'I, II or III: the page closes on a link to that edition’s answers.', 'claudiavalsells' ) ],
+					[ 'key' => '_cv_commission', 'label' => __( 'Opens a commissioned project', 'claudiavalsells' ), 'type' => 'text', 'help' => __( 'The last part of that project’s address, e.g. silla-8-aoo-2019-2020. Its page opens from this row.', 'claudiavalsells' ) ],
 				],
 			],
 			'wc_edition' => [
@@ -91,7 +97,6 @@ function cvc_editor_fields(): array {
 				'fields' => [
 					[ 'key' => '_cv_city', 'label' => __( 'City', 'claudiavalsells' ), 'type' => 'text' ],
 					[ 'key' => '_cv_born', 'label' => __( 'Year', 'claudiavalsells' ), 'type' => 'text', 'help' => __( 'The year under her name on the card.', 'claudiavalsells' ) ],
-					[ 'key' => '_cv_phone', 'label' => __( 'Phone', 'claudiavalsells' ), 'type' => 'text' ],
 					[ 'key' => '_cv_emails', 'label' => __( 'Emails', 'claudiavalsells' ), 'type' => 'textarea', 'help' => __( 'One per line.', 'claudiavalsells' ) ],
 					[ 'key' => '_cv_collections', 'label' => __( 'Private collections', 'claudiavalsells' ), 'type' => 'textarea', 'help' => __( 'One per line: Name | Place', 'claudiavalsells' ) ],
 					[ 'key' => '_cv_copyright', 'label' => __( 'Closing line', 'claudiavalsells' ), 'type' => 'text' ],
@@ -113,12 +118,14 @@ add_action( 'init', function () {
 	register_block_style( 'core/paragraph', [ 'name' => 'lead', 'label' => __( 'Statement, in capitals', 'claudiavalsells' ) ] );
 	register_block_style( 'core/paragraph', [ 'name' => 'note', 'label' => __( 'Credits, smaller', 'claudiavalsells' ) ] );
 	register_block_style( 'core/paragraph', [ 'name' => 'cta', 'label' => __( 'Call to act, leaning', 'claudiavalsells' ) ] );
+	register_block_style( 'core/group', [ 'name' => 'thanks', 'label' => __( 'Thanks and credits, at the foot', 'claudiavalsells' ) ] );
 } );
 
 /** The blocks a page of this site can be made of. */
 add_filter( 'allowed_block_types_all', function ( $allowed, $context ) {
 	return [
 		'core/paragraph',
+		'core/group',
 		'core/heading',
 		'core/image',
 		'core/gallery',

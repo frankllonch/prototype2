@@ -13,7 +13,9 @@ function cvc_option_defaults(): array {
 		'cv_tagline'      => 'Claudia Valsells — an artist working with colour as material, language and subject.',
 		'cv_lead'         => '',
 		'cv_loader_lines' => "CLAUDIA VALSELLS\n1969\nAlzueta Gallery\nBarcelona, Spain\n© All Rights Reserved",
+		'cv_instagram'    => 'https://www.instagram.com/claudiavalsells/',
 		'cv_inquiry_to'   => '',
+		'cv_inquiry_to_gallery' => '',
 		'cv_inquiry_cap'  => 60,
 	];
 }
@@ -28,12 +30,14 @@ add_action( 'admin_init', function () {
 	register_setting( 'cvc_site', 'cv_tagline', [ 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ] );
 	register_setting( 'cvc_site', 'cv_lead', [ 'type' => 'string', 'sanitize_callback' => 'sanitize_textarea_field' ] );
 	register_setting( 'cvc_site', 'cv_loader_lines', [ 'type' => 'string', 'sanitize_callback' => 'sanitize_textarea_field' ] );
+	register_setting( 'cvc_site', 'cv_instagram', [ 'type' => 'string', 'sanitize_callback' => 'esc_url_raw' ] );
 	register_setting( 'cvc_site', 'cv_inquiry_to', [ 'type' => 'string', 'sanitize_callback' => 'sanitize_email' ] );
+	register_setting( 'cvc_site', 'cv_inquiry_to_gallery', [ 'type' => 'string', 'sanitize_callback' => 'sanitize_email' ] );
 	register_setting( 'cvc_site', 'cv_inquiry_cap', [ 'type' => 'integer', 'sanitize_callback' => 'absint' ] );
 
 	add_settings_section( 'cvc_texts', __( 'Texts', 'claudiavalsells' ), '__return_false', 'cvc_site' );
 	add_settings_section( 'cvc_desk', __( 'The order desk', 'claudiavalsells' ), function () {
-		echo '<p>' . esc_html__( 'Where the Color Chart’s order form sends. The address is never shown on the site.', 'claudiavalsells' ) . '</p>';
+		echo '<p>' . esc_html__( 'Where the site’s two forms send: the Color Chart’s orders, and the Inquiries on Artwork. The addresses are never shown on the site.', 'claudiavalsells' ) . '</p>';
 	}, 'cvc_site' );
 
 	$text = function ( string $key, string $kind = 'text', array $attrs = [] ) {
@@ -53,7 +57,9 @@ add_action( 'admin_init', function () {
 	add_settings_field( 'cv_tagline', __( 'Description', 'claudiavalsells' ), $text( 'cv_tagline', 'text', [ 'help' => __( 'What search engines show under the site’s name.', 'claudiavalsells' ) ] ), 'cvc_site', 'cvc_texts' );
 	add_settings_field( 'cv_lead', __( 'What’s Color? — the note above the names', 'claudiavalsells' ), $text( 'cv_lead', 'textarea', [ 'rows' => 4 ] ), 'cvc_site', 'cvc_texts' );
 	add_settings_field( 'cv_loader_lines', __( 'The opening screen', 'claudiavalsells' ), $text( 'cv_loader_lines', 'textarea', [ 'rows' => 5, 'help' => __( 'Five lines, one per line.', 'claudiavalsells' ) ] ), 'cvc_site', 'cvc_texts' );
+	add_settings_field( 'cv_instagram', 'Instagram', $text( 'cv_instagram', 'url', [ 'help' => __( 'The address of her profile; the footer shows its handle.', 'claudiavalsells' ) ] ), 'cvc_site', 'cvc_texts' );
 	add_settings_field( 'cv_inquiry_to', __( 'Send inquiries to', 'claudiavalsells' ), $text( 'cv_inquiry_to', 'email' ), 'cvc_site', 'cvc_desk' );
+	add_settings_field( 'cv_inquiry_to_gallery', __( 'Send Artwork inquiries to', 'claudiavalsells' ), $text( 'cv_inquiry_to_gallery', 'email', [ 'help' => __( 'The gallery’s address. Left empty, they go to the address above.', 'claudiavalsells' ) ] ), 'cvc_site', 'cvc_desk' );
 	add_settings_field( 'cv_inquiry_cap', __( 'At most, per day', 'claudiavalsells' ), $text( 'cv_inquiry_cap', 'number', [ 'help' => __( 'A ceiling on messages a day, against a flood.', 'claudiavalsells' ) ] ), 'cvc_site', 'cvc_desk' );
 } );
 

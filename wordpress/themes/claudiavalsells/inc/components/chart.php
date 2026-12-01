@@ -5,99 +5,74 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** The share of the run the statement is written over; the rest brings the page in under it. */
-const CV_CHART_WRITTEN_BY = 0.8;
+/** The page's title, semibold 45 in capitals. */
+const CV_CHART_TITLE = 'Artist colour chart for architects and designers';
 
-/** The four that arrive after the sentence: the way to order, the price, the thanks, the foot. */
-const CV_CHART_ARRIVING = 4;
-
-/** A share of the run as the static site prints it: a percentage to two places. */
-function cv_chart_pc( float $share ): string {
-	return sprintf( '%.2F', $share * 100 );
-}
-
-/** Where each of the four comes in, as a slice of the run. */
-function cv_chart_arriving( int $i ): string {
-	$step = ( 1 - CV_CHART_WRITTEN_BY ) / ( CV_CHART_ARRIVING + 1 );
-	$from = CV_CHART_WRITTEN_BY + $i * $step;
-	$to   = min( $from + $step * 2, 1 );
-	return 'animation-range: ' . cv_chart_pc( $from ) . '% ' . cv_chart_pc( $to ) . '%';
-}
-
-/** The words of one line of the statement. */
-function cv_chart_words( string $markup ): array {
-	$text = html_entity_decode( wp_strip_all_tags( $markup ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
-	return preg_split( '/[\s\p{Z}]+/u', $text, -1, PREG_SPLIT_NO_EMPTY ) ?: [];
-}
-
-/** The statement, written by the scroll — `written` in colour-chart.ts. */
-function cv_chart_written( array $paragraphs ): array {
-	$lines = [];
-	foreach ( $paragraphs as $paragraph ) {
-		$lines[] = array_map( 'cv_chart_words', preg_split( '#<br\s*/?>#i', (string) $paragraph ) ?: [] );
-	}
-	$words = fn( array $halves ): int => array_sum( array_map( 'count', $halves ) );
-	// Never nought: the run is divided by it, and an empty page is one slice.
-	$total = max( 1, array_sum( array_map( $words, $lines ) ) );
-
-	$n     = 0;
-	$block = '<div class="chart-statement">';
-	foreach ( $lines as $halves ) {
-		$block .= '<p>';
-		foreach ( $halves as $h => $half ) {
-			$block .= $h > 0 ? '<br />' : '';
-			foreach ( $half as $i => $word ) {
-				$from   = ( ( $n + 1 ) / ( $total + 1 ) ) * CV_CHART_WRITTEN_BY;
-				$to     = ( ( $n + 2 ) / ( $total + 1 ) ) * CV_CHART_WRITTEN_BY;
-				$block .= ( $i > 0 ? ' ' : '' )
-					. '<span class="chart-word" style="--w0:' . sprintf( '%.4F', $from ) . ';--w1:' . sprintf( '%.4F', $to ) . ';animation-range: ' . cv_chart_pc( $from ) . '% ' . cv_chart_pc( $to ) . '%">' . esc_html( $word ) . '</span>';
-				$n++;
+/**
+ * A section's blocks dealt into three columns, left to right and then down
+ * again, as the sheet deals them — `columns` in colour-chart.ts.
+ */
+function cv_chart_columns( array $section ): string {
+	$out = '<section class="chart-section"><h2 class="chart-section-title chart-in">' . esc_html( $section['title'] ) . '</h2><div class="chart-cols">';
+	for ( $c = 0; $c < 3; $c++ ) {
+		$out .= '<div class="chart-col">';
+		foreach ( $section['blocks'] as $n => $block ) {
+			if ( $n % 3 === $c ) {
+				$out .= '<p class="chart-in" style="--n:' . $n . '">' . $block . '</p>';
 			}
 		}
-		$block .= '</p>';
+		$out .= '</div>';
 	}
-	$block .= '</div>';
+	return $out . '</div></section>';
+}
 
-	$opening = max( 1, $words( $lines[0] ?? [] ) );
-	return [ 'block' => $block, 'reveal' => ( ( $opening + 0.5 ) / ( $total + 1 ) ) * CV_CHART_WRITTEN_BY ];
+/**
+ * The photographs of the chart in use, in a reel between the statement and Order
+ * yours: About's reel, carried along by the scroll — `chartReel` in colour-chart.ts.
+ */
+function cv_chart_reel( array $images ): string {
+	$n   = count( $images );
+	$out = '<div class="chart-reel about-reel" data-about-reel data-chart-reel><div class="about-reel-track" data-about-track>';
+	foreach ( $images as $i => $image ) {
+		$out .= '<a class="about-reel-item" href="#chart-photographs" data-panel-open="chart-photographs" data-chart-photo="' . $i . '" aria-label="Photograph ' . ( $i + 1 ) . ' of ' . $n . '">'
+			. cv_image( $image['id'], cv_about_reel_sizes( $image['id'] ) )
+			. '</a>';
+	}
+	$out .= '</div>';
+	if ( $n > 1 ) {
+		$out .= '<button type="button" class="about-reel-step is-prev" data-about-reel-step="-1" aria-label="Earlier photographs" hidden>' . cv_step_chevron( -1 ) . '</button>'
+			. '<button type="button" class="about-reel-step is-next" data-about-reel-step="1" aria-label="More photographs" hidden>' . cv_step_chevron( 1 ) . '</button>';
+	}
+	return $out . '</div>';
 }
 
 /** The page — `colourChart` in colour-chart.ts. */
 function cv_colour_chart( array $chart ): string {
-	$written = cv_chart_written( $chart['statement'] );
-	$about   = cv_about();
-
-	$out = '<div class="chart" data-chart-reveal="' . sprintf( '%.4F', $written['reveal'] ) . '" data-chart-written="' . CV_CHART_WRITTEN_BY . '">'
-		. '<div class="chart-page">'
-		// The bar names the page; the heading is here for the document's structure and for anything
-		// reading the page rather than looking at it.
-		. '<h1 class="sr-only">Color Chart</h1>'
-		. $written['block']
+	// The opening: the title and the statement, with the photographs under it, which the scroll
+	// carries round.
+	$out = '<div class="chart" data-chart><div class="chart-page">'
+		. '<div class="chart-hold"><div class="chart-held">'
+		. '<div class="chart-opening"><div class="chart-stage"><div class="chart-statement">'
+		. '<h1 class="chart-title">' . esc_html( CV_CHART_TITLE ) . '</h1>';
+	foreach ( $chart['statement'] as $paragraph ) {
+		$out .= '<p>' . $paragraph . '</p>';
+	}
+	$out .= '</div></div></div>'
+		. ( $chart['photographs'] ? cv_chart_reel( $chart['photographs'] ) : '' )
+		. '</div></div>'
 		// An anchor to a real section further down the document: with scripting the click opens the
 		// form over the page; without it the same href walks to it.
-		. '<a class="chart-order chart-in" style="' . cv_chart_arriving( 0 ) . '" href="#inquiries" data-inquiries-open> Order yours '
+		. '<a class="chart-order" href="#inquiries" data-inquiries-open> Order yours '
 		. '<svg class="chart-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.4 9.6 9.4 2.6M4.3 2.6h5.1v5.1" fill="none" stroke="currentColor" stroke-width="1.2" /></svg> '
 		. '<svg class="chart-arrow-phone" viewBox="0 0 22.5 22" aria-hidden="true" focusable="false"><path d="M1.5 1.5H21V22M1.2 20.97 20.6 1.57" fill="none" stroke="currentColor" stroke-width="3" /></svg> '
 		. '</a>';
 	if ( '' !== $chart['price'] ) {
-		$out .= '<p class="chart-price chart-in" style="' . cv_chart_arriving( 1 ) . '">Cost: <b>' . esc_html( $chart['price'] ) . '</b></p>';
+		$out .= '<p class="chart-price">Cost: <b>' . esc_html( $chart['price'] ) . '</b></p>';
 	}
-	// Her thanks, and a way of seeing who they are to: the photographs people have sent her of
-	// the chart in use.
-	$out .= '<p class="chart-thanks chart-in" style="' . cv_chart_arriving( 2 ) . '">'
-		. ( $chart['photographs'] ? '<a href="#chart-photographs" data-panel-open="chart-photographs">Thanks to everyone!</a>' : 'Thanks to everyone!' )
-		. '</p>'
-		// The site's own line, the one at the foot of the About sheet, read from where that one is;
-		// its sign written as the static page writes it.
-		. '<footer class="chart-footer chart-in" style="' . cv_chart_arriving( 3 ) . '"><b>' . esc_html( $about['card']['name'] ) . '</b> '
-		. str_replace( '©', '&copy;', esc_html( $about['copyright'] ) ) . '</footer>'
-		. '</div>'
-		// The run the writing is divided over: a strip of nothing behind the page, there to be
-		// scrolled through, and in the markup so the page can be read by the scroll on its first
-		// paint.
-		. '<div class="chart-runway" aria-hidden="true"></div>'
-		. '</div>';
-	return $out;
+	$out .= implode( '', array_map( 'cv_chart_columns', $chart['sections'] ) );
+	// Her thanks: the photographs are in the reel under the statement, and the line only answers
+	// the pointer in a colour, as the index rows do.
+	return $out . '<p class="chart-thanks chart-in"><span class="hrow">Thanks to everyone!</span></p></div></div>';
 }
 
 /**
@@ -108,25 +83,15 @@ function cv_chart_photographs( array $chart ): string {
 	if ( ! $chart['photographs'] ) {
 		return '';
 	}
-	$plates = cv_plates_body( [
-		'title'  => 'Thanks to everyone!',
-		'venue'  => '',
-		'from'   => '',
-		'to'     => '',
-		'year'   => 0,
-		'images' => $chart['photographs'],
-	] );
-	// A show always has a year under its name; these have nothing to say there, and the line is
-	// left out rather than left empty.
-	$plates = str_replace( '<p class="sheet-when"></p>', '', $plates );
+	$plates = cv_plates( [ 'title' => 'Thanks to everyone!' ], $chart['photographs'] );
 	return '<div class="panels"><article class="panel" id="chart-photographs" data-panel>'
 		. '<a class="panel-close" href="#" data-panel-close>Close</a>'
 		. $plates
 		. '</article></div>';
 }
 
-/** The order form, over the page. */
-function cv_inquiries(): string {
+/** The order form, over the page: the chart's own, or the gallery's on Artwork. */
+function cv_inquiries( string $desk = 'chart' ): string {
 	$field = fn( string $id, string $label, string $input ) =>
 		'<div class="inq-field inq-' . $id . '"><label class="inq-label" for="inq-' . $id . '">' . esc_html( $label ) . '</label>' . $input . '</div>';
 	$action = function_exists( 'cvc_inquiries_endpoint' ) ? cvc_inquiries_endpoint() : '';
@@ -142,6 +107,7 @@ function cv_inquiries(): string {
 		. $field( 'message', 'Your message:', '<textarea class="inq-input inq-area" id="inq-message" name="message" required maxlength="4000" rows="1"></textarea>' )
 		. '<div class="inq-trap" aria-hidden="true"><label for="inq-website">Website</label><input id="inq-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>'
 		. '<input type="hidden" name="started" value="" data-inquiries-started />'
+		. '<input type="hidden" name="desk" value="' . esc_attr( $desk ) . '" />'
 		. '<div class="inq-check" data-inquiries-check></div>'
 		. '<div class="inq-send"><p class="inq-status" data-inquiries-status role="status" aria-live="polite"></p>'
 		. '<button type="submit" class="inq-button" data-inquiries-submit>Send</button></div>'

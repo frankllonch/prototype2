@@ -6,10 +6,11 @@ cv_page( [
 	'title'       => 'Artwork',
 	'description' => (string) cv_option( 'cv_tagline' ),
 	'path'        => '/artwork/',
-	'rail'        => cv_year_rail( cv_years() ),
+	// Years, Inquiries (the gallery form) and the grid's controls in one row along the foot.
+	'rail'        => '<div class="side-row">' . cv_year_rail( cv_years() ) . cv_side_inquiries() . cv_grid_controls( [], true ) . '</div>',
+	'overlays'    => cv_inquiries( 'gallery' ),
 	// The pile fills the screen and does not read as the top of a document.
 	'cue'         => 'ink',
-	'controls'    => cv_grid_controls( [], true, count( cv_works() ) ),
 ] );
 get_header();
 ?>

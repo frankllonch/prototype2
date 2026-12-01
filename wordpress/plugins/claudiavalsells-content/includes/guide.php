@@ -386,12 +386,11 @@ function cvc_guide_sections(): array {
 			'steps' => [
 				cvc_guide_page_step( $about ),
 				cvc_guide_say(
-					/* translators: 1: a panel of fields in the editor, 2–5: its fields. */
-					__( 'The card is in the panel on the right, under %1$s: %2$s, %3$s, %4$s and %5$s, one email per line.', 'claudiavalsells' ),
+					/* translators: 1: a panel of fields in the editor, 2–4: its fields. */
+					__( 'The card is in the panel on the right, under %1$s: %2$s, %3$s and %4$s, one email per line.', 'claudiavalsells' ),
 					cvc_guide_b( cvc_guide_field( 'about' ) ),
 					cvc_guide_b( cvc_guide_field( 'about', '_cv_city' ) ),
 					cvc_guide_b( cvc_guide_field( 'about', '_cv_born' ) ),
-					cvc_guide_b( cvc_guide_field( 'about', '_cv_phone' ) ),
 					cvc_guide_b( cvc_guide_field( 'about', '_cv_emails' ) )
 				),
 				cvc_guide_say(
@@ -459,6 +458,11 @@ function cvc_guide_sections(): array {
 						cvc_guide_b( __( 'Send inquiries to', 'claudiavalsells' ) )
 					),
 					esc_html__( 'It never appears on the site.', 'claudiavalsells' )
+				),
+				cvc_guide_say(
+					/* translators: %s: a field of the Site texts page. */
+					__( '%s is the address the Inquiries form on Artwork writes to, the gallery’s. Left empty, those messages go to the address above.', 'claudiavalsells' ),
+					cvc_guide_b( __( 'Send Artwork inquiries to', 'claudiavalsells' ) )
 				),
 				cvc_guide_say(
 					/* translators: %s: a field of the Site texts page. */
