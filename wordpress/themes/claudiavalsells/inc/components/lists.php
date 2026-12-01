@@ -17,12 +17,6 @@ const CV_SHOW_GROUPS = [
 ];
 
 /**
- * The groups the phone sheet runs together, in the order they take within a year
- * (PHONE_MERGED).
- */
-const CV_PHONE_MERGED = [ 'solo', 'group' ];
-
-/**
  * The opening phrase of a location: the kind of show, its comma if it has one,
  * and an "at" if one follows (KIND).
  */
@@ -38,36 +32,11 @@ function cv_show_kind( string $venue ): ?array {
 	return preg_match( CV_SHOW_KIND, $venue, $lead ) ? [ 'kind' => $lead[1], 'at' => ! empty( $lead[2] ) ] : null;
 }
 
-/** Where each row stands on the phone, counted from 1, by its index in `$rows` — phoneOrder(). */
-function cv_show_phone_order( array $rows ): array {
-	$run = [];
-	foreach ( $rows as $i => $row ) {
-		$merged = array_search( $row['group'], CV_PHONE_MERGED, true );
-		if ( false !== $merged ) {
-			$run[] = [ 'year' => (int) ( $row['year'] ?? 0 ), 'merged' => $merged, 'index' => $i ];
-		}
-	}
-	usort( $run, fn( $a, $b ) => [ $b['year'], $a['merged'], $a['index'] ] <=> [ $a['year'], $b['merged'], $b['index'] ] );
-	$sequence = array_column( $run, 'index' );
-	foreach ( array_keys( CV_SHOW_GROUPS ) as $group ) {
-		if ( in_array( $group, CV_PHONE_MERGED, true ) ) {
-			continue;
-		}
-		foreach ( $rows as $i => $row ) {
-			if ( $row['group'] === $group ) {
-				$sequence[] = $i;
-			}
-		}
-	}
-	$order = [];
-	foreach ( $sequence as $n => $i ) {
-		$order[ $i ] = $n + 1;
-	}
-	return $order;
-}
-
-/** `$shows`: exhibitions as cv_exhibition() reads them, in their listed order. */
-function cv_exhibition_list( array $shows, array $collections = [] ): string {
+/**
+ * `$shows`: exhibitions as cv_exhibition() reads them, in their listed order;
+ * `$shared`: the commissioned projects some rows open, by slug.
+ */
+function cv_exhibition_list( array $shows, array $collections = [], array $shared = [] ): string {
 	$rows = [];
 	foreach ( $shows as $s ) {
 		$kind       = $s['kindKey'] ?? '';
@@ -76,9 +45,8 @@ function cv_exhibition_list( array $shows, array $collections = [] ): string {
 	}
 	// A collection states no year, has no page behind it and no photograph.
 	foreach ( $collections as $c ) {
-		$rows[] = [ 'group' => 'collection', 'title' => $c['name'], 'venue' => $c['place'] ?? '' ];
+		$rows[] = [ 'group' => 'collection', 'title' => $c['name'], 'venue' => $c['place'] ?? '', 'row' => cv_row_id( $c['name'] ) ];
 	}
-	$order = cv_show_phone_order( $rows );
 
 	$out = '<div class="xlist exh-list"><h2 class="sr-only">Exhibitions</h2>';
 	foreach ( CV_SHOW_GROUPS as $group => $name ) {
@@ -86,48 +54,53 @@ function cv_exhibition_list( array $shows, array $collections = [] ): string {
 		if ( ! $mine ) {
 			continue;
 		}
-		// On the phone a merged group loses its heading to the eye, since its rows no longer stand
-		// together; the others keep theirs, placed just ahead of their first row.
-		$merged = in_array( $group, CV_PHONE_MERGED, true );
-		$first  = min( array_intersect_key( $order, $mine ) );
-		$out   .= '<section class="xgroup" data-group="' . esc_attr( $name ) . '"' . ( $merged ? ' data-phone="merged"' : '' ) . '>'
-			. '<h2 class="xgroup-name"' . ( $merged ? '' : ' style="--phone-order:' . $first . '"' ) . '>' . esc_html( $name ) . '</h2>'
+		$out .= '<section class="xgroup" data-group="' . esc_attr( $name ) . '">'
+			. '<h2 class="xgroup-name">' . esc_html( $name ) . '</h2>'
 			. '<div class="xrows">';
-		foreach ( $mine as $i => $row ) {
-			$out .= cv_exhibition_row( $row, $order[ $i ] );
+		foreach ( $mine as $row ) {
+			$out .= cv_exhibition_row( $row, $shared[ $row['commission'] ?? '' ] ?? null );
 		}
 		$out .= '</div></section>';
 	}
 	return $out . '</div>';
 }
 
-/** A row: the show's name, what kind it was and where, and the year at the margin. */
-function cv_exhibition_row( array $s, int $order ): string {
+/**
+ * A row: the show's name, what kind it was and where, and the year at the
+ * margin. `$project`: the commissioned project whose sheet the row opens.
+ */
+function cv_exhibition_row( array $s, ?array $project = null ): string {
 	$venue = (string) ( $s['venue'] ?? '' );
 	$place = cv_show_place( $venue );
 	$lead  = cv_show_kind( $venue );
 	$note  = (string) ( $s['note'] ?? '' );
-	// The row's photograph is the first of the show's reel, never one set apart.
-	$cover = (int) ( $s['images'][0]['id'] ?? 0 );
+	// The row's photograph is the first of the reel its sheet shows.
+	$cover = (int) ( ( $project ?: $s )['images'][0]['id'] ?? 0 );
 
-	$inner = '<span class="exh-name"><span class="exh-title">' . esc_html( $s['title'] ) . '</span>'
-		. ( '' !== $note ? '<span class="exh-note">' . esc_html( $note ) . '</span>' : '' )
-		. ( $lead ? '<span class="exh-kind">' . esc_html( $lead['kind'] ) . '</span>' : '' )
-		. ( '' !== $place ? '<span class="exh-venue">' . ( $lead && $lead['at'] ? '<span class="exh-at">at </span>' : '' ) . esc_html( $place ) . '</span>' : '' )
-		. '</span>'
+	// A line between the parts, as the static page has: the quote-mark pass reads a title that
+	// opens on a mark by the white space before it.
+	$inner = "<span class=\"exh-name\">\n" . '<span class="exh-title">' . esc_html( $s['title'] ) . "</span>\n"
+		. ( '' !== $note ? '<span class="exh-note">' . esc_html( $note ) . "</span>\n" : '' )
+		. ( $lead ? '<span class="exh-kind">' . esc_html( $lead['kind'] ) . "</span>\n" : '' )
+		. ( '' !== $place ? '<span class="exh-venue">' . ( $lead && $lead['at'] ? '<span class="exh-at">at </span>' : '' ) . esc_html( $place ) . "</span>\n" : '' )
+		. "</span>\n"
 		. '<span class="exh-plate" aria-hidden="true">'
 		. ( $cover ? cv_image( $cover, '(max-width: 899px) 30vw, 13vw', [ 'alt' => '' ] ) : '' )
-		. '</span>'
+		. "</span>\n"
 		. '<span class="exh-year">'
 		. ( ! empty( $s['year'] ) ? '<span>' . (int) $s['year'] . '</span>' : '' )
 		. ( ! empty( $s['yearEnd'] ) ? '<span>' . (int) $s['yearEnd'] . '</span>' : '' )
-		. '</span>';
+		. "</span>\n";
 
 	// Only a show with a page behind it is a link; the rest are plain rows that still answer to
 	// the pointer, so the list reads as one thing.
+	$id = ' id="' . esc_attr( $s['row'] ) . '"';
+	if ( $project ) {
+		return '<a class="xrow hrow"' . $id . ' href="' . esc_url( $project['url'] ) . '" data-panel-open="' . esc_attr( "commissioned-{$project['slug']}" ) . '">' . $inner . '</a>';
+	}
 	return ! empty( $s['hasPage'] )
-		? '<a class="xrow hrow" href="' . esc_url( $s['url'] ) . '" data-panel-open="' . esc_attr( "exhibition-{$s['slug']}" ) . '" style="--phone-order:' . $order . '">' . $inner . '</a>'
-		: '<div class="xrow hrow" style="--phone-order:' . $order . '">' . $inner . '</div>';
+		? '<a class="xrow hrow"' . $id . ' href="' . esc_url( $s['url'] ) . '" data-panel-open="' . esc_attr( "exhibition-{$s['slug']}" ) . '">' . $inner . '</a>'
+		: '<div class="xrow hrow"' . $id . '>' . $inner . '</div>';
 }
 
 /**
@@ -166,11 +139,11 @@ function cv_commissioned_list( array $groups ): string {
 			// The first photograph of the project's reel, never one set apart.
 			$cover = (int) ( $item['images'][0]['id'] ?? 0 );
 			$out  .= '<a class="xrow hrow" href="' . esc_url( $item['url'] ) . '" data-panel-open="' . esc_attr( "commissioned-{$item['slug']}" ) . '">'
-				. '<span class="xrow-title">' . cv_index_title( $item['slug'], $item['title'] ) . '</span>'
+				. "\n" . '<span class="xrow-title">' . cv_index_title( $item['slug'], $item['title'] ) . "</span>\n"
 				. '<span class="exh-plate" aria-hidden="true">'
 				. ( $cover ? cv_image( $cover, '(max-width: 899px) 30vw, 13vw', [ 'alt' => '' ] ) : '' )
-				. '</span>'
-				. '<span class="xrow-when">' . esc_html( $item['when'] ) . '</span>'
+				. "</span>\n"
+				. '<span class="xrow-when">' . esc_html( $item['when'] ) . "</span>\n"
 				. '</a>';
 		}
 		$out .= '</div></section>';

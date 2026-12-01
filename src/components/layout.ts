@@ -36,7 +36,7 @@ const MENU = [
 ] as const;
 
 /** Which hover the bar's words wear: the sweep is in styles/08-hover.css and client/sweep.ts. */
-const HOVER: 'roll' | 'scramble' | 'sweep' = 'sweep';
+export const HOVER: 'roll' | 'scramble' | 'sweep' = 'sweep';
 
 /*
  * The button is the phone's whole bar: three bars at the top right, drawn by the
@@ -282,7 +282,7 @@ function siteFoot(className = ''): Html {
 }
 
 /** Runs in the head, before the first paint. Comment lines are dropped from the page. */
-const HEAD_SCRIPT = String.raw`document.documentElement.classList.add('js');
+export const HEAD_SCRIPT = String.raw`document.documentElement.classList.add('js');
 // The old address of What's Color?, under the film, goes to its own page.
 try { if (location.hash === '#whats-color' && document.documentElement.hasAttribute('data-start'))
     location.replace(location.pathname.replace(/\/?$/, '/') + 'whats-color/') } catch (e) {}

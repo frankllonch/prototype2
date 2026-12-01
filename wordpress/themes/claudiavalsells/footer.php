@@ -7,6 +7,7 @@
 $cv_page = cv_page();
 ?>
 </main>
+<?php echo $cv_page['foot'] ? cv_site_foot() : ''; ?>
 <?php echo $cv_page['overlays']; ?>
 <?php echo $cv_page['controls']; ?>
 <?php echo $cv_page['cue'] ? cv_scroll_cue( $cv_page['cue'] ) : ''; ?>

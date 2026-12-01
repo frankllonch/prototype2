@@ -60,7 +60,13 @@ function cvc_over( string $name, int $limit, int $seconds ): bool {
 function cvc_inquiry( WP_REST_Request $request ) {
 	$p = fn( string $key ) => (string) ( $request->get_param( $key ) ?? '' );
 
-	$to = cvc_option( 'cv_inquiry_to' );
+	// The two forms: the Color Chart's orders, and the gallery's inquiries on Artwork.
+	$gallery = 'gallery' === $p( 'desk' );
+	$to      = cvc_option( 'cv_inquiry_to' );
+	$other   = $gallery ? cvc_option( 'cv_inquiry_to_gallery' ) : '';
+	if ( $other && is_email( $other ) ) {
+		$to = $other;
+	}
 	if ( ! $to || ! is_email( $to ) ) {
 		return new WP_REST_Response( [ 'error' => 'unconfigured' ], 503 );
 	}
@@ -107,7 +113,8 @@ function cvc_inquiry( WP_REST_Request $request ) {
 	if ( $subject ) {
 		$lines[] = sprintf( '%s: %s', 'Subject', $subject );
 	}
-	$body = implode( "\n", $lines ) . "\n\n" . $message . "\n\n—\n" . sprintf( 'Sent from the Colour Chart order form on %s.', home_url( '/' ) );
+	$form = $gallery ? 'the Gallery inquiries form' : 'the Colour Chart order form';
+	$body = implode( "\n", $lines ) . "\n\n" . $message . "\n\n—\n" . sprintf( 'Sent from %s on %s.', $form, home_url( '/' ) );
 
 	// The address alone: wp_mail splits a Reply-To on commas, so a name with one in it would read
 	// as a second address.
@@ -115,7 +122,7 @@ function cvc_inquiry( WP_REST_Request $request ) {
 		'Content-Type: text/plain; charset=UTF-8',
 		'Reply-To: ' . $email,
 	];
-	$sent = wp_mail( $to, sprintf( 'Colour chart inquiry — %s', $subject ?: $name ), $body, $headers );
+	$sent = wp_mail( $to, sprintf( '%s — %s', $gallery ? 'Gallery inquiry' : 'Colour chart inquiry', $subject ?: $name ), $body, $headers );
 
 	if ( ! $sent ) {
 		return new WP_REST_Response( [ 'error' => 'server' ], 500 );

@@ -111,6 +111,20 @@ function cv_modules(): array {
 	return array_map( fn( $m ) => cv_asset( 'js/' . sanitize_file_name( $m ) . '.js' ), $names );
 }
 
+/** What the head says before the first paint, as `npm run wp:assets` writes it from src/components/layout.ts. */
+function cv_chrome(): array {
+	static $chrome = null;
+	if ( null === $chrome ) {
+		$read   = json_decode( (string) @file_get_contents( CV_THEME_DIR . '/assets/chrome.json' ), true );
+		$chrome = [
+			'hover'      => in_array( $read['hover'] ?? '', [ 'roll', 'scramble', 'sweep' ], true ) ? $read['hover'] : 'sweep',
+			'hues'       => array_values( array_filter( (array) ( $read['hues'] ?? [] ), fn( $h ) => is_string( $h ) && preg_match( '/^#[0-9a-f]{6}$/', $h ) ) ),
+			'headScript' => is_string( $read['headScript'] ?? null ) ? str_replace( '</', '<\\/', $read['headScript'] ) : "document.documentElement.classList.add('js');",
+		];
+	}
+	return $chrome;
+}
+
 /* ----------------------------------------------------------- the page */
 
 /**
@@ -129,6 +143,8 @@ function cv_page( ?array $set = null ): array {
 		'overlays'    => '',
 		'cue'         => null,
 		'bodyClass'   => '',
+		// The contact footer at the foot of the page.
+		'foot'        => true,
 		// A panel served open — `exhibition-<slug>`, `about` — and the index it closes back to.
 		'open'        => '',
 		'root'        => '',

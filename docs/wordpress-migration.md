@@ -75,6 +75,13 @@ main local site.
   transparent cut-outs at their new resolution. Pictures are made at six
   sizes, not nine — a third less disk and import time — and always on the
   server, so every upload gets its WebP.
+- **Caught up again, 1 December 2026**, with two weeks of design changes: the
+  start page as the film alone and What's Color? on a page of its own
+  (`/whats-color/`), the contact footer, the single quotation marks, the
+  Artwork row along the foot with its gallery Inquiries form, the painting's
+  caption (reference and collection, technique, size), the Exhibitions list in
+  four groups with the designer's sheets and reels, About's record linking to
+  its rows, and the Color Chart with its title, reel and sections.
 - **Reviewed, and in two languages.** A second review of all of the above —
   five readers, each finding checked three ways — confirmed fifteen faults and
   every one is fixed: chiefly, an import cut short at any point now finishes

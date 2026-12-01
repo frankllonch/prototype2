@@ -34,15 +34,23 @@ async function main() {
   // Where everything sits on What's Color's composed sheets, as the static site places it
   // (src/content/whats-color-sheet.ts).
   const sheets = await import('../src/content/whats-color-sheet.ts');
+  // The bar charts the edition pages close on: the ones the static pages draw, at present none.
+  const { CHARTS } = await import('../src/components/whats-color.ts');
   await writeFile(
     path.join(ASSETS, 'whats-color-sheets.json'),
     JSON.stringify({
       I: sheets.SHEET_I,
       II: sheets.SHEET_II,
       III: sheets.SHEET_III,
-      charts: { II: sheets.CHART_II },
+      charts: CHARTS,
     }),
   );
+
+  // What the head of every page says before the first paint: which hover the bar wears, the hues
+  // the highlights are drawn from, and the script itself (src/components/layout.ts).
+  const { HOVER, HEAD_SCRIPT } = await import('../src/components/layout.ts');
+  const { hues } = await import('../src/content/palette.ts');
+  await writeFile(path.join(ASSETS, 'chrome.json'), JSON.stringify({ hover: HOVER, hues, headScript: HEAD_SCRIPT }));
 
   // The one line break the phone's commissioned index sets by hand, as the words of the name it
   // comes after, by the project's slug (BREAK_AFTER in src/content/groups.ts, read here the way

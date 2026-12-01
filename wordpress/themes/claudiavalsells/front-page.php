@@ -1,12 +1,12 @@
 <?php
-/** What's Color?, and the first thing the site shows. */
+/** The first thing the site shows: the film, with the bar across its middle. */
 cv_page( [
 	'title'       => get_bloginfo( 'name' ),
-	'description' => 'What’s Color? — Claudia Valsells assigns a colour to people she admires and asks them what colour means to them.',
+	'description' => (string) cv_option( 'cv_tagline' ),
 	'path'        => '/',
 	'bodyClass'   => 'has-film',
-	'cue'         => 'negative',
+	'foot'        => false,
 ] );
 get_header();
-echo cv_wc_opening_page();
+echo cv_start_page();
 get_footer();

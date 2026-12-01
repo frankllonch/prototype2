@@ -15,6 +15,7 @@ foreach ( [
 	'size',
 	'image',
 	'content',
+	'quotes',
 	'components/layout',
 	'components/gallery',
 	'components/editorial',

@@ -20,22 +20,26 @@ if ( $cv_open && ! in_array( $cv_open, array_map( fn( $s ) => "exhibition-{$s['s
 // link's for a reader without scripting.
 $cv_root = $cv_open ? home_url( '/exhibitions/' ) : '';
 
-// A detail as the static page sets it (exhibitionsPage in src/pages/index.ts).
-$cv_panels = array_map(
-	fn( $s ) => array_merge( $s, [ 'venue' => cv_show_place( $s['venue'] ), 'text' => cv_show_opening( $s['text'] ) ] ),
-	$cv_panels
-);
+// A show that was also a commission opens the commissioned work's own sheet, the same one the
+// Commissioned page opens.
+$cv_shared = [];
+foreach ( $cv_shows as $cv_show ) {
+	$cv_project = $cv_show['commission'] ? get_page_by_path( $cv_show['commission'], OBJECT, 'commissioned' ) : null;
+	if ( $cv_project && 'publish' === $cv_project->post_status ) {
+		$cv_shared[ $cv_show['commission'] ] = cv_project( $cv_project );
+	}
+}
 
 cv_page( [
 	'title'       => $cv_title,
 	'description' => $cv_desc,
 	'path'        => '/exhibitions/',
-	'overlays'    => cv_panels( 'exhibition', $cv_panels, $cv_open, $cv_root ),
+	'overlays'    => cv_panels( 'exhibition', $cv_panels, $cv_open, $cv_root, implode( '', array_map( fn( $p ) => cv_panel( 'commissioned', $p ), $cv_shared ) ) ),
 	'open'        => $cv_open,
 	'root'        => $cv_root,
 ] );
 get_header();
 echo '<h1 class="sr-only">Exhibitions</h1>';
 // The private collections close the list.
-echo cv_exhibition_list( $cv_shows, cv_about()['collections'] );
+echo cv_exhibition_list( $cv_shows, cv_about()['collections'], $cv_shared );
 get_footer();

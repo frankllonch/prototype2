@@ -2283,6 +2283,56 @@ msgstr "Canvia la fotografia"
 msgid "Remove"
 msgstr "Suprimeix"
 
+msgid "Only if it should differ from the title above, which the list shows."
+msgstr "Només si ha de ser diferent del títol de dalt, que és el que mostra la llista."
+
+msgid "Where it was, one line per line, as the page should break it. Left empty, Where is used."
+msgstr "On va ser, una línia per línia, tal com la pàgina ho ha de partir. Si es deixa buit, es fa servir On."
+
+msgid "e.g. From May 27 to June 26 2026. Left empty, it is made from the dates above."
+msgstr "p. ex. From May 27 to June 26 2026. Si es deixa buit, es compon amb les dates de dalt."
+
+msgid "Artists"
+msgstr "Artistes"
+
+msgid "A group show’s artists, as one line of names. Shown above the text."
+msgstr "Els artistes d’una exposició col·lectiva, en una sola línia de noms. Es mostra damunt del text."
+
+msgid "What’s Color? answers"
+msgstr "Respostes de What’s Color?"
+
+msgid "I, II or III: the page closes on a link to that edition’s answers."
+msgstr "I, II o III: la pàgina acaba amb un enllaç a les respostes d’aquesta edició."
+
+msgid "Opens a commissioned project"
+msgstr "Obre un projecte per encàrrec"
+
+msgid "The last part of that project’s address, e.g. silla-8-aoo-2019-2020. Its page opens from this row."
+msgstr "L’última part de l’adreça d’aquest projecte, p. ex. silla-8-aoo-2019-2020. La seva pàgina s’obre des d’aquesta fila."
+
+msgid "Thanks and credits, at the foot"
+msgstr "Agraïments i crèdits, al peu"
+
+#, php-format
+msgid "The card is in the panel on the right, under %1$s: %2$s, %3$s and %4$s, one email per line."
+msgstr "La targeta és al panell de la dreta, a l’apartat %1$s: els camps %2$s, %3$s i %4$s, amb un correu per línia."
+
+msgid "Where the site’s two forms send: the Color Chart’s orders, and the Inquiries on Artwork. The addresses are never shown on the site."
+msgstr "On s’envien els dos formularis del lloc web: les comandes de la Carta de color i les consultes d’Obra. Les adreces no es mostren mai al lloc web."
+
+msgid "The address of her profile; the footer shows its handle."
+msgstr "L’adreça del seu perfil; el peu en mostra el nom d’usuari."
+
+msgid "Send Artwork inquiries to"
+msgstr "Envia les consultes d’Obra a"
+
+msgid "The gallery’s address. Left empty, they go to the address above."
+msgstr "L’adreça de la galeria. Si es deixa buit, van a l’adreça de dalt."
+
+#, php-format
+msgid "%s is the address the Inquiries form on Artwork writes to, the gallery’s. Left empty, those messages go to the address above."
+msgstr "%s és l’adreça a la qual escriu el formulari de consultes d’Obra, la de la galeria. Si es deixa buit, aquests missatges van a l’adreça de dalt."
+
 #~ msgid "Settings → Site texts: “Where the order form sends”."
 #~ msgstr "Opcions → Textos del lloc: «Envia les consultes a»."
 

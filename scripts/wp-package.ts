@@ -37,7 +37,7 @@ function zip(cwd: string, out: string, entry: string, store = false): void {
 if (!skipAssets) {
   execFileSync(process.execPath, ['--experimental-strip-types', path.join(ROOT, 'scripts', 'wp-assets.ts')], { stdio: 'inherit' });
 }
-for (const need of ['site.css', 'version.txt', 'js/index.js', 'modules.json', 'whats-color-sheets.json', 'index-breaks.json']) {
+for (const need of ['site.css', 'version.txt', 'js/index.js', 'modules.json', 'whats-color-sheets.json', 'index-breaks.json', 'chrome.json']) {
   if (!existsSync(path.join(THEME, 'assets', need))) {
     throw new Error(`The theme's assets are missing ${need} — run npm run wp:assets (or drop --skip-assets).`);
   }
@@ -106,8 +106,9 @@ On a fresh WordPress (latest version, PHP 8.1 or newer), in this order:
     exists on the server.
  6. Tools → Import content → Import. Keep the page open until it says the
     import is complete — some minutes the first time.
- 7. Settings → Site texts: where the order form sends (on staging, your own
-    address).
+ 7. Settings → Site texts: where the two forms send (on staging, your own
+    address): the Color Chart's orders, and the Artwork inquiries, which go
+    to the gallery.
  8. Tools → Site check: everything red is fixed before anyone else sees the
     site; send the test message and check it arrives.
  9. On the live site only, after the last import: delete wp-content/import by

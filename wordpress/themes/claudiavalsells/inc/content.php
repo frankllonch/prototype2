@@ -32,6 +32,14 @@ function cv_render_content( WP_Post $post, callable $image ): string {
 				$walk( $block['innerBlocks'] ?? [] );
 				continue;
 			}
+			// A group is the wrapper its style names (the thanks at a sheet's foot), around its own blocks.
+			if ( 'core/group' === $name ) {
+				$class = implode( ' ', array_map( 'sanitize_html_class', preg_split( '/\s+/', trim( (string) ( $block['attrs']['className'] ?? '' ) ) ) ) );
+				$out  .= '' !== $class ? '<div class="' . esc_attr( $class ) . '">' : '<div>';
+				$walk( $block['innerBlocks'] ?? [] );
+				$out .= '</div>';
+				continue;
+			}
 			if ( null === $name ) {
 				$html = trim( $block['innerHTML'] ?? '' );
 				if ( '' !== $html ) {
@@ -100,22 +108,31 @@ function cv_work( WP_Post $p ): array {
 	$views = array_values( array_filter( $parts['images'], fn( $i ) => $i['id'] !== $cover && $i['id'] !== $photo ) );
 	$year  = (int) cv_meta( $p->ID, '_cv_year', 0 );
 
-	$caption   = cv_caption_lines( $parts['text'] );
+	$lines     = cv_caption_lines( $parts['text'] );
 	$reference = (string) cv_meta( $p->ID, '_cv_reference' );
-	if ( '' === $reference && preg_match( '/^([a-z]{1,3}\d{2,4})\b/i', $caption[0] ?? '', $m ) ) {
+	if ( '' === $reference && preg_match( '/^([a-z]{1,3}\d{2,4})\b/i', $lines[0] ?? '', $m ) ) {
 		$reference = strtoupper( $m[1] );
 	}
+	$dimensions = (string) cv_meta( $p->ID, '_cv_dimensions' );
+	$materials  = (string) cv_meta( $p->ID, '_cv_materials' );
+	$collection = preg_match( '/\bcv\s?((?:19|20)\d{2})\b/i', implode( ' ', $lines ), $m ) ? 'CV' . $m[1] : '';
+	$size       = cv_size_of( $dimensions );
+	$technique  = cv_technique_of( $lines, $materials );
 
 	return $cache[ $p->ID ] = [
 		'id'         => $p->ID,
 		'slug'       => $p->post_name,
-		'title'      => cv_work_title( get_the_title( $p ), $reference, $year, (string) cv_meta( $p->ID, '_cv_dimensions' ) ),
-		'caption'    => $caption,
+		'title'      => cv_work_title( get_the_title( $p ), $reference, $size ),
+		// What its label says: reference and collection code, then size, then technique.
+		'caption'    => array_values( array_filter( [ implode( ', ', array_filter( [ $reference, $collection ] ) ), $size, $technique ] ) ),
 		'url'        => get_permalink( $p ),
 		'year'       => $year ?: null,
-		'dimensions' => (string) cv_meta( $p->ID, '_cv_dimensions' ),
-		'materials'  => (string) cv_meta( $p->ID, '_cv_materials' ),
+		'dimensions' => $dimensions,
+		'materials'  => $materials,
 		'reference'  => $reference,
+		'collection' => $collection,
+		'size'       => $size,
+		'technique'  => $technique,
 		'available'  => (bool) get_post_meta( $p->ID, '_cv_available', true ),
 		'plate'      => (bool) get_post_meta( $p->ID, '_cv_plate', true ),
 		'image'      => $cover,
@@ -129,18 +146,32 @@ function cv_work( WP_Post $p ): array {
  * A painting's name on the site, as `workTitle` in src/content/title.ts: its
  * reference (the Inventory reference field, "L569") when it has one; else its
  * own title if that is a real name; and in place of "Untitled", or of a title
- * that only says what it is made of, its year and size until a reference is
- * given.
+ * that only says what it is made of, its size.
  */
-function cv_work_title( string $title, string $reference, int $year, string $dimensions ): string {
+function cv_work_title( string $title, string $reference, string $size ): string {
 	if ( '' !== $reference ) {
 		return $reference;
 	}
 	if ( ! preg_match( '/^(?:untitled$|acrylic|gouache|goauche|collage|mixed|oil\b|(?:recent )?works\b)/i', $title ) ) {
 		return $title;
 	}
-	$named = implode( ', ', array_filter( [ $year ? (string) $year : '', $dimensions ] ) );
-	return '' !== $named ? $named : $title;
+	return '' !== $size ? $size : $title;
+}
+
+/** Its size, always with its unit: a few were typed as "100 × 80". */
+function cv_size_of( string $dimensions ): string {
+	return preg_match( '/\d$/', $dimensions ) ? "$dimensions cm" : $dimensions;
+}
+
+/** The technique as the caption names it in English, or else the Materials field. */
+function cv_technique_of( array $lines, string $materials ): string {
+	$technique = '/\b(mixed media|mix media|mixed technique|acrylic paint|acrylic|oil|collage and gouache|gouache and collage|goauche and collage|gouache|goauche)\s+on\s+(canvas|linen|paper)\b/i';
+	if ( preg_match( $technique, implode( "\n", $lines ), $m ) ) {
+		$said = strtolower( "{$m[1]} on {$m[2]}" );
+		$said = preg_replace( [ '/^mix media/', '/goauche/' ], [ 'mixed media', 'gouache' ], $said, 1 );
+		return ucfirst( $said );
+	}
+	return preg_match( '/\bsobre\b/i', $materials ) ? '' : $materials;
 }
 
 /**
@@ -210,6 +241,7 @@ function cv_exhibition( WP_Post $p ): array {
 	$kind    = (string) cv_meta( $p->ID, '_cv_kind' );
 	$year    = (int) cv_meta( $p->ID, '_cv_year', 0 );
 	$yearEnd = (int) cv_meta( $p->ID, '_cv_year_end', 0 );
+	$commission = sanitize_title( (string) cv_meta( $p->ID, '_cv_commission' ) );
 
 	return $cache[ $p->ID ] = [
 		'id'      => $p->ID,
@@ -224,37 +256,20 @@ function cv_exhibition( WP_Post $p ): array {
 		'kindKey' => $kind,
 		'kind'    => CV_KIND_LABELS[ $kind ] ?? '',
 		'note'    => (string) cv_meta( $p->ID, '_cv_note' ),
+		// The commissioned project whose sheet the row opens, and the row's own anchor.
+		'commission' => $commission,
+		'row'     => 'row-' . ( $commission ?: $p->post_name ),
+		// The sheet's own masthead, where it differs from the list's line.
+		'heading'  => (string) cv_meta( $p->ID, '_cv_heading' ),
+		'lines'    => array_values( array_filter( array_map( 'trim', explode( "\n", (string) cv_meta( $p->ID, '_cv_lines' ) ) ), 'strlen' ) ),
+		'pageWhen' => (string) cv_meta( $p->ID, '_cv_page_when' ),
+		'artists'  => (string) cv_meta( $p->ID, '_cv_artists' ),
+		'answers'  => (string) cv_meta( $p->ID, '_cv_answers' ),
 		'images'  => $images,
 		'text'    => $parts['text'],
 		// A show with text or pictures opens as a page; one with neither is a line in the list.
 		'hasPage' => '' !== $parts['text'] || count( $images ) > 0,
 	];
-}
-
-/**
- * A show's text with its opening paragraph broken after a title and its
- * translation — splitOpening() in src/content/shows.ts.
- */
-function cv_show_opening( string $html ): string {
-	if ( ! preg_match( '#^(\s*<p>)(.*?)(</p>)#su', $html, $first ) ) {
-		return $html;
-	}
-	$body = $first[2];
-	// Only an opening that is a quoted name: a bracket anywhere else in a paragraph is an aside,
-	// not a heading.
-	if ( ! preg_match( '/^\s*(<[^>]+>\s*)*[“"\']/u', $body ) ) {
-		return $html;
-	}
-	$close = mb_strpos( $body, ']' );
-	if ( false === $close || $close > 220 ) {
-		return $html;
-	}
-	$head = (string) preg_replace( '/\[?([^\[\]]*)\]\s*$/u', '$1', mb_substr( $body, 0, $close + 1 ), 1 );
-	$rest = (string) preg_replace( '/^[\s,;:]+/u', '', mb_substr( $body, $close + 1 ) );
-	if ( '' === $rest ) {
-		return $html;
-	}
-	return $first[1] . '<span class="lede-open">' . $head . '</span>' . $rest . $first[3] . substr( $html, strlen( $first[0] ) );
 }
 
 /** A commissioned project, for the list row and the panel. */
@@ -459,7 +474,7 @@ function cv_about(): array {
 			$when .= ' ' . $month( $e['from'] ) . ( $e['to'] ? ' - ' . $month( $e['to'] ) : '' );
 		}
 		$lines = array_values( array_filter( array_map( 'trim', explode( ',', $e['venue'] ) ) ) );
-		$columns[ $e['kindKey'] ]['shows'][] = [ 'when' => $when, 'title' => $e['title'], 'lines' => array_slice( $lines, 0, 3 ) ];
+		$columns[ $e['kindKey'] ]['shows'][] = [ 'when' => $when, 'title' => $e['title'], 'lines' => array_slice( $lines, 0, 3 ), 'row' => $e['row'] ];
 	}
 
 	return $about = [
@@ -467,7 +482,6 @@ function cv_about(): array {
 			'name'   => get_bloginfo( 'name' ),
 			'city'   => (string) cv_meta( $id, '_cv_city', 'Barcelona' ),
 			'year'   => (string) cv_meta( $id, '_cv_born', '1969' ),
-			'phone'  => (string) cv_meta( $id, '_cv_phone' ),
 			'emails' => $emails,
 		],
 		'lead'        => $lead,
@@ -556,8 +570,22 @@ function cv_chart( ?WP_Post $page = null ): array {
 		$statement[] = str_replace( [ 'Colour', 'colour' ], [ 'Color', 'color' ], $paragraph );
 	}
 
+	// The sections under it: each Heading block and the paragraphs that follow it, down to the next.
+	$sections = [];
+	foreach ( array_slice( preg_split( '#(?=<h[1-6]\b)#i', $parts['text'] ) ?: [], 1 ) as $part ) {
+		if ( ! preg_match( '#^<h[1-6]\b[^>]*>(.*?)</h[1-6]>#is', $part, $heading ) ) {
+			continue;
+		}
+		preg_match_all( '#<p\b[^>]*>(.*?)</p>#s', $part, $found );
+		$blocks = array_values( array_filter( array_map( 'trim', $found[1] ), fn( string $b ): bool => '' !== $plain( $b ) ) );
+		if ( $blocks ) {
+			$sections[] = [ 'title' => $plain( $heading[1] ), 'blocks' => $blocks ];
+		}
+	}
+
 	return [
 		'statement'   => $statement,
+		'sections'    => $sections,
 		'price'       => (string) cv_meta( $id, '_cv_price' ) ?: $cost,
 		'bands'       => $bands ?: CV_BANDS,
 		// Only pictures the library can still draw: one deleted since, or never measured, is not a

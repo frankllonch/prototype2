@@ -16,28 +16,23 @@ function cv_plate_stage( array $work, string $under = '' ): string {
 	if ( ! $work['image'] ) {
 		return '';
 	}
-	// Only a cut-out leans, and only from CV_TILT_FROM on.
-	$plate = $work['plate'] && ( $work['year'] ?? 0 ) >= CV_TILT_FROM;
+	// The cut-out always comes first, whatever the year; it leans only from CV_TILT_FROM on.
+	$plate = (bool) $work['plate'];
+	$tilt  = $plate && ( $work['year'] ?? 0 ) >= CV_TILT_FROM;
 	$cover = cv_image_data( $work['image'] );
-	$alt   = cv_describe( $work, $cover ? $cover['alt'] : '' );
 
-	$views = [];
-	if ( $plate ) {
-		$views[] = [ 'id' => $work['image'], 'alt' => $alt ];
-	}
-	if ( $work['photo'] ) {
+	$views = [ [ 'id' => $work['image'], 'alt' => cv_describe( $work, $cover ? $cover['alt'] : '' ) ] ];
+	if ( $plate && $work['photo'] ) {
 		$views[] = [ 'id' => $work['photo'], 'alt' => "Photograph of {$work['title']}, uncropped" ];
-	} elseif ( ! $plate ) {
-		$views[] = [ 'id' => $work['image'], 'alt' => $alt ];
 	}
 	foreach ( $work['views'] as $view ) {
 		$d       = cv_image_data( $view['id'] );
 		$views[] = [ 'id' => $view['id'], 'alt' => ( $d && $d['alt'] ) ? $d['alt'] : "{$work['title']}, another view" ];
 	}
 
-	$out = '<div class="detail-stage"><figure class="detail-plate" data-tilt><span class="detail-plate-inner' . ( $plate ? '' : ' is-photo' ) . '">';
+	$out = '<div class="detail-stage"><figure class="detail-plate" data-tilt><span class="detail-plate-inner' . ( $tilt ? '' : ' is-photo' ) . '">';
 	foreach ( $views as $i => $v ) {
-		$out .= '<span class="detail-view' . ( 0 === $i ? ' is-shown' : '' ) . '" data-view="' . $i . '"' . ( $plate && 0 === $i ? ' data-plate' : '' ) . '>'
+		$out .= '<span class="detail-view' . ( 0 === $i ? ' is-shown' : '' ) . '" data-view="' . $i . '"' . ( $plate && 0 === $i ? ' data-plate' : '' ) . ( $plate && 0 === $i && ! $tilt ? ' data-flat' : '' ) . '>'
 			. cv_image( $v['id'], '(max-width: 900px) 92vw, 54vw', [ 'priority' => 0 === $i, 'alt' => $v['alt'] ] )
 			. '</span>';
 	}
@@ -60,9 +55,8 @@ function cv_plate_stage( array $work, string $under = '' ): string {
 }
 
 /**
- * The page: the plate, the caption
- * — title and medium, then size and year — and the way through the
- * collection.
+ * The page: the plate, the caption — name and technique, then size — and the
+ * way through the collection.
  */
 function cv_artwork_detail( WP_Post $post ): string {
 	$work  = cv_work( $post );
@@ -86,11 +80,10 @@ function cv_artwork_detail( WP_Post $post ): string {
 		. '<a class="detail-back detail-section" href="' . $gallery . '">Artwork</a>'
 		. '<a class="detail-back detail-close" href="' . $gallery . '" aria-label="Close, back to the gallery">Close</a>'
 		. cv_plate_stage( $work )
-		. '<div class="detail-caption"><div class="detail-head"><h1 class="detail-title">' . esc_html( $work['title'] ) . '</h1>'
-		. ( $work['materials'] ? '<p class="detail-medium">' . esc_html( $work['materials'] ) . '</p>' : '' )
+		. '<div class="detail-caption"><div class="detail-head"><h1 class="detail-title">' . esc_html( $work['title'] . ( $work['collection'] ? ", {$work['collection']}" : '' ) ) . '</h1>'
+		. ( $work['technique'] ? '<p class="detail-medium">' . esc_html( $work['technique'] ) . '</p>' : '' )
 		. '</div><div class="detail-facts">'
-		. ( $work['dimensions'] ? '<p class="detail-size">' . esc_html( $work['dimensions'] ) . '</p>' : '' )
-		. ( $work['year'] ? '<p class="detail-year">' . (int) $work['year'] . '</p>' : '' )
+		. ( $work['size'] && $work['size'] !== $work['title'] ? '<p class="detail-size">' . esc_html( $work['size'] ) . '</p>' : '' )
 		. '</div></div>';
 	$out .= '<nav class="detail-pager" aria-label="Between works">'
 		. $link( $prev, 'Previous', 'prev' )

@@ -80,18 +80,19 @@ function cv_editorial_body( array $item ): string {
 	return $out . '</div></div></div>';
 }
 
+/** The frame a detail sits in — panelShell() — served open when `$open` names it. */
+function cv_panel( string $kind, array $item, string $open = '', string $root = '' ): string {
+	$id = "{$kind}-{$item['slug']}";
+	return '<article class="panel' . ( $open === $id ? ' is-open' : '' ) . '" id="' . esc_attr( $id ) . '" data-panel data-panel-url="' . esc_url( $item['url'] ) . '">'
+		. '<a class="panel-close" href="' . ( $open === $id && $root ? esc_url( $root ) : '#' ) . '" data-panel-close>Close</a>'
+		. ( 'commissioned' === $kind ? cv_sheet_body( cv_project_sheet( $item ) ) : ( 'exhibition' === $kind ? cv_exhibition_body( $item ) : cv_editorial_body( $item ) ) )
+		. '</article>';
+}
+
 /**
  * Detail bodies for exhibitions and commissioned work, rendered once into the
- * page and raised over it on demand.
+ * page and raised over it on demand; `$extra` is further panels, already drawn.
  */
-function cv_panels( string $kind, array $items, string $open = '', string $root = '' ): string {
-	$out = '<div class="panels">';
-	foreach ( $items as $item ) {
-		$id   = "{$kind}-{$item['slug']}";
-		$out .= '<article class="panel' . ( $open === $id ? ' is-open' : '' ) . '" id="' . esc_attr( $id ) . '" data-panel data-panel-url="' . esc_url( $item['url'] ) . '">'
-			. '<a class="panel-close" href="' . ( $open === $id && $root ? esc_url( $root ) : '#' ) . '" data-panel-close>Close</a>'
-			. ( 'commissioned' === $kind ? cv_sheet_body( cv_project_sheet( $item ) ) : ( 'exhibition' === $kind ? cv_exhibition_body( $item ) : cv_editorial_body( $item ) ) )
-			. '</article>';
-	}
-	return $out . '</div>';
+function cv_panels( string $kind, array $items, string $open = '', string $root = '', string $extra = '' ): string {
+	return '<div class="panels">' . implode( '', array_map( fn( $item ) => cv_panel( $kind, $item, $open, $root ), $items ) ) . $extra . '</div>';
 }

@@ -8,9 +8,13 @@ import { works, commissioned, exhibitions, colourChart, yearColours, isPlate, sh
 import { groupCommissioned } from '../src/content/groups.ts';
 import { SHEETS } from '../src/content/commissioned-sheets.ts';
 import { SHOWS } from '../src/content/exhibitions-list.ts';
+import { SHOW_SHEETS, applyEdits } from '../src/content/show-sheets.ts';
+import { setThanks, splitOpening } from '../src/content/shows.ts';
+import { showReel, commissionReel } from '../src/pages/index.ts';
 import { EDITIONS_ALL, LEAD, finalColourFor } from '../src/content/whats-color.ts';
 import { ABOUT_BLOCKS, ABOUT_CARD, ABOUT_COLLECTIONS, ABOUT_COPYRIGHT } from '../src/content/about.ts';
 import { BANDS, photographs, price, sections, statement } from '../src/content/colour-chart.ts';
+import { SET as CHART_SET } from '../src/components/colour-chart.ts';
 import { displayTitle } from '../src/content/title.ts';
 import { describeImage } from '../src/content/describe.ts';
 import type { ProjectImage, Row } from '../src/content/types.ts';
@@ -53,8 +57,12 @@ const folderOf = (image: ProjectImage, fallbackDate?: string): string => {
 };
 
 /** A picture's filename as the old site served it. */
+/** A photograph the site ships itself (`/img/…`, in src/assets), rather than one of the archive's. */
+const assetFile = (source: string): string | null =>
+  (source.startsWith('/img/') ? path.join(ROOT, 'src', 'assets', source) : null);
+
 const basenameOf = (image: ProjectImage): string => {
-  const file = localFile(image.source) ? path.basename(image.source) : decodeURIComponent(path.basename(new URL(image.source).pathname));
+  const file = assetFile(image.source) || localFile(image.source) ? path.basename(image.source) : decodeURIComponent(path.basename(new URL(image.source).pathname));
   return file.replace(/[\/\\\u0000-\u001f\u007f:*?"<>|]+/g, '-').replace(/\s+/g, '-').replace(/^\.+/, '');
 };
 
@@ -77,7 +85,7 @@ async function exportImage(image: ProjectImage, alt: string, fallbackDate?: stri
   const held = exported.get(image.id);
   if (held) return held;
 
-  const file = localFile(image.source) ?? path.join(MEDIA, `${image.id}${sourceExt(image.source)}`);
+  const file = assetFile(image.source) ?? localFile(image.source) ?? path.join(MEDIA, `${image.id}${sourceExt(image.source)}`);
   if (!existsSync(file)) { missing++; console.warn(`  ! missing ${image.source}`); return null; }
 
   const original = await measure(file);
@@ -137,6 +145,7 @@ type Block =
   | { readonly type: 'paragraph'; readonly html: string; readonly className?: string }
   | { readonly type: 'heading'; readonly level: number; readonly html: string }
   | { readonly type: 'html'; readonly html: string }
+  | { readonly type: 'group'; readonly className: string; readonly blocks: readonly Block[] }
   | { readonly type: 'image'; readonly image: ImageRef; readonly className?: string };
 
 const plain = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -155,7 +164,10 @@ const BLOCK_TAGS = new Set(['p', 'div', 'section', 'article', 'h1', 'h2', 'h3', 
 /** What makes an element a film or an embed rather than text. */
 const EMBED = /<(video|audio|iframe|object|embed)\b/i;
 
-function textBlocks(html: string | undefined): Block[] {
+/** The classes a designer's sheet sets on a paragraph, which the block keeps. */
+const SHEET_CLASS = /^(?:sheet-[\w-]+|fn-gap\d)$/;
+
+function textBlocks(html: string | undefined, sheet = false): Block[] {
   if (!html || html.trim() === 'null' || !plain(html)) return [];
   const out: Block[] = [];
   const walk = (nodes: Node[]) => {
@@ -172,9 +184,12 @@ function textBlocks(html: string | undefined): Block[] {
         // A film or an embed, with or without a line of fallback text inside: an HTML block of its
         // own, as the page sets it, not a paragraph that wraps it.
         out.push({ type: 'html', html: tidy(el.innerHTML) });
+      } else if (sheet && tag === 'div' && el.classList.contains('is-style-thanks')) {
+        out.push({ type: 'group', className: 'is-style-thanks', blocks: textBlocks(el.innerHTML, true) });
       } else if (tag === 'p') {
         const inner = tidy(el.innerHTML);
-        if (plain(inner)) out.push({ type: 'paragraph', html: inner });
+        const className = sheet ? [...el.classList.values()].filter((c) => SHEET_CLASS.test(c)).join(' ') : '';
+        if (plain(inner)) out.push({ type: 'paragraph', html: inner, ...(className ? { className } : {}) });
       } else if (/^h[1-6]$/.test(tag)) {
         const inner = tidy(el.innerHTML);
         if (plain(inner)) out.push({ type: 'heading', level: Math.max(2, Number(tag[1])), html: inner });
@@ -262,11 +277,11 @@ async function exportWorks() {
 function sheetBlocks(body: string): Block[] {
   // Split rather than parsed: a parser writes the markup back out its own way (<br> for <br />,
   // its own entities), and the point is the same bytes.
-  return [...body.matchAll(/<p(?: class="([^"]*)")?>([\s\S]*?)<\/p>/g)].map(([, className, inner]) => ({
-    type: 'paragraph' as const,
-    html: inner!.replace(/\s+/g, ' ').trim(),
-    ...(className ? { className } : {}),
-  }));
+  return [...body.matchAll(/<div class="([^"]*)">([\s\S]*?)<\/div>|<p(?: class="([^"]*)")?>([\s\S]*?)<\/p>/g)].map(
+    ([, group, grouped, className, inner]): Block => (group !== undefined
+      ? { type: 'group', className: group, blocks: sheetBlocks(grouped!) }
+      : { type: 'paragraph', html: inner!.replace(/\s+/g, ' ').trim(), ...(className ? { className } : {}) }),
+  );
 }
 
 async function exportCommissioned() {
@@ -279,13 +294,16 @@ async function exportCommissioned() {
       // photographs in their order.
       const sheet = SHEETS[p.slug];
       const blocks: Block[] = sheet ? sheetBlocks(sheet.body) : await rowBlocks(p.rows, alt, p.metadata.date);
+      // Its photographs in the sheet's order, the one it opens on first.
+      const reel = commissionReel(p);
       if (sheet) {
-        for (const image of p.images) {
+        for (const image of reel) {
           const ref = await exportImage(image, alt(image), p.metadata.date);
           if (ref) blocks.push({ type: 'image', image: ref });
         }
       }
-      const cover = p.cover ? await exportImage(p.cover, alt(p.cover), p.metadata.date) : null;
+      const first = reel[0] ?? p.cover;
+      const cover = first ? await exportImage(first, alt(first), p.metadata.date) : null;
       out.push({
         slug: p.slug,
         title: item.title,
@@ -326,21 +344,30 @@ async function exportExhibitions() {
     if (show.group === 'Private collections') continue;
     const derived = show.slug ? exhibitions.find((e) => e.slug === show.slug) : undefined;
     const alt = (image: ProjectImage) => image.alt || `${show.title}${show.venue ? `, ${show.venue}` : ''} — installation view`;
-    const blocks = derived ? await rowBlocks(derived.rows, alt) : [];
-    // A show from Claudia's archive has photographs and nothing to read: they come in as the
-    // entry's pictures, under names that say whose they are (the archive numbers them 01, 02… in
-    // every folder), filed in the year of the show.
-    const archive = show.slug && !derived?.images.length ? showPhotos.get(show.slug) : undefined;
-    const photos: Block[] = [];
-    for (const [n, image] of (archive?.images ?? []).entries()) {
-      const ext = path.extname(image.source).toLowerCase() || '.jpg';
-      const name = `claudia-valsells-${show.slug}-${String(n + 1).padStart(2, '0')}${ext}`;
-      const ref = await exportImage(image, alt(image), `${show.year}-06-01`, name, true);
-      if (ref) photos.push({ type: 'image', image: ref });
+    // The sheet as the Exhibitions page sets it: the designer's masthead and text where there is
+    // one, else the source page's text with the sheet's corrections; then the reel, in its order.
+    const design = (show.slug ? SHOW_SHEETS[show.slug] : undefined) ?? {};
+    const reel = show.slug ? showReel(show.slug, derived) : [];
+    const source = derived
+      ? derived.rows.flatMap((r) => r.columns).map((c) => (c.kind === 'text' ? c.html : '')).join('')
+      : '';
+    const blocks: Block[] = !show.slug || !reel.length ? []
+      : design.text !== undefined ? sheetBlocks(design.text)
+      : textBlocks(applyEdits(setThanks(show.slug, splitOpening(source)), design), true);
+    // A show from Claudia's archive: its photographs come in under names that say whose they are
+    // (the archive numbers them 01, 02… in every folder), filed in the year of the show.
+    const archive = show.slug ? showPhotos.get(show.slug) : undefined;
+    const numbered = new Map((archive?.images ?? []).map((image, n) => [image.id, n + 1] as const));
+    let cover: ImageRef | null = null;
+    for (const image of reel) {
+      const n = numbered.get(image.id);
+      const ref = n
+        ? await exportImage(image, alt(image), `${show.year}-06-01`,
+            `claudia-valsells-${show.slug}-${String(n).padStart(2, '0')}${path.extname(image.source).toLowerCase() || '.jpg'}`, true)
+        : await exportImage(image, alt(image), `${show.year}-06-01`);
+      if (ref) blocks.push({ type: 'image', image: ref });
+      cover ??= ref;
     }
-    blocks.push(...photos);
-    const coverImage = derived?.cover ?? archive?.cover;
-    const cover = coverImage ? await exportImage(coverImage, alt(coverImage)) : null;
     out.push({
       // Cut the way WordPress would cut it, or a hyphen left at the end would be trimmed on save
       // and the entry never found again.
@@ -354,6 +381,13 @@ async function exportExhibitions() {
       // The designer's sheet states the group, so it is read rather than guessed.
       kind: KIND_OF_GROUP[show.group],
       note: show.note ?? '',
+      commission: show.commission ?? '',
+      // The sheet's own masthead, where the designer set one apart from the list's line.
+      heading: design.title ?? '',
+      lines: (design.lines ?? []).join('\n'),
+      pageWhen: design.when ?? '',
+      artists: design.artists ?? '',
+      answers: design.answers ?? '',
       order: i + 1,
       cover,
       blocks,
@@ -426,7 +460,11 @@ async function exportAbout() {
         image: { id: `about-${n}`, src, name: `claudia-valsells-studio-${n}.jpg`, folder: '2026/10', alt: block.image.alt, ...size },
       });
     } else {
-      blocks.push({ type: 'paragraph', html: entities(block.text), ...(block.kind === 'lead' ? { className: 'about-lead' } : {}) });
+      // A paragraph's closing link, set as the page sets it.
+      const link = block.kind === 'text' && block.link
+        ? ` <a class="about-link hrow" href="${block.link.href}" target="_blank" rel="noopener">${entities(block.link.label)}</a>`
+        : '';
+      blocks.push({ type: 'paragraph', html: entities(block.text) + link, ...(block.kind === 'lead' ? { className: 'about-lead' } : {}) });
     }
   }
   return {
@@ -449,7 +487,14 @@ async function exportChart() {
   return {
     price: price ?? '',
     bands: BANDS,
-    prose: textBlocks(body),
+    // The statement, then the sections the page sets under it, each a heading and its paragraphs.
+    prose: [
+      ...textBlocks(body),
+      ...CHART_SET.flatMap((title) => sections.filter((s) => s.title === title)).flatMap((section): Block[] => [
+        { type: 'heading', level: 2, html: section.title },
+        ...section.blocks.map((block): Block => ({ type: 'paragraph', html: entities(block) })),
+      ]),
+    ],
     photographs: inUse,
     /* The statement again on its own, and the record the page no longer sets. */
     statement,
