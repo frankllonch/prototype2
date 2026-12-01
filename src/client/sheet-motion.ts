@@ -31,6 +31,7 @@ const make = (over: {
 });
 
 const PRESETS: Record<string, () => Cfg> = {
+  'Frank\u2019s pick': () => make({ glide: 0.5, title: { speed: 0.6, size: 0.78 }, meta: { speed: 0.75, size: 0.9 }, photo: { weight: 0.5 } }),
   'Still': () => make(),
   'Parallax': () => make({ glide: 0.5, title: { speed: 0.55 }, meta: { speed: 0.8 }, photo: { rise: 90, weight: 0.5 } }),
   'Pinned masthead': () => make({ glide: 0.4, title: { speed: 0, size: 0.72 }, meta: { speed: 0 }, photo: { size: 1.06, weight: 0.4 } }),
@@ -42,14 +43,18 @@ const PRESETS: Record<string, () => Cfg> = {
   'Heavy': () => make({ glide: 0.9, title: { speed: 0.8, weight: 0.8 }, meta: { weight: 0.85 }, text: { stretch: 0.3 }, photo: { rise: 60, size: 1.05, weight: 0.9 } }),
 };
 
+const PICK = 'Frank\u2019s pick';
 const KEY = 'sheet-motion';
+const STILL = make();
+/** With the text given the whole sheet (the round button), the sheet is as it always was. */
+const eff = (s: Sheet): Cfg => (s.sheet.classList.contains('is-wide-text') ? STILL : cfg);
 let cfg: Cfg = load();
 
 function load(): Cfg {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Parameters<typeof make>[0] | null;
-    return saved ? make(saved) : PRESETS['Parallax']!();
-  } catch { return PRESETS['Parallax']!(); }
+    return saved ? make(saved) : PRESETS[PICK]!();
+  } catch { return PRESETS[PICK]!(); }
 }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch { /* private window */ } };
 
@@ -58,6 +63,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const follow = (weight: number, frames: number) => 1 - Math.pow(weight * 0.94, frames);
 
 interface Sheet {
+  sheet: HTMLElement;
   panel: HTMLElement;
   text: HTMLElement;
   title: HTMLElement | null;
@@ -89,7 +95,7 @@ function setUp(el: HTMLElement): Sheet | null {
   const prose = el.querySelector<HTMLElement>('.sheet-prose');
   const stage = el.querySelector<HTMLElement>('.sheet-stage');
   const s: Sheet = {
-    panel, text, prose, stage,
+    sheet: el, panel, text, prose, stage,
     title: el.querySelector<HTMLElement>('.sheet-title'),
     meta: [...el.querySelectorAll<HTMLElement>('.sheet-lines, .sheet-when')],
     paras: prose ? [...prose.children] as HTMLElement[] : [],
@@ -104,12 +110,12 @@ function setUp(el: HTMLElement): Sheet | null {
 
   /* The wheel, when the glide or the stepping has it. Ahead of sheets.ts, which otherwise moves the text. */
   panel.addEventListener('wheel', (event) => {
-    if (phone.matches || (!cfg.glide && cfg.snap !== 'step')) return;
+    if (phone.matches || (!eff(s).glide && eff(s).snap !== 'step')) return;
     if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
     event.preventDefault();
     event.stopPropagation();
     const now = performance.now();
-    if (cfg.snap === 'step') {
+    if (eff(s).snap === 'step') {
       // One gesture, one paragraph: a trackpad's long tail of wheels is the same gesture.
       const busy = s.driving || now - s.wheelAt < 160;
       s.wheelAt = now;
@@ -127,7 +133,7 @@ function setUp(el: HTMLElement): Sheet | null {
   /* With the photographs following the scroll, the arrows move the text to the next one's place. */
   el.addEventListener('click', (event) => {
     const step = (event.target as Element).closest<HTMLElement>('[data-figure-step]');
-    if (!step || phone.matches || cfg.photo.follow === 'off' || s.figures.length < 2 || !max()) return;
+    if (!step || phone.matches || eff(s).photo.follow === 'off' || s.figures.length < 2 || !max()) return;
     event.preventDefault();
     event.stopPropagation();
     const n = s.figures.length - 1;
@@ -142,7 +148,7 @@ function setUp(el: HTMLElement): Sheet | null {
 /** Where the text may come to rest: each paragraph's top on the line the first one starts from. */
 function anchors(s: Sheet): number[] {
   const max = Math.max(0, s.text.scrollHeight - s.text.clientHeight);
-  const pinned = cfg.title.speed < 0.05 || cfg.meta.speed < 0.05;
+  const pinned = eff(s).title.speed < 0.05 || eff(s).meta.speed < 0.05;
   const line = pinned && s.prose ? s.prose.offsetTop - s.text.offsetTop : 56;
   const tops = s.paras.map((p) => clamp(p.offsetTop - s.text.offsetTop - line, 0, max));
   return [...new Set([0, ...tops, max])].sort((a, b) => a - b);
@@ -154,7 +160,7 @@ function frame(s: Sheet, frames: number, now: number): void {
 
   /* The driver: the glide, a step, a snap. Anything else that scrolls the text takes over from it. */
   if (s.driving) {
-    const k = cfg.snap === 'step' && !cfg.glide ? 0.1 : 1 - cfg.glide * 0.93;
+    const k = eff(s).snap === 'step' && !eff(s).glide ? 0.1 : 1 - eff(s).glide * 0.93;
     s.cur += (s.target - s.cur) * (1 - Math.pow(1 - Math.min(k, 0.5), frames));
     if (Math.abs(s.target - s.cur) < 0.4) { s.cur = s.target; s.driving = false; }
     text.scrollTop = s.cur;
@@ -166,15 +172,15 @@ function frame(s: Sheet, frames: number, now: number): void {
   if (Math.abs(moved) > 0.2) s.idleAt = now;
 
   /* Coming to rest on a paragraph, once the hand has left the wheel. */
-  if ((cfg.snap === 'gentle' || cfg.snap === 'firm') && !s.driving && now - s.idleAt > 140 && now - s.idleAt < 400) {
+  if ((eff(s).snap === 'gentle' || eff(s).snap === 'firm') && !s.driving && now - s.idleAt > 140 && now - s.idleAt < 400) {
     const near = anchors(s).reduce((a, b) => (Math.abs(b - y) < Math.abs(a - y) ? b : a), 0);
     const far = Math.abs(near - y);
-    if (far > 1 && (cfg.snap === 'firm' || far < 110)) { s.target = near; s.cur = y; s.driving = true; }
+    if (far > 1 && (eff(s).snap === 'firm' || far < 110)) { s.target = near; s.cur = y; s.driving = true; }
   }
 
-  s.at.title += (y - s.at.title) * follow(cfg.title.weight, frames);
-  s.at.meta += (y - s.at.meta) * follow(cfg.meta.weight, frames);
-  s.at.photo += (y - s.at.photo) * follow(cfg.photo.weight, frames);
+  s.at.title += (y - s.at.title) * follow(eff(s).title.weight, frames);
+  s.at.meta += (y - s.at.meta) * follow(eff(s).meta.weight, frames);
+  s.at.photo += (y - s.at.photo) * follow(eff(s).photo.weight, frames);
 
   /* The masthead. Each piece keeps its own pace; at speed 0 it holds where it stands. */
   const place = (el: HTMLElement, h: Head, at: number) => {
@@ -184,8 +190,8 @@ function frame(s: Sheet, frames: number, now: number): void {
     el.style.scale = Math.abs(scale - 1) > 0.001 ? scale.toFixed(4) : '';
     el.style.transformOrigin = 'left top';
   };
-  if (s.title) place(s.title, cfg.title, s.at.title);
-  for (const el of s.meta) place(el, cfg.meta, s.at.meta);
+  if (s.title) place(s.title, eff(s).title, s.at.title);
+  for (const el of s.meta) place(el, eff(s).meta, s.at.meta);
 
   /* The text gives way under whatever of the masthead is still standing over it. */
   if (s.prose) {
@@ -201,10 +207,10 @@ function frame(s: Sheet, frames: number, now: number): void {
     const mid = text.clientHeight / 2;
     for (const p of s.paras) {
       const rel = clamp((p.offsetTop - text.offsetTop + p.offsetHeight / 2 - y - mid) / text.clientHeight, -1.5, 1.5);
-      const off = cfg.text.stretch ? clamp(v * cfg.text.stretch * 1.6 * rel, -80, 80) : 0;
+      const off = eff(s).text.stretch ? clamp(v * eff(s).text.stretch * 1.6 * rel, -80, 80) : 0;
       p.style.translate = Math.abs(off) > 0.05 ? `0 ${off.toFixed(2)}px` : '';
     }
-    const lean = cfg.text.lean ? clamp(v * cfg.text.lean * 0.12, -4, 4) : 0;
+    const lean = eff(s).text.lean ? clamp(v * eff(s).text.lean * 0.12, -4, 4) : 0;
     s.prose.style.transform = Math.abs(lean) > 0.01 ? `skewY(${lean.toFixed(3)}deg)` : '';
     s.prose.style.transformOrigin = 'left center';
   }
@@ -212,7 +218,7 @@ function frame(s: Sheet, frames: number, now: number): void {
   /* The photograph. */
   if (s.frame && s.stage) {
     const p = max ? s.at.photo / max : 0;
-    const c = cfg.photo;
+    const c = eff(s).photo;
     const tx = c.x * p, ty = -c.rise * p, scale = 1 + (c.size - 1) * p, turn = c.turn * p;
     s.frame.style.translate = Math.abs(tx) > 0.05 || Math.abs(ty) > 0.05 ? `${tx.toFixed(2)}px ${ty.toFixed(2)}px` : '';
     s.frame.style.scale = Math.abs(scale - 1) > 0.0005 ? scale.toFixed(4) : '';
