@@ -13,7 +13,7 @@ interface Cfg {
   snap: Snap;
   title: Head;
   meta: Head;
-  text: { stretch: number; lean: number };
+  text: { stretch: number; lean: number; under: 'cut' | 'fade' | 'over' };
   photo: { rise: number; x: number; size: number; turn: number; weight: number; follow: Follow };
 }
 
@@ -26,7 +26,7 @@ const make = (over: {
   snap: over.snap ?? 'off',
   title: head(over.title),
   meta: head(over.meta),
-  text: { stretch: 0, lean: 0, ...over.text },
+  text: { stretch: 0, lean: 0, under: 'cut', ...over.text },
   photo: { rise: 0, x: 0, size: 1, turn: 0, weight: 0, follow: 'off', ...over.photo },
 });
 
@@ -197,8 +197,9 @@ function frame(s: Sheet, frames: number, now: number): void {
   if (s.prose) {
     const held = [s.title, ...s.meta].filter((el): el is HTMLElement => !!el && !!el.style.translate);
     const top = s.prose.getBoundingClientRect().top;
-    const cut = held.length && y > 1 ? Math.max(...held.map((el) => el.getBoundingClientRect().bottom)) - top + 10 : 0;
-    const mask = cut > 0 ? `linear-gradient(to bottom, transparent ${cut.toFixed(1)}px, #000 ${(cut + 28).toFixed(1)}px)` : '';
+    const under = eff(s).text.under;
+    const cut = under !== 'over' && held.length && y > 1 ? Math.max(...held.map((el) => el.getBoundingClientRect().bottom)) - top + 10 : 0;
+    const mask = cut > 0 ? `linear-gradient(to bottom, transparent ${cut.toFixed(1)}px, #000 ${(cut + (under === 'fade' ? 28 : 0)).toFixed(1)}px)` : '';
     s.prose.style.maskImage = mask;
     s.prose.style.setProperty('-webkit-mask-image', mask);
 
@@ -265,6 +266,7 @@ const GROUPS: [string, (Knob | Choice)[]][] = [
   ['Title', headKnobs('title')],
   ['Address and dates', headKnobs('meta')],
   ['Text', [
+    { label: 'Meeting', path: ['text', 'under'], options: [['cut', 'Clean cut under the masthead'], ['fade', 'Fades out under it'], ['over', 'Passes over it']], hint: 'what the text does where it reaches the title and dates' },
     { label: 'Stretch', path: ['text', 'stretch'], min: 0, max: 1.5, step: 0.01, hint: 'paragraphs open apart while moving, close when it stops' },
     { label: 'Lean', path: ['text', 'lean'], min: 0, max: 1, step: 0.01, hint: 'the column tilts with the speed' },
   ]],
