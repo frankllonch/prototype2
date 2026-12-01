@@ -1,10 +1,12 @@
 import { reduceMotion } from './env.ts';
+import { hideBlocks } from './blocks.ts';
 
 /** The content rising, again (THE CONTENT RISING in 00-base.css). */
 export const RISING = '.xlist, .wc-page, .chart';
 
 export function replayRise(): void {
   if (reduceMotion.matches) return;
+  hideBlocks();
   for (const el of document.querySelectorAll<HTMLElement>(RISING)) {
     el.style.animation = 'none';
     void el.offsetWidth;
