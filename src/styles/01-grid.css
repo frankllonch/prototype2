@@ -713,19 +713,20 @@ html.js .hero[data-hero]+.grid[data-stack] {
   margin-bottom: 0;
 }
 
-/* Past the first group, each group comes in whole out of a blur as it is reached,
-   as the Color Chart's do (.chart-in in 06-colour-chart.css; client/blocks.ts). */
+/* Past the first group, each group slides up whole as it is reached (client/blocks.ts). */
+:root {
+  --block-rise: 48px;
+  --block-time: 1s;
+}
 @media (prefers-reduced-motion: no-preference) {
   html.js .xlist > .xgroup:not(:first-of-type) {
     opacity: 0;
-    filter: blur(10px);
-    transform: translateY(14px);
+    transform: translateY(var(--block-rise));
     transition:
-      opacity 0.9s var(--ease),
-      filter 0.9s var(--ease),
-      transform 0.9s var(--ease);
+      opacity var(--block-time) var(--rise-ease),
+      transform var(--block-time) var(--rise-ease);
   }
-  html.js .xlist > .xgroup.is-in { opacity: 1; filter: none; transform: none; }
+  html.js .xlist > .xgroup.is-in { opacity: 1; transform: none; }
   html.js .xlist > .xgroup:not(:first-of-type):not(.is-in) { pointer-events: none; }
 }
 
