@@ -1,5 +1,5 @@
 import { glide, topOf } from './glide.ts';
-import { SCROLL_SPAN, gridAt } from './stack.ts';
+import { SCROLL_SPAN, gridAt, pileReady } from './stack.ts';
 
 export function initScrollCue(): void {
   const cue = document.querySelector<HTMLElement>('[data-scroll-cue]');
@@ -47,7 +47,9 @@ export function initScrollCue(): void {
    * Clicked, the cue goes where it points: on to the next part of the page, by
    * the site's own glide.
    */
-  cue.addEventListener('click', () => {
+  // Not while the gallery's opening holds the scroll for its paintings: it goes once they are in.
+  cue.addEventListener('click', () => { void pileReady.then(go); });
+  const go = () => {
     const y = window.scrollY;
     const h = window.innerHeight;
     const stops: number[] = [];
@@ -56,7 +58,7 @@ export function initScrollCue(): void {
     const next = stops.find((at) => at > y + h * 0.05);
     if (next !== undefined) glide(next);
     else glide(y + h * 0.9);
-  });
+  };
 
   /* The gallery's paintings gathering again (client/stack.ts). */
   const again = () => {
