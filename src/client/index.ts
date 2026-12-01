@@ -10,6 +10,7 @@ import { initHoverList } from './hover-list.ts';
 import { initPanels } from './panels.ts';
 import { initFigures } from './figures.ts';
 import { initSheets } from './sheets.ts';
+import { initSheetMotion } from './sheet-motion.ts';
 import { initLightbox } from './lightbox.ts';
 import { initCursor } from './cursor.ts';
 import { initBall } from './ball.ts';
@@ -52,6 +53,7 @@ const modules: readonly (() => void)[] = [
   initPanels,
   initFigures,
   initSheets,
+  initSheetMotion,
   initLightbox,
   initCursor,
   initBall,
