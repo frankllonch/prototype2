@@ -222,6 +222,7 @@ final class CVC_Importer {
 			'_cv_dimensions'   => $w['dimensions'],
 			'_cv_materials'    => $w['materials'],
 			'_cv_reference'    => $w['reference'],
+			'_cv_collection'   => $w['collection'] ?? '',
 			'_cv_available'    => $w['available'] ? '1' : '',
 			'_cv_plate'        => $w['plate'] ? '1' : '',
 			'_cv_source_url'   => $w['sourceUrl'],

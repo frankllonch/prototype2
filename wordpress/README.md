@@ -99,7 +99,7 @@ Plugins → Add New.
 
 | Menu | Holds |
 |---|---|
-| Artwork | One entry per painting: the picture, year, dimensions, materials, reference, available, and the photograph of it in place |
+| Artwork | One entry per painting: the picture, year, dimensions, materials, reference, collection code, available, and the photograph of it in place. The panel's fields are what its page shows; the list shows each one's picture, reference and size, and its search reads them |
 | Commissioned | The projects, in groups (Commissioned, Education, Solidary) |
 | Exhibitions | Every show and fair. One with text or photographs opens as a page; one without is a line in the list. "In the record as" decides which group of the list and which About column it stands in. For its page: the name, the lines under it and the dates as the designer's sheet sets them, a group show's artists, the What's Color? edition whose answers it links to, and the commissioned project a row opens instead of a page of its own |
 | What's Color? | The editions: each entry's text is Claudia's paragraphs in the order the page sets them between the people. Under it, Answers: one person per entry, filed under an edition |

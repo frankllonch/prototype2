@@ -24,6 +24,7 @@ import { initScrollCue } from './scroll-cue.ts';
 import { initAbout } from './about.ts';
 import { initInquiries } from './inquiries.ts';
 import { initChart } from './chart.ts';
+import { initBlocks } from './blocks.ts';
 import { initBook } from './book.ts';
 import { initWcFocus } from './focus.ts';
 import { initWcTexts } from './texts.ts';
@@ -66,6 +67,7 @@ const modules: readonly (() => void)[] = [
   initAbout,
   initInquiries,
   initChart,
+  initBlocks,
   initBook,
   initWcFocus,
   initWcTexts,
