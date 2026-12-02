@@ -45,7 +45,8 @@ main local site.
   of site it is. On staging it answers the PHP and picture questions for Toni
   by itself, and its report comes as text to paste into an email.
 - **Staging can't be mistaken for the live site**: anywhere but production the
-  admin bar says so in red, and every page tells search engines not to index
+  admin bar says so in red in the admin (the site itself shows no admin bar),
+  and every page tells search engines not to index
   it, on top of Settings → Reading. One line in staging's wp-config.php.
 - **Every old address, listed and checked.** `wordpress/old-urls.txt` is a
   snapshot of the old site's 624 page addresses (436 of them the old pictures'

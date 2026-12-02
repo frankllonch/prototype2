@@ -1,39 +1,6 @@
 /* Beside site.css: only what the WordPress reading of the site needs and the
    static site does not. */
 
-/* Signed in, the admin bar takes the top of the window; the chrome moves down under it. */
-.admin-bar:not(.has-film) .top,
-.admin-bar.has-film.is-film-past .top,
-.admin-bar .about,
-.admin-bar .panel,
-.admin-bar .lightbox,
-.admin-bar .inq,
-.admin-bar .panel-veil {
-  top: var(--wp-admin--admin-bar--height, 32px);
-}
-
-/* The same on a phone (everything below 900px, 09-phone.css), where the bar is
-   three bars in the corner and a menu that fills the screen. */
-@media (max-width: 600px) {
-  .admin-bar #wpadminbar { position: fixed; }
-}
-@media (max-width: 899px) {
-  /* The three bars, 20 under the admin bar where they are 20 under the top. */
-  .admin-bar .menu-toggle { top: calc(var(--wp-admin--admin-bar--height, 46px) + 20 * var(--p)); }
-
-  /* The menu screen begins under the admin bar on every page. */
-  html body.admin-bar.has-film .top { top: var(--wp-admin--admin-bar--height, 46px); }
-  /* The screen is that much shorter, for the menu's two gaps that give way on a short one. */
-  .admin-bar .top { --menu-short: max(0px, calc(811 * var(--p) + var(--wp-admin--admin-bar--height, 46px) - 100svh)); }
-
-  /* A sheet's Close, shown only to a keyboard, on the line of the three bars. */
-  .admin-bar .panel:has(> .sheet, > .plates) > .panel-close { top: calc(var(--wp-admin--admin-bar--height, 46px) + 20 * var(--p)); }
-
-  /* About's Close, which stands beside its panel and so did not move down with
-     it: at 1.6rem it was under the admin bar, out of a thumb's reach. */
-  .admin-bar .about-close { top: calc(var(--wp-admin--admin-bar--height, 46px) + 1.6rem); }
-}
-
 /* A page served with a panel already open — an exhibition's own address, /about/. */
 html:not(.js) body.is-locked { overflow: visible; }
 html:not(.js) .panel-veil.is-open { opacity: 0; pointer-events: none; }
