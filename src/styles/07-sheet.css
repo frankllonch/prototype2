@@ -64,13 +64,11 @@
 /* Always capitals, on every detail — exhibitions and commissioned alike. */
 .sheet-lines {
   margin-top: calc(var(--f) * 43);
-  /* Regular 40 on 40: DESCRIPCIÓ on the commissioned sheet, LOCALITZACIÓ on the exhibitions'. */
-  font-weight: 400;
+  /* Medium 40 on 40: what was made and with whom (commissioned), where (exhibitions). */
+  font-weight: 500;
   text-transform: uppercase;
   line-height: 1;
 }
-/* Commissioned: what was made and with whom, under the name, in medium. */
-.panel[id^='commissioned-'] .sheet-lines { font-weight: 500; }
 .sheet-when {
   margin-top: calc(var(--f) * 1);
   /* Regular italic, 40 on 40: DATA on both typography sheets. */
@@ -684,10 +682,9 @@ html:not(.js) .plates-figure { position: static; opacity: 1; }
   .panel > :is(.sheet, .plates) .sheet-lines {
     max-width: var(--sh-measure);
     margin: var(--sh-lines-top) 0 0;
-    font-weight: 400;
+    font-weight: 500;
     line-height: inherit;
   }
-  .panel[id^='commissioned-'] > .sheet .sheet-lines { font-weight: 500; }
   /* Regular italic, as both phone frames draw the dates. */
   .panel > :is(.sheet, .plates) .sheet-when {
     margin: var(--sh-when-top) 0 0;
