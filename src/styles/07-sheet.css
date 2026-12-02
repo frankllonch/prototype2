@@ -69,8 +69,8 @@
   text-transform: uppercase;
   line-height: 1;
 }
-/* Color Palette: FOR SANTA & COLE at the weight of its opening paragraph. */
-#commissioned-santa-cole-color-palette-2023 .sheet-lines { font-weight: 500; }
+/* Commissioned: what was made and with whom, under the name, in medium. */
+.panel[id^='commissioned-'] .sheet-lines { font-weight: 500; }
 .sheet-when {
   margin-top: calc(var(--f) * 1);
   /* Regular italic, 40 on 40: DATA on both typography sheets. */
@@ -137,16 +137,17 @@
 .sheet-prose .lede-gloss { font-style: italic; font-weight: inherit; }
 /* What's Color (II)'s lede picks up again on a new line after a tab, as its sheet sets it. */
 .sheet-prose .lede-tab { display: inline-block; width: 3.5em; }
-/* Who wrote the text: in the text's own box, at 20, two of the text's empty lines under it. */
+/* Who wrote the text: in the text's own box, at 20, two of the text's empty lines under it; the name medium, 'Text by' or © regular. */
 .sheet-prose .text-by {
   display: block;
   margin-top: 4em;
   font-size: var(--t-20);
-  font-weight: 400;
+  font-weight: 500;
   font-style: normal;
   line-height: 1;
   text-transform: none;
 }
+.sheet-prose .text-by > span { font-weight: 400; }
 /* Moll de l’Ós: the quote's last paragraph in medium, the signature at 20. */
 .sheet-prose > p.sheet-hope { font-weight: 500; }
 .sheet-prose > p.sheet-sign { font-size: var(--t-20); line-height: 1; }
@@ -194,9 +195,8 @@
   font-weight: 400;
   line-height: 1;
 }
-/* One role to a line, set apart from the next; the names in medium. */
+/* One role to a line, no gap between them; the names in medium, upright even when linked; only plain links (em) in italic. */
 .sheet-prose .is-style-note > span { display: block; }
-.sheet-prose .is-style-note > span + span { margin-top: 0.7em; }
 .sheet-prose :is(.is-style-note, .is-style-thanks) :is(b, strong, em) { font-weight: 500; }
 .sheet-prose .is-style-note b span { font-weight: 400; }
 /* RBTA's Color Chart: the interview link at half the usual distance from the text. */
@@ -687,6 +687,7 @@ html:not(.js) .plates-figure { position: static; opacity: 1; }
     font-weight: 400;
     line-height: inherit;
   }
+  .panel[id^='commissioned-'] > .sheet .sheet-lines { font-weight: 500; }
   /* Regular italic, as both phone frames draw the dates. */
   .panel > :is(.sheet, .plates) .sheet-when {
     margin: var(--sh-when-top) 0 0;

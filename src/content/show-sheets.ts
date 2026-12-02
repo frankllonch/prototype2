@@ -156,7 +156,7 @@ export const SHOW_SHEETS: Readonly<Record<string, ShowSheet>> = {
   'color-dialogues': {
     lines: ['Solo show at Alzueta Gallery,', 'Madrid'],
     when: 'December 2021 to January 2022',
-    edits: [['<span>© Flavia Company </span>', '<span class="text-by">© Flavia Company</span>']],
+    edits: [['<span>© Flavia Company </span>', '<span class="text-by"><span>©</span> Flavia Company</span>']],
   },
   t10: {
     lines: ['Solo show', 'at Alzueta Gallery', 'Barcelona'],
@@ -263,7 +263,7 @@ export const SHOW_SHEETS: Readonly<Record<string, ShowSheet>> = {
         'is created in an active way, this is how it should be observed. To abstract oneself is to move away from the ' +
         'reality of the body, let be carried away by the gaze, create rhythms between the figures, connect the ' +
         'different parts, accept the formal ambiguity and the chromatism as an articulating component, and understand ' +
-        'that the material contains its own language.<span class="text-by">Text by Carolina-Laia Puigdevall</span>',
+        'that the material contains its own language.<span class="text-by"><span>Text by</span> Carolina-Laia Puigdevall</span>',
     ),
   },
   'la-terre-est-bleu': {
