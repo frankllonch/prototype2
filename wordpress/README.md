@@ -211,6 +211,30 @@ kept out) is to fix on production. The whole report also comes as text, to
 paste into an email to the host: on staging it answers the plan's questions
 about PHP and images by itself.
 
+### Fast pages
+
+The foot of the site check turns on the plugin's own page cache
+(`includes/speed.php`). Each public page, the first time it is built for a
+visitor who is not signed in, is kept as a file under
+`wp-content/cache/cv-pages/`, and a block of rules at the top of the site's
+`.htaccess` has Apache hand that file out without starting PHP. The same block
+tells browsers to keep fonts for a year, pictures and the film for a month,
+and any stylesheet or script whose address carries its version for good.
+
+- Turning it on first writes the same rules into `wp-content/cache/cv-probe/`
+  and has the admin's browser ask for a page there; the site's own `.htaccess`
+  is touched only if that works. The file as it was is kept beside it as
+  `.htaccess.cv-backup`.
+- Every kept page is emptied when an entry, a picture, a term or a site text
+  is saved, when the theme or a plugin changes, and when the theme's build
+  stamp changes (noticed the next time anyone opens the admin). After an
+  upload of theme files by FTP, open the admin once or press “Empty the kept
+  pages”.
+- After emptying, the site asks for its own pages again in the background, a
+  few seconds at a time, so the next visitor does not wait.
+- Addresses with a query string, POSTs and anything that is not a 200 are
+  never kept.
+
 ## Old addresses
 
 Every address the old site published answers with a permanent redirect to its

@@ -15,8 +15,40 @@ export const HELD_KEY = 'cv-held';
 /** When to stop trusting the entrance animations and simply show the page. */
 const REVEAL_GUARD = 1600;
 
+/** The pages already asked for ahead of a click. */
+const ahead = new Set<string>();
+
+/** Asks for a page before the browser goes to it, so it is there when the way out ends. */
+function fetchAhead(href: string): void {
+  const url = new URL(href, location.href);
+  url.hash = '';
+  if (url.origin !== location.origin || url.pathname === location.pathname || ahead.has(url.href)) return;
+  ahead.add(url.href);
+  const hint = document.createElement('link');
+  if (hint.relList.supports('prefetch')) {
+    hint.rel = 'prefetch';
+    hint.href = url.href;
+    document.head.append(hint);
+  } else {
+    void fetch(url.href, { credentials: 'same-origin' }).catch(() => undefined);
+  }
+}
+
+/** A pointer resting on a name in the bar is about to click it. */
+function fetchOnRest(): void {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.top a[href]')) {
+    let timer = 0;
+    link.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      timer = window.setTimeout(() => fetchAhead(link.href), 80);
+    });
+    link.addEventListener('pointerleave', () => window.clearTimeout(timer));
+  }
+}
+
 export function initTransitions(): void {
   const root = document.documentElement;
+  fetchOnRest();
 
   /** One departure at a time, held here rather than per click. */
   let target = '';
@@ -102,6 +134,7 @@ export function initTransitions(): void {
     if (root.classList.contains('is-leaving-start') || root.classList.contains('is-leaving-to-start')) return;
     const first = !target;
     target = url.href;
+    fetchAhead(target);
     replace = link.hasAttribute('data-replace');
     const start = fromStart(link) ? choose(link, url) : toStart(link, url) ? goBack(url) : 0;
     // Off the start page the film slides away and leaves the paper; nothing fades over it.

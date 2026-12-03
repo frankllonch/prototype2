@@ -111,7 +111,10 @@ On a fresh WordPress (latest version, PHP 8.1 or newer), in this order:
     to the gallery.
  8. Tools → Site check: everything red is fixed before anyone else sees the
     site; send the test message and check it arrives.
- 9. On the live site only, after the last import: delete wp-content/import by
+ 9. Tools → Site check → Fast pages: Turn on fast pages. The site tries the
+    server's rules in a folder of their own first, and changes nothing if the
+    server refuses them.
+10. On the live site only, after the last import: delete wp-content/import by
     SFTP.
 
 To check the files arrived whole: shasum -a 256 -c SHA256SUMS.txt

@@ -238,6 +238,11 @@ function cvc_site_checks(): array {
 		sprintf( __( 'Version %1$s; memory %2$s; time limit %3$s s; uploads up to %4$s.', 'claudiavalsells' ), PHP_VERSION, $limit, ini_get( 'max_execution_time' ) ?: '∞', ini_get( 'upload_max_filesize' ) ),
 		version_compare( PHP_VERSION, '8.1', '>=' ) ? ( $memory > 0 && $memory < 256 * MB_IN_BYTES ? __( 'Memory under 256M can fail on large photographs; ask the host to raise it.', 'claudiavalsells' ) : '' ) : __( 'The content plugin needs PHP 8.1 or newer.', 'claudiavalsells' ) );
 
+	$opcache = function_exists( 'opcache_get_status' ) && filter_var( ini_get( 'opcache.enable' ), FILTER_VALIDATE_BOOLEAN );
+	$add( $g, __( 'PHP’s code cache (OPcache)', 'claudiavalsells' ), $opcache ? 'ok' : 'warn',
+		$opcache ? __( 'On.', 'claudiavalsells' ) : __( 'Off: the server reads and compiles all of WordPress again for every page it builds, and for every screen of this admin.', 'claudiavalsells' ),
+		$opcache ? '' : __( 'Ask the host to turn on OPcache for this site’s PHP.', 'claudiavalsells' ) );
+
 	$cache = $any_active( [
 		'wp-super-cache/wp-cache.php'               => 'WP Super Cache',
 		'w3-total-cache/w3-total-cache.php'         => 'W3 Total Cache',
@@ -248,12 +253,21 @@ function cvc_site_checks(): array {
 		'sg-cachepress/sg-cachepress.php'           => 'SiteGround Optimizer',
 		'breeze/breeze.php'                         => 'Breeze',
 	] );
-	$add( $g, __( 'Page cache', 'claudiavalsells' ), $cache || ( defined( 'WP_CACHE' ) && WP_CACHE ) ? 'ok' : ( $live ? 'warn' : 'info' ),
-		$cache
+	$own = cvc_speed_on() && cvc_speed_rules_written();
+	if ( $own ) {
+		$add( $g, __( 'Page cache', 'claudiavalsells' ), $cache ? 'warn' : 'ok',
+			/* translators: %d: number of pages kept. */
+			sprintf( __( 'The site’s own fast pages: %d pages kept.', 'claudiavalsells' ), cvc_speed_count() ),
 			/* translators: %s: name of the cache plugin. */
-			? sprintf( __( 'Through %s.', 'claudiavalsells' ), $cache )
-			: ( defined( 'WP_CACHE' ) && WP_CACHE ? __( 'The server caches pages (WP_CACHE).', 'claudiavalsells' ) : __( 'None: every visit builds the page anew, which is slow on shared hosting.', 'claudiavalsells' ) ),
-		$cache ? __( 'Empty the cache after every change to the theme.', 'claudiavalsells' ) : __( 'Ask the host whether the server caches pages; if not, install a cache plugin.', 'claudiavalsells' ) );
+			$cache ? sprintf( __( '%s is active as well; two page caches get in each other’s way. Deactivate it.', 'claudiavalsells' ), $cache ) : '' );
+	} else {
+		$add( $g, __( 'Page cache', 'claudiavalsells' ), $cache || ( defined( 'WP_CACHE' ) && WP_CACHE ) ? 'ok' : ( $live ? 'warn' : 'info' ),
+			$cache
+				/* translators: %s: name of the cache plugin. */
+				? sprintf( __( 'Through %s.', 'claudiavalsells' ), $cache )
+				: ( defined( 'WP_CACHE' ) && WP_CACHE ? __( 'The server caches pages (WP_CACHE).', 'claudiavalsells' ) : __( 'None: every visit builds the page anew, which is slow on shared hosting.', 'claudiavalsells' ) ),
+			$cache ? __( 'Empty the cache after every change to the theme.', 'claudiavalsells' ) : __( 'Turn on fast pages, at the foot of this page.', 'claudiavalsells' ) );
+	}
 
 	/* ---------------------------------------------------------- safety */
 	$g = __( 'Safety', 'claudiavalsells' );
@@ -345,6 +359,8 @@ function cvc_site_check_page(): void {
 			<?php endforeach; ?>
 			</tbody>
 		</table>
+
+		<?php cvc_speed_section(); ?>
 
 		<h2><?php esc_html_e( 'Test the order form’s mail', 'claudiavalsells' ); ?></h2>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
