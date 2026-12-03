@@ -411,11 +411,16 @@
    room they would have had with the note alone on the screen: the section is
    pulled up over the names by a quarter of a screen less a quarter of the note's
    own height (--wc-note-h, measured by client/reveal.ts). Then all go on
-   together. */
+   together. --wc-names-wait is how far the page is scrolled before the names
+   start to come up. */
 @media (min-width: 900px) {
-  .wc-page { padding-top: 0; }
+  .wc-page {
+    padding-top: 0;
+    --wc-names-wait: 80px;
+    --wc-note-run: calc(25vh - var(--wc-note-h, 10vh) / 4 + var(--wc-names-wait));
+  }
   .wc-page .wc-note {
-    height: calc(100vh + var(--wc-note-run, 50vh));
+    height: calc(100vh + var(--wc-note-run));
     margin-bottom: calc(var(--wc-note-h, 10vh) / 4 - 25vh);
   }
   .wc-page .wc-note-pin {
