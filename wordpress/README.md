@@ -225,13 +225,15 @@ and any stylesheet or script whose address carries its version for good.
   and has the admin's browser ask for a page there; the site's own `.htaccess`
   is touched only if that works. The file as it was is kept beside it as
   `.htaccess.cv-backup`.
-- Every kept page is emptied when an entry, a picture, a term or a site text
-  is saved, when the theme or a plugin changes, and when the theme's build
+- Every kept page is emptied when a published entry, a picture, a term or a
+  site text is saved (a draft being written empties nothing), when the theme or a plugin changes, and when the theme's build
   stamp changes (noticed the next time anyone opens the admin). After an
   upload of theme files by FTP, open the admin once or press “Empty the kept
   pages”.
 - After emptying, the site asks for its own pages again in the background, a
-  few seconds at a time, so the next visitor does not wait.
+  few seconds at a time and each run starting the next, so the next visitor
+  does not wait. The first run starts with the next request that reaches
+  WordPress, which after a save is the admin's own.
 - Addresses with a query string, POSTs and anything that is not a 200 are
   never kept.
 

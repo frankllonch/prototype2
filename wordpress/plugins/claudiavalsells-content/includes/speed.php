@@ -241,18 +241,36 @@ function cvc_speed_empty(): void {
 	}
 }
 
-add_action( 'save_post', function ( int $id, WP_Post $post ) {
-	if ( ! wp_is_post_revision( $id ) && ! wp_is_post_autosave( $id ) && 'auto-draft' !== $post->post_status ) {
+/** Whether a change to this entry can show on a public page: it is published, or it is a picture. */
+function cvc_speed_shows( $post ): bool {
+	$post = get_post( $post );
+	return $post instanceof WP_Post && ( 'publish' === $post->post_status || 'attachment' === $post->post_type );
+}
+
+// A draft being written, an autosave, a revision or a forgotten draft WordPress clears away
+// changes no public page, and would empty them again and again.
+add_action( 'transition_post_status', function ( $new, $old ) {
+	if ( 'publish' === $new || 'publish' === $old ) {
 		cvc_speed_purge();
 	}
 }, 10, 2 );
-foreach ( [ 'deleted_post', 'edited_term', 'created_term', 'delete_term', 'set_object_terms', 'switch_theme', 'upgrader_process_complete', 'activated_plugin', 'deactivated_plugin', 'wp_update_nav_menu', 'customize_save_after' ] as $cvc_hook ) {
+add_action( 'deleted_post', function ( $id, $post = null ) {
+	if ( $post instanceof WP_Post && cvc_speed_shows( $post ) ) {
+		cvc_speed_purge();
+	}
+}, 10, 2 );
+foreach ( [ 'edit_attachment', 'delete_attachment', 'edited_term', 'delete_term', 'switch_theme', 'upgrader_process_complete', 'activated_plugin', 'deactivated_plugin', 'wp_update_nav_menu', 'customize_save_after' ] as $cvc_hook ) {
 	add_action( $cvc_hook, 'cvc_speed_purge', 10, 0 );
 }
 unset( $cvc_hook );
+add_action( 'set_object_terms', function ( $post_id ) {
+	if ( cvc_speed_shows( $post_id ) ) {
+		cvc_speed_purge();
+	}
+} );
 foreach ( [ 'added_post_meta', 'updated_post_meta', 'deleted_post_meta' ] as $cvc_hook ) {
 	add_action( $cvc_hook, function ( $meta_id, $post_id, $key ) {
-		if ( ! in_array( $key, [ '_edit_lock', '_edit_last' ], true ) ) {
+		if ( ! in_array( $key, [ '_edit_lock', '_edit_last' ], true ) && cvc_speed_shows( $post_id ) ) {
 			cvc_speed_purge();
 		}
 	}, 10, 3 );
@@ -261,7 +279,7 @@ unset( $cvc_hook );
 foreach ( [ 'added_option', 'updated_option', 'deleted_option' ] as $cvc_hook ) {
 	add_action( $cvc_hook, function ( $name ) {
 		$name = (string) $name;
-		if ( ( str_starts_with( $name, 'cv_' ) && 'cv_imported_at' !== $name )
+		if ( ( str_starts_with( $name, 'cv_' ) && ! in_array( $name, [ 'cv_imported_at', 'cv_inquiry_pepper' ], true ) )
 			|| in_array( $name, [ 'blogname', 'blogdescription', 'permalink_structure', 'site_icon', 'blog_public', 'page_on_front', 'show_on_front' ], true ) ) {
 			cvc_speed_purge();
 		}
@@ -323,11 +341,19 @@ add_action( 'cvc_speed_warm', function () {
 	}
 	if ( $queue && cvc_speed_on() ) {
 		update_option( 'cvc_speed_queue', $queue, false );
-		wp_schedule_single_event( time() + 5, 'cvc_speed_warm' );
+		wp_clear_scheduled_hook( 'cvc_speed_warm' );
+		wp_schedule_single_event( time(), 'cvc_speed_warm' );
+		// Started from here, once this run has let go of the cron lock: with every page kept, no
+		// visit reaches PHP to start the next run.
+		add_action( 'shutdown', 'cvc_speed_next_run', 100 );
 	} else {
 		delete_option( 'cvc_speed_queue' );
 	}
 } );
+
+function cvc_speed_next_run(): void {
+	wp_remote_post( site_url( 'wp-cron.php' ), [ 'timeout' => 0.01, 'blocking' => false, 'sslverify' => apply_filters( 'https_local_ssl_verify', false ) ] );
+}
 
 register_deactivation_hook( CVC_DIR . 'claudiavalsells-content.php', function () {
 	cvc_speed_turn( false );
