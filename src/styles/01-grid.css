@@ -129,6 +129,16 @@ html.js .hero[data-hero]+.grid[data-stack] {
   pointer-events: none;
 }
 
+/* THE OPENING'S STAGE (client/stack.ts): while the paintings unfold the grid holds to the window,
+   moved by the script alone, and the page ends where the opening does. */
+html.stack-pinned .grid[data-stack] {
+  position: fixed;
+  top: 0;
+}
+html.stack-pinned main + .site-foot {
+  display: none;
+}
+
 /* THE COUNT (client/stack.ts): a painting waits unseen for its turn, then comes in. */
 .tile[data-count='wait'] {
   opacity: 0;

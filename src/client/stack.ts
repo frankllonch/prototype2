@@ -1,7 +1,8 @@
 import { phone, reduceMotion, targetElement } from './env.ts';
 import { glide } from './glide.ts';
-import { MOTION, SCATTER, WATER, scrollSpan, seeded } from './pile.ts';
+import { MOTION, PACE, SCATTER, WATER, scrollSpan, seeded } from './pile.ts';
 import { arrived } from './arrive.ts';
+import { freeThumb, holdThumb, moveThumb } from './scrollbar.ts';
 
 /**
  * The opening: every painting gathered into one pile in the middle of the
@@ -12,6 +13,8 @@ import { arrived } from './arrive.ts';
 export const SCROLL_SPAN = scrollSpan();
 /** Where a glide into the gallery lands: a little past the opening's end, as a whole pixel short of it leaves the grid unsettled. */
 export const gridAt = (): number => Math.ceil(window.innerHeight * SCROLL_SPAN) + 8;
+/** Where the page ends while the opening runs: it cannot be scrolled past until the paintings are in. */
+const wallAt = (h: number): number => Math.ceil(h * SCROLL_SPAN) + Math.max(8, Math.round(h * PACE.slack));
 const WATCHDOG = 4000;      // ms: if the pile cannot be measured by now, show the grid
 /** ms: the longest the opening holds the scroll while its paintings arrive. */
 const HOLD_MAX = 6000;
@@ -28,6 +31,8 @@ const webkit = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg\
 interface Target { tx: number; ty: number; w: number; h: number; s: number; ox: number; oy: number; shown: boolean; delay: number }
 /** Where the water has carried a painting from its starting place, and how fast it is going. */
 interface Drift { x: number; y: number; vx: number; vy: number; phase: number }
+/** The grid's place in the flow (top on the page, left, width), the page's whole height, and the height the runway takes while the opening runs. */
+interface Stage { top: number; left: number; width: number; whole: number; run: number }
 
 export function initStack(): void {
   const grid = document.querySelector<HTMLElement>('[data-stack]');
@@ -88,6 +93,82 @@ export function initStack(): void {
   let drawn: string[] = [];
   let away: boolean[] = [];
 
+  /*
+   * THE STAGE — while the opening runs the grid holds to the window and only this script moves it,
+   * so nothing drawn depends on the browser's scroll and the script agreeing in the same frame.
+   * The page ends at the wall meanwhile (the runway's height), and goes back into the flow, where
+   * it stands, the moment the paintings are in.
+   */
+  let stage: Stage = { top: 0, left: 0, width: 0, whole: 0, run: 0 };
+  let pinned = false;
+  /** Where the grid was last put on the window. */
+  let placed = NaN;
+  /** Puts the pinned grid where the flow would have it at this scroll, on a whole pixel; returns the scroll it stands at. */
+  const place = (scroll: number): number => {
+    if (!pinned) return scroll;
+    const dpr = window.devicePixelRatio || 1;
+    const at = Math.round((stage.top - scroll) * dpr) / dpr;
+    if (at !== placed) {
+      placed = at;
+      grid.style.transform = `translate3d(0, ${at}px, 0)`;
+    }
+    return stage.top - at;
+  };
+  const pin = (scroll: number) => {
+    if (pinned || !measured) return;
+    pinned = true;
+    root.classList.add('stack-pinned');
+    grid.style.left = `${stage.left}px`;
+    grid.style.width = `${stage.width}px`;
+    hero.style.height = `${stage.run}px`;
+    holdThumb(stage.whole, scroll);
+    layer();
+    place(Math.max(scroll, Math.min(unfold * window.innerHeight * SCROLL_SPAN, stood)));
+  };
+  const unpin = () => {
+    if (!pinned) return;
+    pinned = false;
+    placed = NaN;
+    root.classList.remove('stack-pinned');
+    grid.style.transform = '';
+    grid.style.left = '';
+    grid.style.width = '';
+    hero.style.height = '';
+    freeThumb();
+  };
+
+  /*
+   * THE PACE (client/pile.ts) — how far the unfold has got: 0 the pile, 1 the grid. It follows the
+   * scroll, eased, and never faster than `fastest` allows: a hard scroll cannot rush the paintings.
+   */
+  let unfold = returning ? 1 : 0;
+  let pace = 0;
+  let pacedAt = 0;
+  /** The scroll and the time of the frame before, for the speed the grid is left at. */
+  let seen = { scroll: 0, at: 0 };
+  /** Where the grid stood when it last left the flow: on the way back up it starts from there. */
+  let stood = Infinity;
+  /** A back/forward arrival that has not been drawn yet: its pile is shown as the scroll has it, at once. */
+  let unseen = returning;
+  const follow = (to: number, dt: number) => {
+    if (!dt) return;
+    const omega = 2 / PACE.follow;
+    const x = omega * dt;
+    const decay = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+    // No further ahead than the top speed can cover: this is what holds the pace.
+    const reach = PACE.follow / PACE.fastest;
+    const gap = Math.min(reach, Math.max(-reach, unfold - to));
+    const push = (pace + omega * gap) * dt;
+    pace = (pace - omega * push) * decay;
+    let next = unfold - gap + (gap + push) * decay;
+    // Never past where the scroll is.
+    if ((to > unfold) === (next > to)) { next = to; pace = 0; }
+    if (Math.abs(to - next) < 0.0002 && Math.abs(pace) < 0.002) { next = to; pace = 0; }
+    unfold = Math.max(0, next);
+  };
+  /** A painting's own journey, leaving and landing softly. */
+  const soften = (e: number): number => e + PACE.soft * (e * e * (3 - 2 * e) - e);
+
   const clearTransforms = () => {
     for (const tile of tiles) {
       pictureOf.get(tile)!.style.transform = '';
@@ -116,6 +197,8 @@ export function initStack(): void {
 
   const measure = () => {
     if (disabled) return;
+    // Taken in the flow: pinned, the grid is off the page.
+    unpin();
     clearTransforms();
 
     live = tiles.filter((tile) => !tile.hidden);
@@ -131,6 +214,9 @@ export function initStack(): void {
     const seed = MOTION.seed * 7919;
     const wait = seeded(seed + 17);
     const size = h * SCATTER.size;
+    const box = grid.getBoundingClientRect();
+    const wall = wallAt(h);
+    stage = { top: box.top - lift + scroll, left: box.left, width: box.width, whole: root.scrollHeight, run: wall + h };
 
     targets = live.map((tile, i) => {
       const r = tile.getBoundingClientRect();
@@ -153,12 +239,20 @@ export function initStack(): void {
     measured = targets.length > 0 && targets.every((t) => t.h > 0);
     stale = !measured;
     if (measured && !counted) count(live.filter((_, i) => targets[i]!.shown));
+    if (measured && !settled) {
+      pin(scroll);
+      // The page ends exactly at the wall, whatever else stands in the flow.
+      const over = root.scrollHeight - root.clientHeight - wall;
+      if (Math.abs(over) >= 1 && stage.run - over > h) {
+        stage.run -= over;
+        hero.style.height = `${stage.run}px`;
+      }
+    }
   };
 
   /* The water: the paintings drift from the pointer (settings: WATER in client/pile.ts). */
   const finger = { x: 0, y: 0, vx: 0, vy: 0, at: 0, on: false };
   const drifts = new Map<HTMLElement, Drift>();
-  let floatedAt = 0;
   const driftOf = (tile: HTMLElement): Drift => {
     let d = drifts.get(tile);
     if (!d) { d = { x: 0, y: 0, vx: 0, vy: 0, phase: Math.random() * Math.PI * 2 }; drifts.set(tile, d); }
@@ -189,6 +283,12 @@ export function initStack(): void {
       return event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom;
     });
     if (hit) void pileReady.then(() => glide(gridAt()));
+  });
+
+  /* A painting reached with the keys while they float opens the gallery too: pinned, the page cannot scroll to it. */
+  grid.addEventListener('focusin', () => {
+    if (settled || disabled || !measured) return;
+    void pileReady.then(() => { if (!settled && !disabled) glide(gridAt()); });
   });
 
   let counted = returning;
@@ -230,28 +330,29 @@ export function initStack(): void {
     const h = window.innerHeight;
     const vw = window.innerWidth;
     const scroll = window.scrollY;
-    const p = Math.min(1, Math.max(0, scroll / (h * SCROLL_SPAN)));
+    const span = h * SCROLL_SPAN;
+    const p = Math.min(1, Math.max(0, scroll / span));
+    const before = seen;
+    seen = { scroll, at: time };
+    if (settled && p >= 1) unseen = false;
 
-    if (p >= 1) {
-      // Settled.
-      if (!settled) {
-        settled = true;
-        grid.classList.remove('is-stacked');
-        clearTransforms();
-        endCount();
-        reveal();
-      }
-      // Still scrolling in the settled grid pushes the release on.
-      releaseLayers();
-      return;
-    }
-
-    // Coming back out of the settled state.
     if (settled) {
+      // Still scrolling in the settled grid pushes the release on.
+      if (p >= 1) { releaseLayers(); return; }
+      // Coming back out of the settled state, at the speed the grid was moving, up to the pace's own.
       settled = false;
+      unfold = unseen ? p : 1;
+      const since = time - before.at;
+      pace = !unseen && since > 0 && since < 100
+        ? Math.max(-1 / PACE.fastest, Math.min(0, ((scroll - before.scroll) / since) * 1000 / span))
+        : 0;
+      pacedAt = 0;
+      // From where the page has it, when that is a frame's scroll from the end; a jump starts at the end.
+      stood = span - scroll < h * 0.15 ? scroll : span;
       // Only when something changed: measuring forces a layout of the whole grid in the very frame
       // the pile starts to move.
       if (stale) measure();
+      pin(scroll);
       hide();
       /*
        * Safari, and only Safari, leaves the settled grid painted behind the pile
@@ -264,16 +365,43 @@ export function initStack(): void {
       }
     }
 
+    // Real time, capped so a stalled frame throws nothing.
+    const dt = pacedAt ? Math.min(time - pacedAt, 50) / 1000 : 0;
+    pacedAt = time;
+    // Towards the scroll itself, past the opening's end: the paintings land at their pace, and the
+    // grid is handed back on the move.
+    follow(Math.max(0, scroll / span), dt);
+
+    if (unfold >= 1 && p >= 1) {
+      // Settled: back into the flow, where it stands.
+      settled = true;
+      pacedAt = 0;
+      unseen = false;
+      unpin();
+      grid.classList.remove('is-stacked');
+      clearTransforms();
+      endCount();
+      reveal();
+      releaseLayers();
+      // A painting the keys have reached is brought onto the window.
+      const focused = document.activeElement;
+      if (focused instanceof HTMLElement && grid.contains(focused)) focused.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    unseen = false;
+
     grid.classList.add('is-stacked');
     layer();
+    // The scroll the grid stands at, on a whole pixel: the page's own, and on the way back up no
+    // lower than the paintings have got to, so the rows wait for them instead of dropping away.
+    const at = place(Math.max(scroll, Math.min(unfold * span, stood)));
+    moveThumb(scroll);
     const cx = vw * MOTION.cx;
-    const cy = scroll + h * MOTION.cy;
+    const cy = at + h * MOTION.cy;
     const travel = 1 - MOTION.stagger;
 
-    // The water's step: real time, capped so a stalled frame throws nothing.
+    // The water's step.
     const water = WATER.on;
-    const dt = floatedAt ? Math.min(time - floatedAt, 50) / 1000 : 0;
-    floatedAt = time;
     const reach = WATER.reach * h;
     const tether = Math.max(1, WATER.limit * h);
     const slow = Math.exp(-WATER.thick * dt);
@@ -288,7 +416,7 @@ export function initStack(): void {
       const tile = live[i]!;
       const t = targets[i]!;
       // Each painting's own share of the unfold, after its wait.
-      const e = Math.min(1, Math.max(0, (p - t.delay) / travel));
+      const e = Math.min(1, Math.max(0, (unfold - t.delay) / travel));
       // The order is written once per gathering.
       if (!ordered) tile.style.zIndex = String(live.length - i);
       if (!t.shown) {
@@ -300,9 +428,10 @@ export function initStack(): void {
         }
         continue;
       }
-      const s = t.s + (1 - t.s) * e;
-      let dx = (cx + t.ox - t.tx) * (1 - e);
-      let dy = (cy + t.oy - t.ty) * (1 - e);
+      const left = 1 - soften(e);
+      const s = 1 + (t.s - 1) * left;
+      let dx = (cx + t.ox - t.tx) * left;
+      let dy = (cy + t.oy - t.ty) * left;
       // Only the paintings that are shown float, and less the nearer the grid.
       if (water && e < 1) {
         const d = driftOf(tile);
@@ -311,7 +440,7 @@ export function initStack(): void {
           // From the cursor to the nearest point of the painting: nothing when it is over it, so
           // touching is felt the most.
           const X = t.tx + dx + d.x * calm;
-          const Y = t.ty + dy + d.y * calm - scroll;
+          const Y = t.ty + dy + d.y * calm - at;
           const hw = (t.w * s) / 2;
           const hh = (t.h * s) / 2;
           const gap = Math.hypot(
@@ -325,7 +454,7 @@ export function initStack(): void {
         }
         // The window's edge: past it, pressed back in, harder the further out.
         const hx = t.tx + dx;
-        const hy = t.ty + dy - scroll;
+        const hy = t.ty + dy - at;
         const outX = Math.max(0, hx + d.x - Math.max(vw, hx)) + Math.min(0, hx + d.x - Math.min(0, hx));
         const outY = Math.max(0, hy + d.y - Math.max(h, hy)) + Math.min(0, hy + d.y - Math.min(0, hy));
         d.vx = (d.vx - (d.x * WATER.home + outX * WATER.wall) * dt) * slow;
@@ -351,8 +480,8 @@ export function initStack(): void {
       }
     }
     ordered = true;
-    // Water never quite stops: the paintings are drawn every frame until the grid has them.
-    if (water) schedule();
+    // Water never quite stops, and the pace has its own clock: drawn every frame until the grid has them.
+    schedule();
   };
 
   /** The pile cannot be drawn: stop trying, and leave the grid usable. */
@@ -360,6 +489,7 @@ export function initStack(): void {
     if (disabled) return;
     disabled = true;
     settled = true;
+    unpin();
     clearTransforms();
     endCount();
     grid!.classList.remove('is-stacked', 'is-layered');

@@ -730,6 +730,8 @@ html {
     animation: thumb-run linear both;
     animation-timeline: scroll(root block);
   }
+  /* The gallery's opening holds the page shorter than it is: the handle is put by the script (client/scrollbar.ts). */
+  .scroll-thumb.is-held { animation: none; }
 }
 
 @keyframes thumb-run {

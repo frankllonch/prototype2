@@ -10,6 +10,15 @@ export const SCATTER = { spreadX: 1.2, spreadY: 0.95, size: 0.24, since: 2021 };
 export const MOTION = { span: 1.45, stagger: 0.26, cx: 0.5, cy: 0.5, seed: 38 };
 
 /*
+ * THE PACE — the paintings follow the scroll, they are not thrown by it.
+ * fastest: the least time the whole unfold takes, in seconds, however hard the page is scrolled.
+ * follow: how softly they trail a scroll slower than that, in seconds.
+ * soft: how gently each painting leaves and lands, 0 (even speed) to 1 (stopped at both ends).
+ * slack: how far past the opening's end the page scrolls before the paintings are in, in screen heights.
+ */
+export const PACE = { fastest: 1.2, follow: 0.12, soft: 0.7, slack: 0.16 };
+
+/*
  * THE WATER — how the paintings float while they wait at the top of the gallery,
  * before the scroll takes them to the grid.
  */

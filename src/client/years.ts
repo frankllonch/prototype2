@@ -100,7 +100,7 @@ export function initYears(): void {
        * a row that is not where it will end up.
        */
       if (document.documentElement.classList.contains('stack-running')) {
-        document.addEventListener('stackdone', () => { go(); jumping = false; }, { once: true });
+        document.addEventListener('stacksettle', () => { go(); jumping = false; }, { once: true });
       } else {
         jumping = false;
       }

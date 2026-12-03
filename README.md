@@ -43,9 +43,17 @@ The dataset (`content/projects.json`), the crop decisions (`content/crops.json`,
 The grid is the real layout; the stack is a transform on each tile. At the top
 of the page every tile is translated and scaled onto the pile in the middle of
 the screen; over the first screen of scrolling those transforms ease to nothing
-and the tiles are simply where the grid put them (`src/client/stack.ts`). The
-pile follows the viewport while it dissolves, so it never jumps. Density and
-filter changes fire `gridchange` so the stack re-measures its targets.
+and the tiles are simply where the grid put them (`src/client/stack.ts`).
+Density and filter changes fire `gridchange` so the stack re-measures its targets.
+
+The scroll says where the unfold should be; it does not throw the paintings
+there. The unfold follows the scroll, eased, and never faster than `PACE.fastest`
+(`src/client/pile.ts`), so a hard scroll places the paintings at the same rate
+as a gentle one. While it runs the grid is fixed to the window and moved by the
+script alone (`html.stack-pinned`), and the page ends just past the opening, so
+nothing on screen depends on the browser's scroll and the script agreeing in the
+same frame. The grid goes back into the flow, where it stands, the moment the
+paintings are in.
 
 ### The grid
 
