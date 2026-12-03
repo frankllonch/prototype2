@@ -1,5 +1,5 @@
 import { phone, reduceMotion, targetElement } from './env.ts';
-import { glide } from './glide.ts';
+import { coasting, glide } from './glide.ts';
 import { MOTION, PACE, SCATTER, WATER, scrollSpan, seeded } from './pile.ts';
 import { arrived } from './arrive.ts';
 import { freeThumb, holdThumb, moveThumb } from './scrollbar.ts';
@@ -123,7 +123,7 @@ export function initStack(): void {
     hero.style.height = `${stage.run}px`;
     holdThumb(stage.whole, scroll);
     layer();
-    place(Math.max(scroll, Math.min(unfold * window.innerHeight * SCROLL_SPAN, stood)));
+    place(Math.max(scroll + lead, Math.min(unfold * window.innerHeight * SCROLL_SPAN, stood)));
   };
   const unpin = () => {
     if (!pinned) return;
@@ -150,6 +150,27 @@ export function initStack(): void {
   let stood = Infinity;
   /** A back/forward arrival that has not been drawn yet: its pile is shown as the scroll has it, at once. */
   let unseen = returning;
+  /** How far ahead of the script Safari has already drawn the page as the grid leaves the flow; it runs out over a few frames. */
+  let lead = 0;
+
+  /*
+   * THE WALL — a flick that reaches the page's temporary end is spent there: what is left of its
+   * coasting does not carry the page on by itself once the paintings are in. A new push does.
+   */
+  let walled = false;
+  let spent = 0;
+  const unwall = () => {
+    if (!walled) return;
+    walled = false;
+    window.clearTimeout(spent);
+    window.removeEventListener('wheel', spend);
+  };
+  function spend(event: WheelEvent): void {
+    if (event.deltaY <= 0 || !coasting()) { unwall(); return; }
+    if (event.cancelable) event.preventDefault();
+    // In the grid, the last of it gone: the wheel is the page's own again.
+    if (settled) { window.clearTimeout(spent); spent = window.setTimeout(unwall, 250); }
+  }
   const follow = (to: number, dt: number) => {
     if (!dt) return;
     const omega = 2 / PACE.follow;
@@ -336,6 +357,8 @@ export function initStack(): void {
     seen = { scroll, at: time };
     if (settled && p >= 1) unseen = false;
 
+    if (lead) lead = scroll > before.scroll || lead > -0.5 ? 0 : lead / 2;
+
     if (settled) {
       // Still scrolling in the settled grid pushes the release on.
       if (p >= 1) { releaseLayers(); return; }
@@ -348,7 +371,10 @@ export function initStack(): void {
         : 0;
       pacedAt = 0;
       // From where the page has it, when that is a frame's scroll from the end; a jump starts at the end.
-      stood = span - scroll < h * 0.15 ? scroll : span;
+      const near = span - scroll < h * 0.15;
+      // Safari has drawn the page about a frame's scroll further on than the script has been told.
+      lead = webkit && near && pace < 0 ? Math.max(scroll - before.scroll, -h * 0.15, -scroll) : 0;
+      stood = near ? scroll + lead : span;
       // Only when something changed: measuring forces a layout of the whole grid in the very frame
       // the pile starts to move.
       if (stale) measure();
@@ -377,6 +403,7 @@ export function initStack(): void {
       settled = true;
       pacedAt = 0;
       unseen = false;
+      if (walled) spent = window.setTimeout(unwall, 250);
       unpin();
       grid.classList.remove('is-stacked');
       clearTransforms();
@@ -394,8 +421,12 @@ export function initStack(): void {
     layer();
     // The scroll the grid stands at, on a whole pixel: the page's own, and on the way back up no
     // lower than the paintings have got to, so the rows wait for them instead of dropping away.
-    const at = place(Math.max(scroll, Math.min(unfold * span, stood)));
+    const at = place(Math.max(scroll + lead, Math.min(unfold * span, stood)));
     moveThumb(scroll);
+    // At the page's temporary end: the rest of the flick goes no further (THE WALL).
+    if (pinned && scroll >= wallAt(h) - 1) {
+      if (!walled) { walled = true; window.addEventListener('wheel', spend, { passive: false }); }
+    } else if (walled) unwall();
     const cx = vw * MOTION.cx;
     const cy = at + h * MOTION.cy;
     const travel = 1 - MOTION.stagger;
@@ -489,6 +520,7 @@ export function initStack(): void {
     if (disabled) return;
     disabled = true;
     settled = true;
+    unwall();
     unpin();
     clearTransforms();
     endCount();
