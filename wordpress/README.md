@@ -192,7 +192,8 @@ links to it.
 
 `WP_ENVIRONMENT_TYPE` in `wp-config.php` says, and a site that does not say is
 production. Staging sets `define( 'WP_ENVIRONMENT_TYPE', 'staging' );`. Anywhere
-but production the admin bar says so in red on every page, and every page
+but production the admin bar says so in red on every admin screen (the site
+itself shows no admin bar, signed in or not), and every page
 sends search engines a no-index header on top of Settings → Reading — so a
 staging copy can never be mistaken for, or compete with, the live site.
 

@@ -64,6 +64,13 @@ add_filter( 'emoji_svg_url', '__return_false' );
 // the pages fetched would go unused.
 add_filter( 'wp_speculation_rules_configuration', '__return_null' );
 
+// No admin bar on the site itself: signed in, WordPress would lay its bar over the top of the
+// window and move the page down by its height, and every full-screen view (a painting, a
+// sheet, the note on What's Color?) then runs 32px long and scrolls where it should stand
+// still. Signed in or not, the site is the same; the bar stays in the admin, where the
+// staging label is.
+add_filter( 'show_admin_bar', '__return_false' );
+
 /* The tab's icon. */
 add_action( 'do_faviconico', function () {
 	if ( ! has_site_icon() ) {
