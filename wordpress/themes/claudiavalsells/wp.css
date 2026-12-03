@@ -80,3 +80,10 @@ html:not(.js) .plates-figure img { height: auto; }
 .prose .wp-block-image img,
 .about-text .wp-block-image img { width: 100%; height: auto; }
 .prose figcaption { color: var(--ink-soft); }
+
+/* About: 90% more room between the record's last entry and the footer
+   (Frank, 2026-12-03): 160 -> 304 in the 1920 frame, 4rem -> 7.6rem on a phone. */
+.site-foot.about-site-foot { padding-top: calc(304 * var(--u)); }
+@media (max-width: 899px) {
+  .site-foot.about-site-foot { padding-top: 7.6rem; }
+}
