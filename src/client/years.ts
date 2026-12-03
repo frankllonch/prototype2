@@ -91,6 +91,8 @@ export function initYears(): void {
        */
       jumping = true;
 
+      // A journey that starts above the opening's end sets the pile unfolding, and the page ends at the opening until it has.
+      const opening = document.querySelector('[data-hero]') !== null && window.scrollY < window.innerHeight * scrollSpan();
       const go = () => afterRelayout(() => travel(centreOn(target)));
       go();
 
@@ -99,7 +101,7 @@ export function initYears(): void {
        * `centreOn` holds the scroll at the floor rather than letting it land on
        * a row that is not where it will end up.
        */
-      if (document.documentElement.classList.contains('stack-running')) {
+      if (document.documentElement.classList.contains('stack-running') || opening) {
         document.addEventListener('stacksettle', () => { go(); jumping = false; }, { once: true });
       } else {
         jumping = false;

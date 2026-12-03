@@ -1,5 +1,5 @@
 import { phone, reduceMotion, targetElement } from './env.ts';
-import { coasting, glide } from './glide.ts';
+import { coasting, glide, wheelSpeed } from './glide.ts';
 import { MOTION, PACE, SCATTER, WATER, scrollSpan, seeded } from './pile.ts';
 import { arrived } from './arrive.ts';
 import { freeThumb, holdThumb, moveThumb } from './scrollbar.ts';
@@ -18,6 +18,10 @@ const wallAt = (h: number): number => Math.ceil(h * SCROLL_SPAN) + Math.max(8, M
 const WATCHDOG = 4000;      // ms: if the pile cannot be measured by now, show the grid
 /** ms: the longest the opening holds the scroll while its paintings arrive. */
 const HOLD_MAX = 6000;
+/** ms: the stretch of wheel events one speed is taken over at the wall. */
+const TIDE = 120;
+/** px per ms: wheel events slower than this at the wall are never taken for a hand. */
+const TRICKLE = 0.2;
 
 /* THE HOLD — the opening does not scroll until its paintings have arrived; `pileReady` resolves when it may. */
 let freed: () => void = () => undefined;
@@ -152,6 +156,8 @@ export function initStack(): void {
   let unseen = returning;
   /** How far ahead of the script Safari has already drawn the page as the grid leaves the flow; it runs out over a few frames. */
   let lead = 0;
+  /** The painting the keys reached while the pile was up. */
+  let reached: Element | null = null;
 
   /*
    * THE WALL — a flick that reaches the page's temporary end is spent there: what is left of its
@@ -159,14 +165,41 @@ export function initStack(): void {
    */
   let walled = false;
   let spent = 0;
+  /** The slowest the coasting has been since the wall: a push only runs down, so anything quicker is a hand. */
+  let ebb = Infinity;
+  /** The wheel's last three speeds at the wall: the middle one is read, so one mistimed event is not taken for a hand. */
+  const pulse = [0, 0, 0];
+  let beat = 0;
+  /** What the wheel sent in this stretch of time and the two before it, in px per ms: a hand keeps its speed, a push loses it. */
+  const tide = { sum: 0, since: 0, last: 0, before: 0 };
   const unwall = () => {
     if (!walled) return;
     walled = false;
+    ebb = Infinity;
+    beat = 0;
+    tide.sum = tide.since = tide.last = tide.before = 0;
     window.clearTimeout(spent);
     window.removeEventListener('wheel', spend);
   };
   function spend(event: WheelEvent): void {
-    if (event.deltaY <= 0 || !coasting()) { unwall(); return; }
+    if (!beat) pulse.fill(wheelSpeed());
+    pulse[beat++ % 3] = wheelSpeed();
+    const speed = pulse[0]! + pulse[1]! + pulse[2]! - Math.max(...pulse) - Math.min(...pulse);
+    if (event.deltaY <= 0 || !coasting() || speed > ebb * 1.3 + 0.15) { unwall(); return; }
+    ebb = Math.min(ebb, speed);
+    const now = event.timeStamp;
+    tide.since ||= now;
+    tide.sum += event.deltaY;
+    if (now - tide.since >= TIDE) {
+      const rate = tide.sum / (now - tide.since);
+      // Under TRICKLE it is the last of a push, which comes in equal crumbs.
+      const kept = tide.before > 0 && rate >= TRICKLE && rate >= tide.last * 0.92 && rate >= tide.before * 0.92;
+      tide.before = tide.last;
+      tide.last = rate;
+      tide.sum = 0;
+      tide.since = now;
+      if (settled && kept) { unwall(); return; }
+    }
     if (event.cancelable) event.preventDefault();
     // In the grid, the last of it gone: the wheel is the page's own again.
     if (settled) { window.clearTimeout(spent); spent = window.setTimeout(unwall, 250); }
@@ -307,8 +340,12 @@ export function initStack(): void {
   });
 
   /* A painting reached with the keys while they float opens the gallery too: pinned, the page cannot scroll to it. */
-  grid.addEventListener('focusin', () => {
+  grid.addEventListener('focusin', (event) => {
     if (settled || disabled || !measured) return;
+    const on = event.target;
+    // Not one a click left the focus on, nor the one the address names, which the browser focuses by itself.
+    if (!(on instanceof Element) || !on.matches(':focus-visible') || on.matches(':target')) return;
+    reached = on;
     void pileReady.then(() => { if (!settled && !disabled) glide(gridAt()); });
   });
 
@@ -410,9 +447,9 @@ export function initStack(): void {
       endCount();
       reveal();
       releaseLayers();
-      // A painting the keys have reached is brought onto the window.
-      const focused = document.activeElement;
-      if (focused instanceof HTMLElement && grid.contains(focused)) focused.scrollIntoView({ block: 'nearest' });
+      // A painting the keys reached while they floated is brought onto the window.
+      if (reached && reached === document.activeElement) reached.scrollIntoView({ block: 'nearest' });
+      reached = null;
       return;
     }
     unseen = false;
