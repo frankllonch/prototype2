@@ -2043,3 +2043,15 @@ msgstr ""
 #: includes/speed.php
 msgid "The server did not accept the rules in a trial, so nothing was changed. Ask the host whether .htaccess rewrite rules are allowed."
 msgstr ""
+
+#: includes/site-check.php
+msgid "Switched on in PHP’s settings; the server does not let the site confirm that it is running."
+msgstr ""
+
+#: includes/site-check.php
+msgid "Switched on in PHP’s settings, but it is not running."
+msgstr ""
+
+#: includes/site-check.php
+msgid "Ask the host to confirm OPcache is running for this site’s PHP."
+msgstr ""
