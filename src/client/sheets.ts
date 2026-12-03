@@ -15,7 +15,6 @@ export function initSheets(): void {
     /** What moves: the text in its column, or on a phone the whole page. */
     const scroller = () => (phone.matches ? panel : text);
     panel.addEventListener('panelopen', top);
-    for (const button of sheet.querySelectorAll('[data-expand]')) button.addEventListener('click', top);
 
     panel.addEventListener('wheel', (event) => {
       if (phone.matches || text.contains(event.target as Node)) return;
