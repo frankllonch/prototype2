@@ -1968,3 +1968,78 @@ msgstr ""
 #: admin/editor.js:72
 msgid "Remove"
 msgstr ""
+
+#: includes/speed.php
+msgid "PHP’s code cache (OPcache)"
+msgstr ""
+
+#: includes/speed.php
+msgid "Off: the server reads and compiles all of WordPress again for every page it builds, and for every screen of this admin."
+msgstr ""
+
+#: includes/speed.php
+msgid "Ask the host to turn on OPcache for this site’s PHP."
+msgstr ""
+
+#: includes/speed.php
+#, php-format
+msgid "The site’s own fast pages: %d pages kept."
+msgstr ""
+
+#: includes/speed.php
+#, php-format
+msgid "%s is active as well; two page caches get in each other’s way. Deactivate it."
+msgstr ""
+
+#: includes/speed.php
+msgid "Turn on fast pages, at the foot of this page."
+msgstr ""
+
+#: includes/speed.php
+msgid "Fast pages are on."
+msgstr ""
+
+#: includes/speed.php
+msgid "Fast pages are off."
+msgstr ""
+
+#: includes/speed.php
+msgid "The kept pages were emptied; they are being built again."
+msgstr ""
+
+#: includes/speed.php
+msgid "Fast pages could not be turned on: the site’s .htaccess file cannot be written."
+msgstr ""
+
+#: includes/speed.php
+msgid "Fast pages"
+msgstr ""
+
+#: includes/speed.php
+msgid "Keeps a finished copy of every public page, which the server hands out without building it again, and tells browsers to keep pictures, fonts, styles and scripts. The copies are emptied by themselves whenever anything is saved."
+msgstr ""
+
+#: includes/speed.php
+#, php-format
+msgid "On: %d pages kept."
+msgstr ""
+
+#: includes/speed.php
+msgid "On, but the server’s rules are missing or out of date: press “Turn on fast pages” again."
+msgstr ""
+
+#: includes/speed.php
+msgid "Turn on fast pages"
+msgstr ""
+
+#: includes/speed.php
+msgid "Empty the kept pages"
+msgstr ""
+
+#: includes/speed.php
+msgid "Turn off"
+msgstr ""
+
+#: includes/speed.php
+msgid "The server did not accept the rules in a trial, so nothing was changed. Ask the host whether .htaccess rewrite rules are allowed."
+msgstr ""

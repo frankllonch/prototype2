@@ -202,8 +202,10 @@ Not done yet, in order:
      follows once it settles (`npm run wp:diff` says what moved).
 4. **Mail** from the order desk needs the host's mailer (Phase 2): WP Mail
    SMTP with the domain's mail account. Tools → Site check sends the test.
-5. A **page cache** at the host (Phase 2) — the site check says whether
-   there is one.
+5. A **page cache**: the plugin's own, turned on from Tools → Site check →
+   Fast pages (see wordpress/README.md). The site check also says whether the
+   host's PHP has OPcache on, which is what makes the admin and every page not
+   yet kept quick.
 6. A **privacy notice** for the order form (Phase 2): the line under the form
    appears the moment the page is published. For whoever writes it, what the
    form does: the message goes by email to the address in Settings → Site

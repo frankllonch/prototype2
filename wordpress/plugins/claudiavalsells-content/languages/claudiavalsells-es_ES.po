@@ -2353,6 +2353,81 @@ msgstr "p. ej. CV2026. Se muestra después de la referencia."
 msgid "Picture"
 msgstr "Imagen"
 
+#: includes/speed.php
+msgid "PHP’s code cache (OPcache)"
+msgstr "La caché de código de PHP (OPcache)"
+
+#: includes/speed.php
+msgid "Off: the server reads and compiles all of WordPress again for every page it builds, and for every screen of this admin."
+msgstr "Desactivada: el servidor vuelve a leer y compilar todo WordPress para cada página que construye, y para cada pantalla de este panel."
+
+#: includes/speed.php
+msgid "Ask the host to turn on OPcache for this site’s PHP."
+msgstr "Pide al proveedor de alojamiento que active OPcache para el PHP de este sitio."
+
+#: includes/speed.php
+#, php-format
+msgid "The site’s own fast pages: %d pages kept."
+msgstr "Las páginas rápidas del propio sitio: %d páginas guardadas."
+
+#: includes/speed.php
+#, php-format
+msgid "%s is active as well; two page caches get in each other’s way. Deactivate it."
+msgstr "%s también está activo; dos cachés de páginas se estorban. Desactívalo."
+
+#: includes/speed.php
+msgid "Turn on fast pages, at the foot of this page."
+msgstr "Activa las páginas rápidas, al pie de esta página."
+
+#: includes/speed.php
+msgid "Fast pages are on."
+msgstr "Las páginas rápidas están activadas."
+
+#: includes/speed.php
+msgid "Fast pages are off."
+msgstr "Las páginas rápidas están desactivadas."
+
+#: includes/speed.php
+msgid "The kept pages were emptied; they are being built again."
+msgstr "Las páginas guardadas se han vaciado; se están construyendo de nuevo."
+
+#: includes/speed.php
+msgid "Fast pages could not be turned on: the site’s .htaccess file cannot be written."
+msgstr "No se han podido activar las páginas rápidas: no se puede escribir el archivo .htaccess del sitio."
+
+#: includes/speed.php
+msgid "Fast pages"
+msgstr "Páginas rápidas"
+
+#: includes/speed.php
+msgid "Keeps a finished copy of every public page, which the server hands out without building it again, and tells browsers to keep pictures, fonts, styles and scripts. The copies are emptied by themselves whenever anything is saved."
+msgstr "Guarda una copia terminada de cada página pública, que el servidor entrega sin volver a construirla, y pide a los navegadores que conserven imágenes, tipografías, estilos y scripts. Las copias se vacían solas cada vez que se guarda algo."
+
+#: includes/speed.php
+#, php-format
+msgid "On: %d pages kept."
+msgstr "Activadas: %d páginas guardadas."
+
+#: includes/speed.php
+msgid "On, but the server’s rules are missing or out of date: press “Turn on fast pages” again."
+msgstr "Activadas, pero las reglas del servidor faltan o están anticuadas: pulsa otra vez «Activar las páginas rápidas»."
+
+#: includes/speed.php
+msgid "Turn on fast pages"
+msgstr "Activar las páginas rápidas"
+
+#: includes/speed.php
+msgid "Empty the kept pages"
+msgstr "Vaciar las páginas guardadas"
+
+#: includes/speed.php
+msgid "Turn off"
+msgstr "Desactivar"
+
+#: includes/speed.php
+msgid "The server did not accept the rules in a trial, so nothing was changed. Ask the host whether .htaccess rewrite rules are allowed."
+msgstr "El servidor no ha aceptado las reglas en una prueba, así que no se ha cambiado nada. Pregunta al proveedor de alojamiento si se permiten reglas de reescritura en .htaccess."
+
 #~ msgid "Settings → Site texts: “Where the order form sends”."
 #~ msgstr "Ajustes → Textos del sitio: «Enviar las consultas a»."
 

@@ -2345,6 +2345,81 @@ msgstr "p. ex. CV2026. Es mostra després de la referència."
 msgid "Picture"
 msgstr "Imatge"
 
+#: includes/speed.php
+msgid "PHP’s code cache (OPcache)"
+msgstr "La memòria cau de codi de PHP (OPcache)"
+
+#: includes/speed.php
+msgid "Off: the server reads and compiles all of WordPress again for every page it builds, and for every screen of this admin."
+msgstr "Desactivada: el servidor torna a llegir i compilar tot el WordPress per a cada pàgina que construeix, i per a cada pantalla d’aquest tauler."
+
+#: includes/speed.php
+msgid "Ask the host to turn on OPcache for this site’s PHP."
+msgstr "Demana al proveïdor d’allotjament que activi OPcache per al PHP d’aquest lloc."
+
+#: includes/speed.php
+#, php-format
+msgid "The site’s own fast pages: %d pages kept."
+msgstr "Les pàgines ràpides del mateix lloc: %d pàgines desades."
+
+#: includes/speed.php
+#, php-format
+msgid "%s is active as well; two page caches get in each other’s way. Deactivate it."
+msgstr "%s també és actiu; dues memòries cau de pàgines es fan nosa. Desactiva’l."
+
+#: includes/speed.php
+msgid "Turn on fast pages, at the foot of this page."
+msgstr "Activa les pàgines ràpides, al peu d’aquesta pàgina."
+
+#: includes/speed.php
+msgid "Fast pages are on."
+msgstr "Les pàgines ràpides estan activades."
+
+#: includes/speed.php
+msgid "Fast pages are off."
+msgstr "Les pàgines ràpides estan desactivades."
+
+#: includes/speed.php
+msgid "The kept pages were emptied; they are being built again."
+msgstr "Les pàgines desades s’han buidat; s’estan tornant a construir."
+
+#: includes/speed.php
+msgid "Fast pages could not be turned on: the site’s .htaccess file cannot be written."
+msgstr "No s’han pogut activar les pàgines ràpides: no es pot escriure el fitxer .htaccess del lloc."
+
+#: includes/speed.php
+msgid "Fast pages"
+msgstr "Pàgines ràpides"
+
+#: includes/speed.php
+msgid "Keeps a finished copy of every public page, which the server hands out without building it again, and tells browsers to keep pictures, fonts, styles and scripts. The copies are emptied by themselves whenever anything is saved."
+msgstr "Desa una còpia acabada de cada pàgina pública, que el servidor lliura sense tornar-la a construir, i demana als navegadors que conservin imatges, tipografies, estils i scripts. Les còpies es buiden soles cada vegada que es desa alguna cosa."
+
+#: includes/speed.php
+#, php-format
+msgid "On: %d pages kept."
+msgstr "Activades: %d pàgines desades."
+
+#: includes/speed.php
+msgid "On, but the server’s rules are missing or out of date: press “Turn on fast pages” again."
+msgstr "Activades, però les regles del servidor falten o són antigues: prem una altra vegada «Activa les pàgines ràpides»."
+
+#: includes/speed.php
+msgid "Turn on fast pages"
+msgstr "Activa les pàgines ràpides"
+
+#: includes/speed.php
+msgid "Empty the kept pages"
+msgstr "Buida les pàgines desades"
+
+#: includes/speed.php
+msgid "Turn off"
+msgstr "Desactiva"
+
+#: includes/speed.php
+msgid "The server did not accept the rules in a trial, so nothing was changed. Ask the host whether .htaccess rewrite rules are allowed."
+msgstr "El servidor no ha acceptat les regles en una prova, així que no s’ha canviat res. Pregunta al proveïdor d’allotjament si es permeten regles de reescriptura a .htaccess."
+
 #~ msgid "Settings → Site texts: “Where the order form sends”."
 #~ msgstr "Opcions → Textos del lloc: «Envia les consultes a»."
 
