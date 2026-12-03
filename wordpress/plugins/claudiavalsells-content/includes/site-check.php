@@ -238,10 +238,20 @@ function cvc_site_checks(): array {
 		sprintf( __( 'Version %1$s; memory %2$s; time limit %3$s s; uploads up to %4$s.', 'claudiavalsells' ), PHP_VERSION, $limit, ini_get( 'max_execution_time' ) ?: '∞', ini_get( 'upload_max_filesize' ) ),
 		version_compare( PHP_VERSION, '8.1', '>=' ) ? ( $memory > 0 && $memory < 256 * MB_IN_BYTES ? __( 'Memory under 256M can fail on large photographs; ask the host to raise it.', 'claudiavalsells' ) : '' ) : __( 'The content plugin needs PHP 8.1 or newer.', 'claudiavalsells' ) );
 
-	$opcache = function_exists( 'opcache_get_status' ) && filter_var( ini_get( 'opcache.enable' ), FILTER_VALIDATE_BOOLEAN );
-	$add( $g, __( 'PHP’s code cache (OPcache)', 'claudiavalsells' ), $opcache ? 'ok' : 'warn',
-		$opcache ? __( 'On.', 'claudiavalsells' ) : __( 'Off: the server reads and compiles all of WordPress again for every page it builds, and for every screen of this admin.', 'claudiavalsells' ),
-		$opcache ? '' : __( 'Ask the host to turn on OPcache for this site’s PHP.', 'claudiavalsells' ) );
+	$opcache = cvc_opcache_state();
+	$add( $g, __( 'PHP’s code cache (OPcache)', 'claudiavalsells' ), [ 'on' => 'ok', 'hidden' => 'info', 'stalled' => 'warn', 'off' => 'warn' ][ $opcache ],
+		[
+			'on'      => __( 'On.', 'claudiavalsells' ),
+			'hidden'  => __( 'Switched on in PHP’s settings; the server does not let the site confirm that it is running.', 'claudiavalsells' ),
+			'stalled' => __( 'Switched on in PHP’s settings, but it is not running.', 'claudiavalsells' ),
+			'off'     => __( 'Off: the server reads and compiles all of WordPress again for every page it builds, and for every screen of this admin.', 'claudiavalsells' ),
+		][ $opcache ],
+		[
+			'on'      => '',
+			'hidden'  => __( 'Ask the host to confirm OPcache is running for this site’s PHP.', 'claudiavalsells' ),
+			'stalled' => __( 'Ask the host to turn on OPcache for this site’s PHP.', 'claudiavalsells' ),
+			'off'     => __( 'Ask the host to turn on OPcache for this site’s PHP.', 'claudiavalsells' ),
+		][ $opcache ] );
 
 	$cache = $any_active( [
 		'wp-super-cache/wp-cache.php'               => 'WP Super Cache',
@@ -380,6 +390,22 @@ function cvc_site_check_page(): void {
 		?></textarea>
 	</div>
 	<?php
+}
+
+/**
+ * PHP's code cache: on, off, switched on but not running (stalled), or switched on
+ * where the host keeps the site from asking (hidden: opcache.restrict_api), which
+ * WordPress's own Site Health reports as disabled.
+ */
+function cvc_opcache_state(): string {
+	if ( ! function_exists( 'opcache_get_status' ) || ! filter_var( ini_get( 'opcache.enable' ), FILTER_VALIDATE_BOOLEAN ) ) {
+		return 'off';
+	}
+	$status = @opcache_get_status( false );
+	if ( is_array( $status ) ) {
+		return empty( $status['opcache_enabled'] ) ? 'off' : 'on';
+	}
+	return '' !== trim( (string) ini_get( 'opcache.restrict_api' ) ) ? 'hidden' : 'stalled';
 }
 
 /** The test message: to the order form's recipient, by wp_mail, as the form sends. */

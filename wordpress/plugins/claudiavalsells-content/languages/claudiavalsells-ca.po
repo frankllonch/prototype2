@@ -2420,6 +2420,18 @@ msgstr "Desactiva"
 msgid "The server did not accept the rules in a trial, so nothing was changed. Ask the host whether .htaccess rewrite rules are allowed."
 msgstr "El servidor no ha acceptat les regles en una prova, així que no s’ha canviat res. Pregunta al proveïdor d’allotjament si es permeten regles de reescriptura a .htaccess."
 
+#: includes/site-check.php
+msgid "Switched on in PHP’s settings; the server does not let the site confirm that it is running."
+msgstr "Activada als paràmetres de PHP; el servidor no deixa que el lloc confirmi que funciona."
+
+#: includes/site-check.php
+msgid "Switched on in PHP’s settings, but it is not running."
+msgstr "Activada als paràmetres de PHP, però no funciona."
+
+#: includes/site-check.php
+msgid "Ask the host to confirm OPcache is running for this site’s PHP."
+msgstr "Demana al proveïdor d’allotjament que confirmi que OPcache funciona per al PHP d’aquest lloc."
+
 #~ msgid "Settings → Site texts: “Where the order form sends”."
 #~ msgstr "Opcions → Textos del lloc: «Envia les consultes a»."
 
