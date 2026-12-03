@@ -151,7 +151,9 @@ function cvc_speed_turn( bool $on ): bool {
 		cvc_speed_write_rules( false );
 		cvc_speed_remove( cvc_speed_dir(), true );
 		wp_clear_scheduled_hook( 'cvc_speed_warm' );
-		delete_option( 'cvc_speed_queue' );
+		foreach ( [ 'cvc_speed_queue', 'cvc_speed_tried', 'cvc_speed_note', 'cvc_speed_round' ] as $option ) {
+			delete_option( $option );
+		}
 	}
 	cvc_speed_remove( cvc_speed_probe_dir(), true );
 	update_option( 'cvc_speed_on', $on ? 1 : 0, true );
@@ -201,6 +203,20 @@ function cvc_speed_file_for( string $uri ): string {
 	return cvc_speed_dir() . '/' . substr( $uri, strlen( $base ) ) . 'index.html';
 }
 
+/**
+ * Which emptying the kept pages belong to: a page built from what was there before one must
+ * not be kept after it. `$fresh` reads the database rather than this request's memory.
+ */
+function cvc_speed_round( bool $fresh = false ): string {
+	if ( $fresh ) {
+		global $wpdb;
+		return (string) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM $wpdb->options WHERE option_name = %s", 'cvc_speed_round' ) );
+	}
+	return (string) get_option( 'cvc_speed_round', '' );
+}
+
+// Before anything else on template_redirect, the theme's quote-mark pass included: the buffer
+// opened first is the last to see the page, so what is kept is the page as it is sent.
 add_action( 'template_redirect', function () {
 	if ( ! cvc_speed_on() || 'GET' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! empty( $_GET ) || is_user_logged_in()
 		|| is_404() || is_search() || is_feed() || is_preview() || is_trackback() || is_robots() || is_favicon() || is_embed()
@@ -211,13 +227,14 @@ add_action( 'template_redirect', function () {
 	if ( '' === $file ) {
 		return;
 	}
-	ob_start( function ( string $html ) use ( $file ) {
-		if ( 200 === http_response_code() && str_contains( $html, '</html>' ) ) {
+	$round = cvc_speed_round();
+	ob_start( function ( string $html ) use ( $file, $round ) {
+		if ( 200 === http_response_code() && str_contains( $html, '</html>' ) && cvc_speed_round( true ) === $round ) {
 			cvc_speed_put( $file, $html );
 		}
 		return $html;
 	} );
-}, 1000 );
+}, PHP_INT_MIN );
 
 /* ------------------------------------------------------------ forgetting them */
 
@@ -232,12 +249,11 @@ function cvc_speed_purge(): void {
 }
 
 function cvc_speed_empty(): void {
+	// The round first: a page still being built from the old content is then refused.
+	update_option( 'cvc_speed_round', sprintf( '%.4F', microtime( true ) ), true );
 	cvc_speed_remove( cvc_speed_dir() );
-	if ( cvc_speed_on() ) {
-		update_option( 'cvc_speed_queue', cvc_speed_addresses(), false );
-		if ( ! wp_next_scheduled( 'cvc_speed_warm' ) ) {
-			wp_schedule_single_event( time() + 20, 'cvc_speed_warm' );
-		}
+	if ( cvc_speed_on() && ! wp_next_scheduled( 'cvc_speed_warm' ) ) {
+		wp_schedule_single_event( time() + 20, 'cvc_speed_warm' );
 	}
 }
 
@@ -324,30 +340,55 @@ function cvc_speed_addresses(): array {
 	return array_values( array_unique( array_filter( $urls, fn( $url ) => '' !== cvc_speed_file_for( $path( (string) $url ) ) ) ) );
 }
 
-/** Asks for the pages not yet kept, one at a time, for a few seconds per run. */
+/** The public pages not kept yet. */
+function cvc_speed_missing(): array {
+	return array_values( array_filter( cvc_speed_addresses(), fn( $url ) => ! is_file( cvc_speed_file_for( (string) wp_parse_url( $url, PHP_URL_PATH ) ) ) ) );
+}
+
+/**
+ * Asks for the pages not yet kept, one at a time, for a few seconds per run. What is missing
+ * is read from the folder each time, so an emptying half-way through only means more to do; an
+ * address is asked for once per emptying, kept or not.
+ */
 add_action( 'cvc_speed_warm', function () {
-	$queue = (array) get_option( 'cvc_speed_queue', [] );
-	$until = time() + 15;
-	while ( $queue && cvc_speed_on() && time() < $until ) {
-		$url = (string) array_shift( $queue );
-		if ( is_file( cvc_speed_file_for( (string) wp_parse_url( $url, PHP_URL_PATH ) ) ) ) {
-			continue;
-		}
-		$answer = wp_remote_get( $url, [ 'timeout' => 10, 'redirection' => 0, 'sslverify' => apply_filters( 'https_local_ssl_verify', false ) ] );
+	if ( ! cvc_speed_on() ) {
+		return;
+	}
+	// Should the server stop this run half-way, the next request to reach WordPress resumes it.
+	wp_clear_scheduled_hook( 'cvc_speed_warm' );
+	wp_schedule_single_event( time() + 60, 'cvc_speed_warm' );
+
+	$round = cvc_speed_round();
+	$tried = (array) get_option( 'cvc_speed_tried', [] );
+	$tried = ( $tried['round'] ?? null ) === $round ? (array) ( $tried['urls'] ?? [] ) : [];
+	$left  = array_values( array_diff( cvc_speed_missing(), $tried ) );
+	$until = time() + 12;
+	$fails = 0;
+	$note  = '';
+	while ( $left && time() < $until ) {
+		$url     = (string) array_shift( $left );
+		$tried[] = $url;
+		$answer  = wp_remote_get( $url, [ 'timeout' => 8, 'redirection' => 0, 'sslverify' => apply_filters( 'https_local_ssl_verify', false ) ] );
+		$fails   = is_wp_error( $answer ) ? $fails + 1 : 0;
 		// A server that cannot reach itself: visitors fill the pages in as they come.
-		if ( is_wp_error( $answer ) ) {
-			$queue = [];
+		if ( $fails >= 3 ) {
+			$note = $answer->get_error_message();
+			$left = [];
 		}
 	}
-	if ( $queue && cvc_speed_on() ) {
-		update_option( 'cvc_speed_queue', $queue, false );
-		wp_clear_scheduled_hook( 'cvc_speed_warm' );
+
+	wp_clear_scheduled_hook( 'cvc_speed_warm' );
+	update_option( 'cvc_speed_note', $note, false );
+	if ( cvc_speed_round( true ) !== $round ) {
+		$left = [ 'emptied meanwhile' ];
+	} else {
+		update_option( 'cvc_speed_tried', [ 'round' => $round, 'urls' => $tried ], false );
+	}
+	if ( $left ) {
 		wp_schedule_single_event( time(), 'cvc_speed_warm' );
 		// Started from here, once this run has let go of the cron lock: with every page kept, no
 		// visit reaches PHP to start the next run.
 		add_action( 'shutdown', 'cvc_speed_next_run', 100 );
-	} else {
-		delete_option( 'cvc_speed_queue' );
 	}
 } );
 
@@ -401,8 +442,17 @@ function cvc_speed_section(): void {
 	<p><strong>
 		<?php
 		if ( $on && '' === $probe ) {
-			/* translators: %d: number of pages kept. */
-			printf( esc_html__( 'On: %d pages kept.', 'claudiavalsells' ), cvc_speed_count() );
+			$all     = count( cvc_speed_addresses() );
+			$missing = count( cvc_speed_missing() );
+			$note    = (string) get_option( 'cvc_speed_note', '' );
+			/* translators: 1: number of public pages kept, 2: number of public pages. */
+			printf( esc_html__( 'On: %1$d of %2$d pages kept.', 'claudiavalsells' ), $all - $missing, $all );
+			if ( '' !== $note ) {
+				/* translators: %s: the error the server gave. */
+				echo ' ' . esc_html( sprintf( __( 'The site could not ask for its own pages (%s); each is kept the first time someone visits it.', 'claudiavalsells' ), $note ) );
+			} elseif ( $missing ) {
+				echo ' ' . esc_html__( 'The rest are being built.', 'claudiavalsells' );
+			}
 		} elseif ( $on ) {
 			esc_html_e( 'On, but the server’s rules are missing or out of date: press “Turn on fast pages” again.', 'claudiavalsells' );
 		} else {

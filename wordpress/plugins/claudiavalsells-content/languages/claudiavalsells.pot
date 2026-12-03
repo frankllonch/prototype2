@@ -2055,3 +2055,17 @@ msgstr ""
 #: includes/site-check.php
 msgid "Ask the host to confirm OPcache is running for this site’s PHP."
 msgstr ""
+
+#: includes/speed.php
+#, php-format
+msgid "On: %1$d of %2$d pages kept."
+msgstr ""
+
+#: includes/speed.php
+#, php-format
+msgid "The site could not ask for its own pages (%s); each is kept the first time someone visits it."
+msgstr ""
+
+#: includes/speed.php
+msgid "The rest are being built."
+msgstr ""
