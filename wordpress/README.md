@@ -236,6 +236,10 @@ and any stylesheet or script whose address carries its version for good.
   WordPress, which after a save is the admin's own.
 - Addresses with a query string, POSTs and anything that is not a 200 are
   never kept.
+- What is kept is the page as it is sent, after the theme's quote-mark pass
+  (`inc/quotes.php`): the copy and `?anything=1` on the same address must be
+  byte for byte the same. A page still being built when the pages are emptied
+  is not kept.
 
 ## Old addresses
 

@@ -2432,6 +2432,20 @@ msgstr "Activada als paràmetres de PHP, però no funciona."
 msgid "Ask the host to confirm OPcache is running for this site’s PHP."
 msgstr "Demana al proveïdor d’allotjament que confirmi que OPcache funciona per al PHP d’aquest lloc."
 
+#: includes/speed.php
+#, php-format
+msgid "On: %1$d of %2$d pages kept."
+msgstr "Activades: %1$d de %2$d pàgines desades."
+
+#: includes/speed.php
+#, php-format
+msgid "The site could not ask for its own pages (%s); each is kept the first time someone visits it."
+msgstr "El lloc no ha pogut demanar les seves pròpies pàgines (%s); cadascuna es desa la primera vegada que algú la visita."
+
+#: includes/speed.php
+msgid "The rest are being built."
+msgstr "La resta s’està construint."
+
 #~ msgid "Settings → Site texts: “Where the order form sends”."
 #~ msgstr "Opcions → Textos del lloc: «Envia les consultes a»."
 

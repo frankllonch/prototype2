@@ -2440,6 +2440,20 @@ msgstr "Activada en los ajustes de PHP, pero no está funcionando."
 msgid "Ask the host to confirm OPcache is running for this site’s PHP."
 msgstr "Pide al proveedor de alojamiento que confirme que OPcache funciona para el PHP de este sitio."
 
+#: includes/speed.php
+#, php-format
+msgid "On: %1$d of %2$d pages kept."
+msgstr "Activadas: %1$d de %2$d páginas guardadas."
+
+#: includes/speed.php
+#, php-format
+msgid "The site could not ask for its own pages (%s); each is kept the first time someone visits it."
+msgstr "El sitio no ha podido pedir sus propias páginas (%s); cada una se guarda la primera vez que alguien la visita."
+
+#: includes/speed.php
+msgid "The rest are being built."
+msgstr "El resto se está construyendo."
+
 #~ msgid "Settings → Site texts: “Where the order form sends”."
 #~ msgstr "Ajustes → Textos del sitio: «Enviar las consultas a»."
 
