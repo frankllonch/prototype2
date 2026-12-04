@@ -40,6 +40,10 @@ window.addEventListener('wheel', (event) => {
   lastSpeed = speed;
   if (journey && fresh) abandon();
 }, { passive: true });
+/** Whether the wheel event being handled is a push still running down, not a new one. */
+export const coasting = (): boolean => !fresh;
+/** How fast the wheel event being handled moves the page, in px per ms. */
+export const wheelSpeed = (): number => lastSpeed;
 function holdMomentum(event: WheelEvent): void {
   if (journey && !fresh) event.preventDefault();
 }

@@ -712,6 +712,10 @@ html {
 }
 ::-webkit-scrollbar-thumb:hover { background: rgb(120 120 120 / 0.75); background-clip: content-box; }
 
+/* The gallery's opening holds the page shorter than it is (client/stack.ts): the browser's own handle would say so, and snap when the paintings land. */
+html.stack-pinned { scrollbar-color: transparent transparent; }
+html.stack-pinned::-webkit-scrollbar-thumb { background: transparent; }
+
 /* The drawn handle. */
 @supports (animation-timeline: scroll()) {
   html { scrollbar-width: none; }
@@ -730,6 +734,8 @@ html {
     animation: thumb-run linear both;
     animation-timeline: scroll(root block);
   }
+  /* The gallery's opening holds the page shorter than it is: the handle is put by the script (client/scrollbar.ts). */
+  .scroll-thumb.is-held { animation: none; }
 }
 
 @keyframes thumb-run {
