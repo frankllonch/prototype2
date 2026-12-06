@@ -13,13 +13,7 @@ const loaded = (img: HTMLImageElement) => new Promise<void>((resolve) => {
 interface Ink { readonly l: number; readonly t: number; readonly r: number; readonly b: number }
 const EDGE_TO_EDGE: Ink = { l: 0, t: 0, r: 1, b: 1 };
 const inks = new Map<string, Ink>();
-/*
- * The pictures known to be decoded. Only their edges are kept: Safari can draw a picture that has
- * its bytes but is not decoded yet as nothing at all, and an empty sample read as "no edges" made
- * the whole transparent canvas count as painting, so the work came up smaller, and stayed so. That
- * happened when the gallery had just fetched the same file, which is why it seemed to follow the
- * gallery's sizes.
- */
+// Edges are kept only once decoded: Safari draws a cached, undecoded picture as nothing.
 const decoded = new WeakSet<HTMLImageElement>();
 const decode = (img: HTMLImageElement): Promise<void> =>
   img.decode().then(() => { decoded.add(img); }, () => undefined);
@@ -69,7 +63,7 @@ function inkOf(img: HTMLImageElement): Ink {
       }
     }
   }
-  // Nothing drawn yet: the edges are not known, so nothing is kept and the next fit reads again.
+  // Nothing drawn yet: unknown, read again at the next fit.
   if (r < 0) return EDGE_TO_EDGE;
   const ink = { l: l / cw, t: t / ch, r: (r + 1) / cw, b: (b + 1) / ch };
   if (decoded.has(img)) inks.set(key, ink);
@@ -216,7 +210,7 @@ export function initViews(): void {
     // The box may change as the pictures arrive (a lazily measured size, a font that settles the
     // caption's width), so it is read again then.
     for (const img of stage.querySelectorAll('img')) if (!img.complete) img.addEventListener('load', fitAll, { once: true });
-    // And once each shown picture is decoded, when its edges can first be trusted.
+    // Again once each shown picture is decoded.
     for (const img of [views[0]?.querySelector('img'), ...thumbs.map((t) => t.querySelector('img'))]) {
       if (img) void loaded(img).then(() => decode(img)).then(fitAll);
     }
