@@ -40,6 +40,8 @@ export function initSheetMotion(): void {
 
     /* The wheel, ahead of sheets.ts, which otherwise moves the text by the wheel's own jumps. */
     panel.addEventListener('wheel', (event) => {
+      // Being taken back to its top before the round button's move (sheet-morph.ts).
+      if (sheet.hasAttribute('data-homing')) { event.preventDefault(); event.stopPropagation(); return; }
       if (!on()) return;
       if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
       event.preventDefault();
@@ -65,6 +67,7 @@ export function initSheetMotion(): void {
       then = now;
       if (!on()) { gliding = false; if (placed) clear(); return; }
 
+      if (sheet.hasAttribute('data-homing')) gliding = false;
       if (gliding) {
         cur += (target - cur) * (1 - Math.pow(GLIDE, frames));
         if (Math.abs(target - cur) < 0.4) { cur = target; gliding = false; }
