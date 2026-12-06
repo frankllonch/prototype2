@@ -33,6 +33,7 @@ import { initMenu } from './menu.ts';
 import { initReveal } from './reveal.ts';
 import { initLocate } from './locate.ts';
 import { initArrive } from './arrive.ts';
+import { initBack } from './back.ts';
 
 const root = document.documentElement;
 // The head removes this class if the scripts are late (components/layout.ts); put back here.
@@ -48,6 +49,7 @@ const modules: readonly (() => void)[] = [
   initControls,
   initStack,
   initArrive,
+  initBack,
   initYears,
   initHoverList,
   initPanels,

@@ -298,9 +298,22 @@ try { var film = new URLSearchParams(location.search).get('film');
   else if (film && /^(fade|cut|wipe|blur)$/.test(film)) sessionStorage.setItem('cv-film', film);
   film = sessionStorage.getItem('cv-film');
   if (film) document.documentElement.style.setProperty('--start-film-style', 'film-' + film); } catch (e) {}
+// Back to a page that was left by one of its own links (client/transitions.ts noted where it stood):
+// it stays under the paper until client/back.ts has its pictures in, then comes back whole, where
+// it was left. The timer uncovers it if that never runs.
+try { var nav = performance.getEntriesByType('navigation')[0], was = history.state;
+  if (nav && nav.type === 'back_forward' && was && typeof was.cvY === 'number'
+    && !document.documentElement.hasAttribute('data-start')) {
+    document.documentElement.classList.add('arrive-back');
+    setTimeout(function () { var root = document.documentElement;
+      if (root.classList.contains('arrive-back')) { root.classList.remove('arrive-back'); root.classList.add('back-reveal') } }, 1500);
+  } } catch (e) {}
 // The page's colour, chosen before the first paint so the bar's block never changes colour.
 (function () { try { var root = document.documentElement, hues = Number(root.style.getPropertyValue('--hues')) || 0;
   if (!hues) return; var hue = Math.floor(Math.random() * hues);
+  // Back to a page: the colour it had when it was left.
+  var kept = root.classList.contains('arrive-back') && history.state ? Number(history.state.cvHue) : -1;
+  if (kept >= 0 && kept < hues) hue = kept;
   // A colour or a start-page arrival handed over by the previous page (client/transitions.ts).
   try { var held = JSON.parse(sessionStorage.getItem('cv-held') || 'null'); sessionStorage.removeItem('cv-held');
     if (held && held.path === location.pathname && Date.now() - held.at < 5000) {

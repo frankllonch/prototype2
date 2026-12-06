@@ -3,6 +3,7 @@ import { nextHue } from './hues.ts';
 import { replayRise, rises } from './rise.ts';
 import { clearCurrent, makeCurrent } from './current.ts';
 import { glide } from './glide.ts';
+import { uncover } from './back.ts';
 
 /** Moving between pages, and the loading screen that precedes the first one. */
 export const OUT_MS = 420;
@@ -62,6 +63,13 @@ export function initTransitions(): void {
   const go = () => {
     if (gone || !target) return;
     gone = true;
+    /*
+     * Where this page stands and the colour it wears, kept on its step in the history: back to it,
+     * the page comes back as it was left (components/layout.ts, client/back.ts).
+     */
+    try {
+      history.replaceState({ ...(history.state ?? {}), cvY: window.scrollY, cvHue: Number(root.dataset.hue ?? -1) }, '');
+    } catch { /* the page simply arrives as it always does */ }
     if (replace) location.replace(target); else location.href = target;
   };
 
@@ -75,6 +83,17 @@ export function initTransitions(): void {
     target = ''; gone = false; replace = false;
   };
   window.addEventListener('pageshow', (event) => {
+    /*
+     * Back from the back/forward cache, the page was kept under the paper it went out under. It
+     * comes out from under it the way it does when it is fetched again (client/back.ts), rather
+     * than all at once. Held for two frames first: a dissolve started in the same moment as the
+     * restore is already over by the first frame drawn.
+     */
+    if (event.persisted && root.classList.contains('is-leaving')
+      && !root.classList.contains('is-leaving-start') && !root.classList.contains('is-leaving-to-start')) {
+      root.classList.add('arrive-back');
+      requestAnimationFrame(() => requestAnimationFrame(uncover));
+    }
     arrive();
     // Back on the start page from the cache, with the film gone: put it back as it was.
     if (event.persisted && root.classList.contains('is-leaving-start')) {
