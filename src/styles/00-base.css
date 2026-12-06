@@ -145,6 +145,22 @@ html.is-revealed .detail,
 html.is-revealed :is(.xlist, .wc-page),
 html.is-revealed .grid[data-stack] { animation-name: none; }
 
+/* BACK TO A PAGE — from a painting to the gallery, by Close or the browser's
+   back (client/back.ts). The page waits under the paper until its pictures are
+   in, then comes out from under it in one dissolve, where it was left: no
+   entrance, no block dropping into the bar, nothing filling in piece by piece.
+   --back-reveal is how long the dissolve takes. */
+:root { --back-reveal: 0.7s; --back-ease: cubic-bezier(0.45, 0, 0.25, 1); }
+@keyframes back-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.arrive-back .page-veil { animation: none; opacity: 1; }
+  html.arrive-back .top { opacity: 0; }
+  html.back-reveal:not(.is-leaving) .page-veil { animation: veil-out var(--back-reveal) var(--back-ease) both; }
+  html.back-reveal:not(.is-leaving) .top { animation: back-in var(--back-reveal) var(--back-ease) both; }
+  html:is(.arrive-back, .back-reveal) :is(.feed-column, .grid-justified, .detail, .xlist, .wc-page, .chart, .grid[data-stack]) { animation: none; }
+  html:is(.arrive-back, .back-reveal) .scroll-cue { transition: none; }
+}
+
 /* The other half of it: the page fades in, and then its content settles rather
    than being there already. */
 @keyframes settle-in { from { opacity: 0; transform: translateY(18px); } }
@@ -688,8 +704,8 @@ html.is-leaving-to-start .top [aria-current='page']:is(a, button)::before {
 }
 
 /* Arrived that way: the block and the name stand as they were left. */
-html.arrive-held:not(.is-leaving) .top [aria-current='page']:is(a, button),
-html.arrive-held:not(.is-leaving) .top [aria-current='page']:is(a, button)::before { animation: none; }
+html:is(.arrive-held, .arrive-back, .back-reveal):not(.is-leaving) .top [aria-current='page']:is(a, button),
+html:is(.arrive-held, .arrive-back, .back-reveal):not(.is-leaving) .top [aria-current='page']:is(a, button)::before { animation: none; }
 /* Only until it leaves: leaving, the block lifts off as on any page. */
 
 
