@@ -46,6 +46,9 @@ export function initStack(): void {
   // Pages without a pile (exhibitions, commissioned) must not wait for one.
   if (!grid || !hero) { freed(); reveal(); return; }
 
+  // Safari's own layers: the sharp pile, and the paintings a chosen year pushes back (01-grid.css, .is-webkit).
+  if (webkit) grid.classList.add('is-webkit');
+
   const tiles = [...grid.querySelectorAll<HTMLElement>('.tile')];
   // Nor on a phone: the gallery there is two plain columns, there from the start (05-artwork.css).
   if (!tiles.length || reduceMotion.matches || phone.matches) { freed(); hero.remove(); reveal(); return; }
@@ -55,8 +58,6 @@ export function initStack(): void {
   const returning = entry?.type === 'back_forward';
 
   if (!returning) root.classList.add('stack-running');
-  // Safari's sharp pile: the paintings' own layers (01-grid.css, .is-webkit).
-  if (webkit) grid.classList.add('is-webkit');
 
   /*
    * Every painting is on the window at once in the opening, so every picture is

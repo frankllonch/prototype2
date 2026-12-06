@@ -70,6 +70,10 @@ html.js .hero[data-hero]+.grid[data-stack] {
   opacity: 0.38;
   pointer-events: none;
 }
+/* Safari: each on a layer of its own, or every blur is drawn again as the page scrolls it past. */
+.grid.is-webkit .tile.is-dimmed {
+  will-change: filter, opacity;
+}
 
 .tile {
   transition:
