@@ -13,6 +13,10 @@ const loaded = (img: HTMLImageElement) => new Promise<void>((resolve) => {
 interface Ink { readonly l: number; readonly t: number; readonly r: number; readonly b: number }
 const EDGE_TO_EDGE: Ink = { l: 0, t: 0, r: 1, b: 1 };
 const inks = new Map<string, Ink>();
+// Edges are kept only once decoded: Safari draws a cached, undecoded picture as nothing.
+const decoded = new WeakSet<HTMLImageElement>();
+const decode = (img: HTMLImageElement): Promise<void> =>
+  img.decode().then(() => { decoded.add(img); }, () => undefined);
 
 /* The picture's shape, as a width and a height to take the ratio of. */
 function shapeOf(img: HTMLImageElement): { w: number; h: number } {
@@ -59,8 +63,10 @@ function inkOf(img: HTMLImageElement): Ink {
       }
     }
   }
-  const ink = r < 0 ? EDGE_TO_EDGE : { l: l / cw, t: t / ch, r: (r + 1) / cw, b: (b + 1) / ch };
-  inks.set(key, ink);
+  // Nothing drawn yet: unknown, read again at the next fit.
+  if (r < 0) return EDGE_TO_EDGE;
+  const ink = { l: l / cw, t: t / ch, r: (r + 1) / cw, b: (b + 1) / ch };
+  if (decoded.has(img)) inks.set(key, ink);
   return ink;
 }
 
@@ -192,7 +198,7 @@ export function initViews(): void {
       const settled = Promise.all([
         ...wanted.map(async (img) => {
           await loaded(img);
-          await Promise.race([img.decode().catch(() => undefined), new Promise((r) => setTimeout(r, 250))]);
+          await Promise.race([decode(img), new Promise((r) => setTimeout(r, 250))]);
         }),
         document.fonts.ready,
       ]);
@@ -204,6 +210,10 @@ export function initViews(): void {
     // The box may change as the pictures arrive (a lazily measured size, a font that settles the
     // caption's width), so it is read again then.
     for (const img of stage.querySelectorAll('img')) if (!img.complete) img.addEventListener('load', fitAll, { once: true });
+    // Again once each shown picture is decoded.
+    for (const img of [views[0]?.querySelector('img'), ...thumbs.map((t) => t.querySelector('img'))]) {
+      if (img) void loaded(img).then(() => decode(img)).then(fitAll);
+    }
     window.addEventListener('load', fitAll);
     void document.fonts.ready.then(fitAll);
 
@@ -234,7 +244,7 @@ export function initViews(): void {
         // The bytes are the condition: with them the picture has a size and the plate cannot
         // collapse.
         await loaded(img);
-        await Promise.race([img.decode().catch(() => undefined), new Promise((r) => setTimeout(r, 250))]);
+        await Promise.race([decode(img), new Promise((r) => setTimeout(r, 250))]);
       }
       if (stamp !== chosen) return;
       fitView(n);
