@@ -12711,6 +12711,753 @@
       }
     },
     {
+      "slug": "untitled-2021-100x150cm",
+      "kind": "work",
+      "title": "Untitled 2021, 100x150 cm",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "fb4dc7c6b1ce79d5",
+                  "source": "local/2021/100x150 claudia valsells .jpg",
+                  "alt": "",
+                  "width": 1600,
+                  "height": 2400
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "fb4dc7c6b1ce79d5",
+        "source": "local/2021/100x150 claudia valsells .jpg",
+        "alt": "",
+        "width": 1600,
+        "height": 2400
+      },
+      "images": [
+        {
+          "id": "fb4dc7c6b1ce79d5",
+          "source": "local/2021/100x150 claudia valsells .jpg",
+          "alt": "",
+          "width": 1600,
+          "height": 2400
+        }
+      ],
+      "metadata": {
+        "date": "2021-01-01T00:00:59+00:00",
+        "year": 2021,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false,
+        "dimensions": "100 × 150 cm"
+      }
+    },
+    {
+      "slug": "untitled-2021-110x153cm-2",
+      "kind": "work",
+      "title": "Untitled 2021, 110x153 cm",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "77b43879da4f2633",
+                  "source": "local/2021/110x153 claudia valsells gouache on paper .jpeg",
+                  "alt": "",
+                  "width": 2400,
+                  "height": 2880
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "77b43879da4f2633",
+        "source": "local/2021/110x153 claudia valsells gouache on paper .jpeg",
+        "alt": "",
+        "width": 2400,
+        "height": 2880
+      },
+      "images": [
+        {
+          "id": "77b43879da4f2633",
+          "source": "local/2021/110x153 claudia valsells gouache on paper .jpeg",
+          "alt": "",
+          "width": 2400,
+          "height": 2880
+        }
+      ],
+      "metadata": {
+        "date": "2021-01-01T00:00:58+00:00",
+        "year": 2021,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false,
+        "dimensions": "110 × 153 cm",
+        "materials": "Gouache on paper"
+      }
+    },
+    {
+      "slug": "untitled-2021",
+      "kind": "work",
+      "title": "Untitled 2021",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "4cf073d8f4b4b0bf",
+                  "source": "local/2021/4claudia valsells mixed media on canvas .JPG",
+                  "alt": "",
+                  "width": 1600,
+                  "height": 2400
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "4cf073d8f4b4b0bf",
+        "source": "local/2021/4claudia valsells mixed media on canvas .JPG",
+        "alt": "",
+        "width": 1600,
+        "height": 2400
+      },
+      "images": [
+        {
+          "id": "4cf073d8f4b4b0bf",
+          "source": "local/2021/4claudia valsells mixed media on canvas .JPG",
+          "alt": "",
+          "width": 1600,
+          "height": 2400
+        }
+      ],
+      "metadata": {
+        "date": "2021-01-01T00:00:57+00:00",
+        "year": 2021,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false,
+        "materials": "Mixed media on canvas"
+      }
+    },
+    {
+      "slug": "untitled-2021-2",
+      "kind": "work",
+      "title": "Untitled 2021",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "9d56a3450f13e257",
+                  "source": "local/2021/CLAUDIA VALSELLS 1.jpg",
+                  "alt": "",
+                  "width": 1600,
+                  "height": 2400
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "9d56a3450f13e257",
+        "source": "local/2021/CLAUDIA VALSELLS 1.jpg",
+        "alt": "",
+        "width": 1600,
+        "height": 2400
+      },
+      "images": [
+        {
+          "id": "9d56a3450f13e257",
+          "source": "local/2021/CLAUDIA VALSELLS 1.jpg",
+          "alt": "",
+          "width": 1600,
+          "height": 2400
+        }
+      ],
+      "metadata": {
+        "date": "2021-01-01T00:00:56+00:00",
+        "year": 2021,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false
+      }
+    },
+    {
+      "slug": "untitled-2021-100x150cm-2",
+      "kind": "work",
+      "title": "Untitled 2021, 100x150 cm",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "f48f5e2690bde7f1",
+                  "source": "local/2021/Claudia Valsells acrylic on paper 100x150 .jpeg",
+                  "alt": "",
+                  "width": 2400,
+                  "height": 1800
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "f48f5e2690bde7f1",
+        "source": "local/2021/Claudia Valsells acrylic on paper 100x150 .jpeg",
+        "alt": "",
+        "width": 2400,
+        "height": 1800
+      },
+      "images": [
+        {
+          "id": "f48f5e2690bde7f1",
+          "source": "local/2021/Claudia Valsells acrylic on paper 100x150 .jpeg",
+          "alt": "",
+          "width": 2400,
+          "height": 1800
+        }
+      ],
+      "metadata": {
+        "date": "2021-01-01T00:00:55+00:00",
+        "year": 2021,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false,
+        "dimensions": "100 × 150 cm",
+        "materials": "Acrylic on paper"
+      }
+    },
+    {
+      "slug": "untitled-2021-3",
+      "kind": "work",
+      "title": "Untitled 2021",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "2e67580a63473141",
+                  "source": "local/2021/Claudia valsells acrylic on canvas ..jpg",
+                  "alt": "",
+                  "width": 1600,
+                  "height": 2400
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "2e67580a63473141",
+        "source": "local/2021/Claudia valsells acrylic on canvas ..jpg",
+        "alt": "",
+        "width": 1600,
+        "height": 2400
+      },
+      "images": [
+        {
+          "id": "2e67580a63473141",
+          "source": "local/2021/Claudia valsells acrylic on canvas ..jpg",
+          "alt": "",
+          "width": 1600,
+          "height": 2400
+        }
+      ],
+      "metadata": {
+        "date": "2021-01-01T00:00:54+00:00",
+        "year": 2021,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false,
+        "materials": "Acrylic on canvas"
+      }
+    },
+    {
+      "slug": "untitled-2021-110x147cm",
+      "kind": "work",
+      "title": "Untitled 2021, 110x147 cm",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "bbcfef6867cb1c84",
+                  "source": "local/2021/claudia valsells 110x147.jpeg",
+                  "alt": "",
+                  "width": 1600,
+                  "height": 2400
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "bbcfef6867cb1c84",
+        "source": "local/2021/claudia valsells 110x147.jpeg",
+        "alt": "",
+        "width": 1600,
+        "height": 2400
+      },
+      "images": [
+        {
+          "id": "bbcfef6867cb1c84",
+          "source": "local/2021/claudia valsells 110x147.jpeg",
+          "alt": "",
+          "width": 1600,
+          "height": 2400
+        }
+      ],
+      "metadata": {
+        "date": "2021-01-01T00:00:53+00:00",
+        "year": 2021,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false,
+        "dimensions": "110 × 147 cm"
+      }
+    },
+    {
+      "slug": "untitled-2021-4",
+      "kind": "work",
+      "title": "Untitled 2021",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "289a5fe36d82ce63",
+                  "source": "local/2021/claudia valsells 2 .JPG",
+                  "alt": "",
+                  "width": 1600,
+                  "height": 2400
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "289a5fe36d82ce63",
+        "source": "local/2021/claudia valsells 2 .JPG",
+        "alt": "",
+        "width": 1600,
+        "height": 2400
+      },
+      "images": [
+        {
+          "id": "289a5fe36d82ce63",
+          "source": "local/2021/claudia valsells 2 .JPG",
+          "alt": "",
+          "width": 1600,
+          "height": 2400
+        }
+      ],
+      "metadata": {
+        "date": "2021-01-01T00:00:52+00:00",
+        "year": 2021,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false
+      }
+    },
+    {
+      "slug": "untitled-2021-200x200cm",
+      "kind": "work",
+      "title": "Untitled 2021, 200x200 cm",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "f9391561242852ab",
+                  "source": "local/2021/claudia valsells 200x200.jpeg",
+                  "alt": "",
+                  "width": 1600,
+                  "height": 2400
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "f9391561242852ab",
+        "source": "local/2021/claudia valsells 200x200.jpeg",
+        "alt": "",
+        "width": 1600,
+        "height": 2400
+      },
+      "images": [
+        {
+          "id": "f9391561242852ab",
+          "source": "local/2021/claudia valsells 200x200.jpeg",
+          "alt": "",
+          "width": 1600,
+          "height": 2400
+        }
+      ],
+      "metadata": {
+        "date": "2021-01-01T00:00:51+00:00",
+        "year": 2021,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false,
+        "dimensions": "200 × 200 cm"
+      }
+    },
+    {
+      "slug": "untitled-2021-5",
+      "kind": "work",
+      "title": "Untitled 2021",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "115fc0a22926fcc4",
+                  "source": "local/2021/claudia valsells 3 .JPG",
+                  "alt": "",
+                  "width": 1600,
+                  "height": 2400
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "115fc0a22926fcc4",
+        "source": "local/2021/claudia valsells 3 .JPG",
+        "alt": "",
+        "width": 1600,
+        "height": 2400
+      },
+      "images": [
+        {
+          "id": "115fc0a22926fcc4",
+          "source": "local/2021/claudia valsells 3 .JPG",
+          "alt": "",
+          "width": 1600,
+          "height": 2400
+        }
+      ],
+      "metadata": {
+        "date": "2021-01-01T00:00:50+00:00",
+        "year": 2021,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false
+      }
+    },
+    {
+      "slug": "untitled-2021-70x60cm",
+      "kind": "work",
+      "title": "Untitled 2021, 70x60 cm",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "88b3b02854071085",
+                  "source": "local/2021/claudia valsells 470x60 .jpeg",
+                  "alt": "",
+                  "width": 1600,
+                  "height": 2400
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "88b3b02854071085",
+        "source": "local/2021/claudia valsells 470x60 .jpeg",
+        "alt": "",
+        "width": 1600,
+        "height": 2400
+      },
+      "images": [
+        {
+          "id": "88b3b02854071085",
+          "source": "local/2021/claudia valsells 470x60 .jpeg",
+          "alt": "",
+          "width": 1600,
+          "height": 2400
+        }
+      ],
+      "metadata": {
+        "date": "2021-01-01T00:00:49+00:00",
+        "year": 2021,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false,
+        "dimensions": "70 × 60 cm",
+        "materials": "Gouache on paper"
+      }
+    },
+    {
+      "slug": "untitled-2021-6",
+      "kind": "work",
+      "title": "Untitled 2021",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "35e6d210d7dc0387",
+                  "source": "local/2021/claudia valsells artowork .jpg",
+                  "alt": "",
+                  "width": 1600,
+                  "height": 2400
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "35e6d210d7dc0387",
+        "source": "local/2021/claudia valsells artowork .jpg",
+        "alt": "",
+        "width": 1600,
+        "height": 2400
+      },
+      "images": [
+        {
+          "id": "35e6d210d7dc0387",
+          "source": "local/2021/claudia valsells artowork .jpg",
+          "alt": "",
+          "width": 1600,
+          "height": 2400
+        }
+      ],
+      "metadata": {
+        "date": "2021-01-01T00:00:48+00:00",
+        "year": 2021,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false
+      }
+    },
+    {
+      "slug": "untitled-2021-7",
+      "kind": "work",
+      "title": "Untitled 2021",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "a854ece78182de3e",
+                  "source": "local/2021/claudia valsells artwork .jpeg",
+                  "alt": "",
+                  "width": 1600,
+                  "height": 2400
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "a854ece78182de3e",
+        "source": "local/2021/claudia valsells artwork .jpeg",
+        "alt": "",
+        "width": 1600,
+        "height": 2400
+      },
+      "images": [
+        {
+          "id": "a854ece78182de3e",
+          "source": "local/2021/claudia valsells artwork .jpeg",
+          "alt": "",
+          "width": 1600,
+          "height": 2400
+        }
+      ],
+      "metadata": {
+        "date": "2021-01-01T00:00:47+00:00",
+        "year": 2021,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false
+      }
+    },
+    {
+      "slug": "untitled-2021-70x60cm-2",
+      "kind": "work",
+      "title": "Untitled 2021, 70x60 cm",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "ad65f39111f410d5",
+                  "source": "local/2021/claudia vaslells 70x60 1.JPG",
+                  "alt": "",
+                  "width": 1600,
+                  "height": 2400
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "ad65f39111f410d5",
+        "source": "local/2021/claudia vaslells 70x60 1.JPG",
+        "alt": "",
+        "width": 1600,
+        "height": 2400
+      },
+      "images": [
+        {
+          "id": "ad65f39111f410d5",
+          "source": "local/2021/claudia vaslells 70x60 1.JPG",
+          "alt": "",
+          "width": 1600,
+          "height": 2400
+        }
+      ],
+      "metadata": {
+        "date": "2021-01-01T00:00:46+00:00",
+        "year": 2021,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false,
+        "dimensions": "70 × 60 cm"
+      }
+    },
+    {
+      "slug": "untitled-2021-8",
+      "kind": "work",
+      "title": "Untitled 2021",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "4a105e02c29a57cf",
+                  "source": "local/2021/england .jpeg",
+                  "alt": "",
+                  "width": 1600,
+                  "height": 2400
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "4a105e02c29a57cf",
+        "source": "local/2021/england .jpeg",
+        "alt": "",
+        "width": 1600,
+        "height": 2400
+      },
+      "images": [
+        {
+          "id": "4a105e02c29a57cf",
+          "source": "local/2021/england .jpeg",
+          "alt": "",
+          "width": 1600,
+          "height": 2400
+        }
+      ],
+      "metadata": {
+        "date": "2021-01-01T00:00:45+00:00",
+        "year": 2021,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false
+      }
+    },
+    {
       "slug": "trainings_silences",
       "kind": "project",
       "title": "Trainings _Silences, 2021",
