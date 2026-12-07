@@ -12084,7 +12084,7 @@
     {
       "slug": "untitled-2019-4",
       "kind": "work",
-      "title": "Untitled 2019",
+      "title": "Untitled 2019, 120x90 cm",
       "sourceUrl": "",
       "rows": [
         {
@@ -12128,6 +12128,7 @@
           "pinturas-paintings"
         ],
         "available": false,
+        "dimensions": "120 × 90 cm",
         "materials": "Acrylic on canvas"
       }
     },
