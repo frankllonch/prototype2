@@ -17,6 +17,18 @@ const CV_DENSITIES = [
 // The Artwork page opens at 25.
 const CV_DEFAULT_DENSITY = 0;
 
+/**
+ * The paintings at the front of the opening pile ask for a file wide enough for the pile or for
+ * their tile, whichever the window makes the wider (24: SCATTER.size in src/client/pile.ts, in
+ * hundredths). Written as a condition on the window's shape: Safari does not read max() here.
+ */
+function cv_pile_sizes( float $aspect, float $height = 1.0 ): string {
+	$a    = number_format( $aspect, 3, '.', '' );
+	$row  = number_format( (float) CV_DENSITIES[ CV_DEFAULT_DENSITY ]['unit'] * $height, 2, '.', '' );
+	$from = (int) round( 1000 * 24 / (float) $row );
+	return "(max-width: 899px) 43vw, (max-aspect-ratio: {$from}/1000) calc(24vh * {$a}), calc({$row}vw * {$a})";
+}
+
 /** One tile. */
 function cv_tile( array $item, int $index, bool $priority, ?string $panels = null, ?int $anchor = null, ?float $scaled = null, bool $pile_front = false ): string {
 	$name   = $item['title'];
@@ -42,12 +54,9 @@ function cv_tile( array $item, int $index, bool $priority, ?string $panels = nul
 		! empty( $item['available'] ) ? 'true' : 'false',
 		$index,
 		esc_attr( $name . ( $year ? ", $year" : '' ) ),
-		// The paintings at the front of the opening pile are shown far bigger than their tile.
 		cv_image(
 			$item['image'],
-			$pile_front
-				? '(max-width: 899px) 43vw, max(260px, calc(38vh * ' . number_format( cv_aspect( $item['image'] ), 3, '.', '' ) . '))'
-				: '(max-width: 899px) 43vw, 260px',
+			$pile_front ? cv_pile_sizes( cv_aspect( $item['image'] ), $scaled ?? 1.0 ) : '(max-width: 899px) 43vw, 260px',
 			[ 'priority' => $priority, 'class' => 'tile-image', 'alt' => $item['alt'] ?? null ]
 		)
 	);

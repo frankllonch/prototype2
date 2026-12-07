@@ -119,8 +119,8 @@ html.js .hero[data-hero]+.grid[data-stack] {
 .grid.is-layered .tile:not(.is-away) picture {
   will-change: transform;
 }
-/* Safari. */
-.grid.is-webkit.is-layered .tile:not(.is-away) img {
+/* Safari's sharp pile (client/stack.ts): the picture on a layer of its own is drawn from its file, whatever its size. */
+.grid.is-layered .tile.is-sharp img {
   will-change: transform;
 }
 /* One the opening does not show (client/stack.ts): not drawn, and on no layer, until it is in its place. */
