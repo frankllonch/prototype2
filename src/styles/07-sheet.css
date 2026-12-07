@@ -614,9 +614,7 @@ html:not(.js) .plates-figure { position: static; opacity: 1; }
     --sh-measure: calc(261 * var(--p));      /* the lines under the name turn at the photograph's width */
     --sh-lines-top: calc(60 * var(--p));
     --sh-when-top: calc(29 * var(--p));      /* lines → year */
-    --sh-note-top: calc(60 * var(--p));      /* year → credits */
-    --sh-text-top: calc(55 * var(--p));      /* credits → text */
-    --sh-text-bare: calc(60 * var(--p));     /* year → text, on a sheet with no credits */
+    --sh-text-bare: calc(60 * var(--p));     /* year → text */
     --sh-para: calc(30 * var(--p));
     --sh-apart: calc(60 * var(--p));         /* a change of voice: two empty lines */
     --sh-cta: calc(90 * var(--p));           /* the closing call: three */
@@ -773,15 +771,14 @@ html:not(.js) .plates-figure { position: static; opacity: 1; }
   .panel[id^='commissioned-'] .sheet-figure { order: 5; }
   .panel[id^='commissioned-'] .sheet-prose > .apart { margin-top: var(--sh-apart); }
   .panel[id^='commissioned-'] .sheet-prose > .is-style-cta { margin-top: var(--sh-cta); }
-  /* The credits are last in the source and second on the phone sheet. */
-  .panel[id^='commissioned-'] .sheet-prose > .is-style-note { order: 1; margin-top: var(--sh-note-top); }
+  /* The credits keep their place at the end of the text, as on the desktop,
+     a wide gap above them as there (the desktop's five lines and a fifth). */
+  .panel[id^='commissioned-'] .sheet-prose > .is-style-note { margin-top: calc(var(--sh-type) * 5.2); }
   .panel[id^='commissioned-'] .sheet-prose > .is-style-note :is(b, strong) { display: block; }
   .panel[id^='commissioned-'] .sheet-prose > :nth-child(-n + 2 of :not(.is-style-note)) { order: 2; }
-  .panel[id^='commissioned-'] .sheet-prose > :nth-child(1 of :not(.is-style-note)) { margin-top: var(--sh-text-top); }
-  .panel[id^='commissioned-'] .sheet-prose:not(:has(> .is-style-note)) > :first-child { margin-top: var(--sh-text-bare); }
-  /* RBTA's Color Chart: the interview link, above the text here, at half the usual distance from it. */
-  #commissioned-color-chart-el-taller-de-arquitectura-rbta .sheet-prose > .is-style-note { margin-top: var(--sh-note-top); }
-  #commissioned-color-chart-el-taller-de-arquitectura-rbta .sheet-prose > :nth-child(1 of :not(.is-style-note)) { margin-top: calc(var(--sh-text-top) / 2); }
+  .panel[id^='commissioned-'] .sheet-prose > :nth-child(1 of :not(.is-style-note)) { margin-top: var(--sh-text-bare); }
+  /* RBTA's Color Chart: the interview link at half the usual distance from the text. */
+  #commissioned-color-chart-el-taller-de-arquitectura-rbta .sheet-prose > .is-style-note { margin-top: calc(var(--sh-type) * 2.6); }
   .panel[id^='commissioned-'] .sheet-figure:first-child { order: 3; margin-top: var(--sh-pic-top); }
   .panel[id^='commissioned-'] .sheet:has(.sheet-figure) .sheet-prose > :nth-child(3 of :not(.is-style-note)) { margin-top: var(--sh-pic-bottom); }
   /* The other photographs stand off the text as the first does; with no text
