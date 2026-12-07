@@ -46,6 +46,11 @@ the screen; over the first screen of scrolling those transforms ease to nothing
 and the tiles are simply where the grid put them (`src/client/stack.ts`).
 Density and filter changes fire `gridchange` so the stack re-measures its targets.
 
+Only the newest `CAP.most` paintings (185, `src/client/pile.ts`) are in the opening: they are
+fetched before the scroll is let go, and at most `CAP.thrown` (125) of them are thrown across the
+window. Every older painting is only in the grid below, hidden while the pile runs and fetched
+lazily as the reader nears it, so adding paintings does not make the opening heavier.
+
 The scroll says where the unfold should be; it does not throw the paintings
 there. The unfold follows the scroll, eased, and never faster than `PACE.fastest`
 (`src/client/pile.ts`), so a hard scroll places the paintings at the same rate

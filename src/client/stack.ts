@@ -1,6 +1,6 @@
 import { phone, reduceMotion, targetElement } from './env.ts';
 import { coasting, glide, wheelSpeed } from './glide.ts';
-import { MOTION, PACE, SCATTER, WATER, scrollSpan, seeded } from './pile.ts';
+import { CAP, MOTION, PACE, SCATTER, WATER, scrollSpan, seeded } from './pile.ts';
 import { arrived } from './arrive.ts';
 import { freeThumb, holdThumb, moveThumb } from './scrollbar.ts';
 
@@ -53,7 +53,10 @@ export function initStack(): void {
   // Safari's own layers for the paintings a chosen year pushes back (01-grid.css, .is-webkit).
   if (webkit) grid.classList.add('is-webkit');
 
-  const tiles = [...grid.querySelectorAll<HTMLElement>('.tile')];
+  // The opening holds the newest CAP.most paintings; the older ones are only in the grid below it.
+  const every = [...grid.querySelectorAll<HTMLElement>('.tile')];
+  const tiles = every.slice(0, CAP.most);
+  for (const tile of every.slice(CAP.most)) tile.classList.add('is-after');
   // Nor on a phone: the gallery there is two plain columns, there from the start (05-artwork.css).
   if (!tiles.length || reduceMotion.matches || phone.matches) { freed(); hero.remove(); reveal(); return; }
 
@@ -64,10 +67,10 @@ export function initStack(): void {
   if (!returning) root.classList.add('stack-running');
 
   /*
-   * Every painting is on the window at once in the opening, so every picture is
-   * fetched now rather than as it nears the screen.
+   * Every painting of the opening is on the window at once, so its picture is
+   * fetched now rather than as it nears the screen. The older ones below wait for the reader.
    */
-  for (const img of grid.querySelectorAll('img')) img.loading = 'eager';
+  for (const tile of tiles) { const img = tile.querySelector('img'); if (img) img.loading = 'eager'; }
 
   /*
    * The pile only makes sense from the top of the page, so the browser is told
@@ -305,7 +308,8 @@ export function initStack(): void {
     targets = live.map((tile, i) => {
       const r = tile.getBoundingClientRect();
       // Paintings from before `since` are not thrown: they wait unseen at the centre.
-      const shown = Number(tile.dataset.year) >= SCATTER.since;
+      // And no more than CAP.thrown of them, the newest.
+      const shown = Number(tile.dataset.year) >= SCATTER.since && tiles.indexOf(tile) < CAP.thrown;
       const rand = seeded(seed + i * 101);
       return {
         tx: r.left + r.width / 2,
