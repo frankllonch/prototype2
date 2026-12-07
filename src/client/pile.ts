@@ -6,6 +6,15 @@
 /* The paintings thrown across the window: how far, in windows; their height, in window heights (repeated in the theme's cv_pile_sizes()); the first year shown. */
 export const SCATTER = { spreadX: 1.2, spreadY: 0.95, size: 0.24, since: 2021 };
 
+/*
+ * THE CAP — how many paintings, the newest first, the opening holds: fetched before the scroll is
+ * let go, and unfolded by it. Those are also as many as it held before 2026-12-07's additions (185,
+ * of which 125 were thrown). `most`: in the opening at all; `thrown`: of those, at most so many
+ * across the window (the rest wait unseen, as before `since`). Every older painting is simply in
+ * the grid below, fetched as the reader nears it.
+ */
+export const CAP = { most: 185, thrown: 125 };
+
 /* The travel: the scroll it takes, in screen heights; each painting's wait, as a share of it; the centre on the window. */
 export const MOTION = { span: 1.45, stagger: 0.26, cx: 0.5, cy: 0.5, seed: 38 };
 
