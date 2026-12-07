@@ -4,6 +4,7 @@ import { displayTitle } from '../content/title.ts';
 import { realSize, scaleAgainst, type Scaled } from '../content/size.ts';
 import { withBase } from '../content/paths.ts';
 import type { ProjectImage } from '../content/types.ts';
+import { SCATTER } from '../client/pile.ts';
 
 /** One item on a grid. */
 export interface GridItem {
@@ -56,6 +57,19 @@ export const DENSITIES = [
 // The Artwork page opens at 25.
 export const DEFAULT_DENSITY = 0;
 
+const TILE_SIZES = '(max-width: 899px) 43vw, 260px';
+/**
+ * The paintings at the front of the opening pile ask for a file wide enough for the pile or for
+ * their tile, whichever the window makes the wider. Written as a condition on the window's shape:
+ * Safari does not read max() here, and takes the whole window's width for the answer.
+ */
+function pileSizes(aspect: number, height = 1): string {
+  const a = aspect.toFixed(3);
+  const pile = Math.round(SCATTER.size * 100);
+  const row = (parseFloat(DENSITIES[DEFAULT_DENSITY].unit) * height).toFixed(2);
+  return `(max-width: 899px) 43vw, (max-aspect-ratio: ${Math.round((1000 * pile) / Number(row))}/1000) calc(${pile}vh * ${a}), calc(${row}vw * ${a})`;
+}
+
 function tile(
   item: GridItem, basePath: string, index: number, priority: boolean,
   panels?: string, anchor?: number, scaled?: Scaled, pileFront = false,
@@ -81,14 +95,7 @@ function tile(
     aria-label="${name}${item.year ? `, ${item.year}` : ''}"
   >${responsiveImage({
     image: item.image,
-    /*
-     * The paintings at the front of the opening pile are shown far bigger than
-     * their tile, so they ask for a file big enough for that rather than for the
-     * tile, or the heap is the tile's picture blown up.
-     */
-    sizes: pileFront
-      ? `(max-width: 899px) 43vw, max(260px, calc(38vh * ${aspectOf(item.image).toFixed(3)}))`
-      : '(max-width: 899px) 43vw, 260px',
+    sizes: pileFront ? pileSizes(aspectOf(item.image), scaled?.height) : TILE_SIZES,
     priority,
     className: 'tile-image',
   })}</a>`;

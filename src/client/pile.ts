@@ -3,7 +3,7 @@
  * into the grid, and how it travels there (client/stack.ts runs it).
  */
 
-/* The paintings thrown across the window: how far, in windows; their height, in window heights; the first year shown. */
+/* The paintings thrown across the window: how far, in windows; their height, in window heights (repeated in the theme's cv_pile_sizes()); the first year shown. */
 export const SCATTER = { spreadX: 1.2, spreadY: 0.95, size: 0.24, since: 2021 };
 
 /* The travel: the scroll it takes, in screen heights; each painting's wait, as a share of it; the centre on the window. */

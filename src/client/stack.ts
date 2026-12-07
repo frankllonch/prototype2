@@ -22,6 +22,10 @@ const HOLD_MAX = 6000;
 const TIDE = 120;
 /** px per ms: wheel events slower than this at the wall are never taken for a hand. */
 const TRICKLE = 0.2;
+/** Safari's sharp pile: how much bigger than its tile a painting must be shown for it to count, and how many are sharpened a frame. */
+const SHARP = { over: 1.05, each: 2 };
+/** ms: Safari, the way back to the pile: how long a painting still off the window goes before its file is read again. */
+const AHEAD = 500;
 
 /* THE HOLD — the opening does not scroll until its paintings have arrived; `pileReady` resolves when it may. */
 let freed: () => void = () => undefined;
@@ -46,7 +50,7 @@ export function initStack(): void {
   // Pages without a pile (exhibitions, commissioned) must not wait for one.
   if (!grid || !hero) { freed(); reveal(); return; }
 
-  // Safari's own layers: the sharp pile, and the paintings a chosen year pushes back (01-grid.css, .is-webkit).
+  // Safari's own layers for the paintings a chosen year pushes back (01-grid.css, .is-webkit).
   if (webkit) grid.classList.add('is-webkit');
 
   const tiles = [...grid.querySelectorAll<HTMLElement>('.tile')];
@@ -82,6 +86,7 @@ export function initStack(): void {
   let targets: Target[] = [];
   let live: HTMLElement[] = [];
   let pictures: HTMLElement[] = [];
+  let imgs: (HTMLImageElement | null)[] = [];
   let frame = 0;
   let measured = false;
   /** Set once the pile has been given up on; it never runs again. */
@@ -250,6 +255,27 @@ export function initStack(): void {
     }, 700);
   };
 
+  /*
+   * SAFARI'S SHARP PILE — Safari draws a painting's layer once, at its size in the grid, and the
+   * pile enlarges that drawing, so a painting shown bigger than its tile comes out soft. On a
+   * layer of its own (01-grid.css, .is-sharp) the picture is drawn from its file instead, which
+   * Safari reads there and then: a few a frame, front of the pile first, only while nothing moves,
+   * and only for a painting on the window. In the grid no painting has one.
+   */
+  const sharp = new Set<HTMLElement>();
+  const blunt = (tile: HTMLElement) => {
+    if (sharp.delete(tile)) tile.classList.remove('is-sharp');
+  };
+  const bluntAll = () => { for (const tile of sharp) blunt(tile); };
+
+  /*
+   * SAFARI'S FILES AHEAD — a painting that comes back onto the window has its file read again by
+   * Safari there and then, on the page's own thread, and a pile gathering from further down the
+   * page stalls on a hundred of them. Asked for while the painting is still on its way, the file
+   * is read off that thread and is ready; and it comes back on no layer of its own.
+   */
+  let read: number[] = [];
+
   const measure = () => {
     if (disabled) return;
     // Taken in the flow: pinned, the grid is off the page.
@@ -257,7 +283,10 @@ export function initStack(): void {
     clearTransforms();
 
     live = tiles.filter((tile) => !tile.hidden);
+    for (const tile of sharp) if (tile.hidden) blunt(tile);
     pictures = live.map((tile) => pictureOf.get(tile)!);
+    imgs = live.map((tile) => tile.querySelector('img'));
+    read = [];
     const h = window.innerHeight;
     const scroll = window.scrollY;
 
@@ -434,7 +463,12 @@ export function initStack(): void {
     pacedAt = time;
     // Towards the scroll itself, past the opening's end: the paintings land at their pace, and the
     // grid is handed back on the move.
+    const from = unfold;
     follow(Math.max(0, scroll / span), dt);
+    // Safari: on the way back to the pile the files are read ahead; standing still, the pile is sharpened.
+    const back = webkit && unfold < from;
+    const rest = webkit && !pace && unfold === from;
+    let room = SHARP.each;
 
     if (unfold >= 1 && p >= 1) {
       // Settled: back into the flow, where it stands.
@@ -445,6 +479,7 @@ export function initStack(): void {
       unpin();
       grid.classList.remove('is-stacked');
       clearTransforms();
+      bluntAll();
       endCount();
       reveal();
       releaseLayers();
@@ -501,6 +536,17 @@ export function initStack(): void {
       const s = 1 + (t.s - 1) * left;
       let dx = (cx + t.ox - t.tx) * left;
       let dy = (cy + t.oy - t.ty) * left;
+      const off = Math.abs(t.ty + dy - at - h / 2) > h / 2;
+      if (back && off) {
+        blunt(tile);
+        if (e < 1 && time - (read[i] ?? -Infinity) > AHEAD) {
+          read[i] = time;
+          imgs[i]?.decode().catch(() => undefined);
+        }
+      } else if (rest && (!off && s > SHARP.over) !== sharp.has(tile)) {
+        if (sharp.has(tile)) blunt(tile);
+        else if (room-- > 0) { sharp.add(tile); tile.classList.add('is-sharp'); }
+      }
       // Only the paintings that are shown float, and less the nearer the grid.
       if (water && e < 1) {
         const d = driftOf(tile);
@@ -563,6 +609,7 @@ export function initStack(): void {
     clearTransforms();
     endCount();
     grid!.classList.remove('is-stacked', 'is-layered');
+    bluntAll();
     window.clearTimeout(watchdog);
     release();
     reveal();
