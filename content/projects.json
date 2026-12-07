@@ -15431,6 +15431,300 @@
       }
     },
     {
+      "slug": "untitled-2025-2",
+      "kind": "work",
+      "title": "Untitled 2025",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "62a322f35801eb45",
+                  "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A2022.jpg",
+                  "alt": "",
+                  "width": 1920,
+                  "height": 2880
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "62a322f35801eb45",
+        "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A2022.jpg",
+        "alt": "",
+        "width": 1920,
+        "height": 2880
+      },
+      "images": [
+        {
+          "id": "62a322f35801eb45",
+          "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A2022.jpg",
+          "alt": "",
+          "width": 1920,
+          "height": 2880
+        }
+      ],
+      "metadata": {
+        "date": "2025-01-01T00:00:59+00:00",
+        "year": 2025,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false
+      }
+    },
+    {
+      "slug": "untitled-2025-3",
+      "kind": "work",
+      "title": "Untitled 2025",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "c09de1ed5e428e5d",
+                  "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A2120.jpg",
+                  "alt": "",
+                  "width": 1920,
+                  "height": 2880
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "c09de1ed5e428e5d",
+        "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A2120.jpg",
+        "alt": "",
+        "width": 1920,
+        "height": 2880
+      },
+      "images": [
+        {
+          "id": "c09de1ed5e428e5d",
+          "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A2120.jpg",
+          "alt": "",
+          "width": 1920,
+          "height": 2880
+        }
+      ],
+      "metadata": {
+        "date": "2025-01-01T00:00:58+00:00",
+        "year": 2025,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false
+      }
+    },
+    {
+      "slug": "untitled-2025-4",
+      "kind": "work",
+      "title": "Untitled 2025",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "2b37e3a6f649ec89",
+                  "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A2381.jpg",
+                  "alt": "",
+                  "width": 1920,
+                  "height": 2880
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "2b37e3a6f649ec89",
+        "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A2381.jpg",
+        "alt": "",
+        "width": 1920,
+        "height": 2880
+      },
+      "images": [
+        {
+          "id": "2b37e3a6f649ec89",
+          "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A2381.jpg",
+          "alt": "",
+          "width": 1920,
+          "height": 2880
+        }
+      ],
+      "metadata": {
+        "date": "2025-01-01T00:00:57+00:00",
+        "year": 2025,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false
+      }
+    },
+    {
+      "slug": "untitled-2025-5",
+      "kind": "work",
+      "title": "Untitled 2025",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "07bc8779f459265d",
+                  "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A2404.jpg",
+                  "alt": "",
+                  "width": 1920,
+                  "height": 2880
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "07bc8779f459265d",
+        "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A2404.jpg",
+        "alt": "",
+        "width": 1920,
+        "height": 2880
+      },
+      "images": [
+        {
+          "id": "07bc8779f459265d",
+          "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A2404.jpg",
+          "alt": "",
+          "width": 1920,
+          "height": 2880
+        }
+      ],
+      "metadata": {
+        "date": "2025-01-01T00:00:56+00:00",
+        "year": 2025,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false
+      }
+    },
+    {
+      "slug": "untitled-2025-6",
+      "kind": "work",
+      "title": "Untitled 2025",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "5e4998f0fb933b70",
+                  "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A2464.jpg",
+                  "alt": "",
+                  "width": 1920,
+                  "height": 2880
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "5e4998f0fb933b70",
+        "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A2464.jpg",
+        "alt": "",
+        "width": 1920,
+        "height": 2880
+      },
+      "images": [
+        {
+          "id": "5e4998f0fb933b70",
+          "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A2464.jpg",
+          "alt": "",
+          "width": 1920,
+          "height": 2880
+        }
+      ],
+      "metadata": {
+        "date": "2025-01-01T00:00:55+00:00",
+        "year": 2025,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false
+      }
+    },
+    {
+      "slug": "untitled-2025-7",
+      "kind": "work",
+      "title": "Untitled 2025",
+      "sourceUrl": "",
+      "rows": [
+        {
+          "columns": [
+            {
+              "kind": "images",
+              "span": 12,
+              "images": [
+                {
+                  "id": "5155e349ef7ab000",
+                  "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A8631_1.JPG",
+                  "alt": "",
+                  "width": 1600,
+                  "height": 2400
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cover": {
+        "id": "5155e349ef7ab000",
+        "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A8631_1.JPG",
+        "alt": "",
+        "width": 1600,
+        "height": 2400
+      },
+      "images": [
+        {
+          "id": "5155e349ef7ab000",
+          "source": "local/2025/AlzuetaGallery_ClaudiaValsells_R3A8631_1.JPG",
+          "alt": "",
+          "width": 1600,
+          "height": 2400
+        }
+      ],
+      "metadata": {
+        "date": "2025-01-01T00:00:54+00:00",
+        "year": 2025,
+        "categories": [
+          "pinturas-paintings"
+        ],
+        "available": false
+      }
+    },
+    {
       "slug": "trainings_silences",
       "kind": "project",
       "title": "Trainings _Silences, 2021",
