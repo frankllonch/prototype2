@@ -6729,24 +6729,24 @@
     "avif": [
       {
         "width": 400,
-        "url": "/media/004cf5a319935c98c9715a256-400.avif"
+        "url": "/media/004cf5a319935c98cb8f13104-400.avif"
       },
       {
         "width": 625,
-        "url": "/media/004cf5a319935c98c9715a256-625.avif"
+        "url": "/media/004cf5a319935c98cb8f13104-625.avif"
       }
     ],
     "webp": [
       {
         "width": 400,
-        "url": "/media/004cf5a319935c98c9715a256-400.webp"
+        "url": "/media/004cf5a319935c98cb8f13104-400.webp"
       },
       {
         "width": 625,
-        "url": "/media/004cf5a319935c98c9715a256-625.webp"
+        "url": "/media/004cf5a319935c98cb8f13104-625.webp"
       }
     ],
-    "fallback": "/media/004cf5a319935c98c9715a256-625.jpg",
+    "fallback": "/media/004cf5a319935c98cb8f13104-625.jpg",
     "width": 625,
     "height": 744,
     "original": {
