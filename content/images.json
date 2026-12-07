@@ -7474,67 +7474,34 @@
     "avif": [
       {
         "width": 400,
-        "url": "/media/369f0eebdc937c10c7c1c7ae5-400.avif"
+        "url": "/media/369f0eebdc937c10-400.avif"
       },
       {
         "width": 800,
-        "url": "/media/369f0eebdc937c10c7c1c7ae5-800.avif"
+        "url": "/media/369f0eebdc937c10-800.avif"
       },
       {
-        "width": 843,
-        "url": "/media/369f0eebdc937c10c7c1c7ae5-843.avif"
+        "width": 1200,
+        "url": "/media/369f0eebdc937c10-1200.avif"
       }
     ],
     "webp": [
       {
         "width": 400,
-        "url": "/media/369f0eebdc937c10c7c1c7ae5-400.webp"
+        "url": "/media/369f0eebdc937c10-400.webp"
       },
       {
         "width": 800,
-        "url": "/media/369f0eebdc937c10c7c1c7ae5-800.webp"
+        "url": "/media/369f0eebdc937c10-800.webp"
       },
       {
-        "width": 843,
-        "url": "/media/369f0eebdc937c10c7c1c7ae5-843.webp"
+        "width": 1200,
+        "url": "/media/369f0eebdc937c10-1200.webp"
       }
     ],
-    "fallback": "/media/369f0eebdc937c10c7c1c7ae5-843.jpg",
-    "width": 843,
-    "height": 1003,
-    "original": {
-      "avif": [
-        {
-          "width": 400,
-          "url": "/media/369f0eebdc937c10-400.avif"
-        },
-        {
-          "width": 800,
-          "url": "/media/369f0eebdc937c10-800.avif"
-        },
-        {
-          "width": 1200,
-          "url": "/media/369f0eebdc937c10-1200.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 400,
-          "url": "/media/369f0eebdc937c10-400.webp"
-        },
-        {
-          "width": 800,
-          "url": "/media/369f0eebdc937c10-800.webp"
-        },
-        {
-          "width": 1200,
-          "url": "/media/369f0eebdc937c10-1200.webp"
-        }
-      ],
-      "fallback": "/media/369f0eebdc937c10-1200.jpg",
-      "width": 1200,
-      "height": 1138
-    }
+    "fallback": "/media/369f0eebdc937c10-1200.jpg",
+    "width": 1200,
+    "height": 1138
   },
   "47c7da58594c9a27": {
     "avif": [
