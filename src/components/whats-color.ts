@@ -113,13 +113,19 @@ function note(text: string): Html {
     .trim()
     .split(/\n\s*\n/)
     .map((p) => p.trim().split(/\s+/));
-  const marked = (w: string) => w.length > 1 && /[A-Z]/.test(w) && w === w.toUpperCase();
-  const word = (w: string, prev: string, next: string, last: boolean): Html => {
-    if (!marked(w)) return html`${w}`;
-    const joined = !last && marked(next);
+  // Only the first run of capitals is highlighted; later ones stay plain capitals (Frank, 8 Dec).
+  const capitals = (w: string) => w.length > 1 && /[A-Z]/.test(w) && w === w.toUpperCase();
+  const firstP = paragraphs.findIndex((ws) => ws.some(capitals));
+  const from = firstP < 0 ? -1 : (paragraphs[firstP] ?? []).findIndex(capitals);
+  let to = from;
+  while (firstP >= 0 && capitals(paragraphs[firstP]?.[to + 1] ?? '')) to += 1;
+  const marked = (p: number, k: number) => p === firstP && k >= from && k <= to;
+  const word = (w: string, p: number, k: number, last: boolean): Html => {
+    if (!marked(p, k)) return html`${w}`;
+    const joined = !last && marked(p, k + 1);
     const parts = /^(.*?)([.,:;]*)$/.exec(w);
     return html`<mark
-      class="wc-ask${marked(prev) ? '' : ' wc-ask-start'}${joined ? '' : ' wc-ask-end'}"
+      class="wc-ask${marked(p, k - 1) ? '' : ' wc-ask-start'}${joined ? '' : ' wc-ask-end'}"
     >${parts?.[1] ?? ''}${joined ? '\u00a0' : ''}</mark>${parts?.[2] ?? ''}`;
   };
   return html`<section class="wc-note">
@@ -129,11 +135,11 @@ function note(text: string): Html {
           (ws, p) => html`<p class="wc-lead${p > 0 && p === paragraphs.length - 1 ? ' wc-lead-call' : ''}">${join(
             ws.map((w, k) => {
               const last = k === ws.length - 1;
-              const joinedOn = marked(w) && !last && marked(ws[k + 1] ?? '');
+              const joinedOn = marked(p, k) && !last && marked(p, k + 1);
               // The last two words are held together, so a paragraph never ends on one word
               // stranded at the left of a justified block; joined words carry their space in the colour.
               const gap = last || joinedOn ? '' : k === ws.length - 2 ? raw('&nbsp;') : ' ';
-              return html`${word(w, ws[k - 1] ?? '', ws[k + 1] ?? '', last)}${gap}`;
+              return html`${word(w, p, k, last)}${gap}`;
             }),
           )}</p>`,
         ),
