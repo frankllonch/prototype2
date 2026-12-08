@@ -59,11 +59,11 @@ export const SHOW_SHEETS: Readonly<Record<string, ShowSheet>> = {
       '<strong>"What’s Color?"</strong> is a personal project I started in 2020 where I assign a color to people who ' +
         'inspire me, whom I admire and whom I ask about their personal relationship with color.<br />' +
         'I presented this third edition at Llibreria Terranova in Barcelona during April 2024.',
-      'During the past months I have invited them to consider and answer the question: "What does color mean to you?"',
+      'I invited them to consider and answer the question: "What does color mean to you?"',
       'First of all, to open up a dialogue, to grasp new ways of seeing colors, other perspectives, but also to better ' +
-        'understand the world. I wanted to think of color in a broader context, outside of the artistic view, and to ' +
+        'understand the world. I wanted to think of color in a broader context and to ' +
         'discover the notion of color as it is thought of by others.',
-      'Now, this whole journey has become a process of identifying and synthesizing knowledge, when possible, into ' +
+      'This whole journey became a process of identifying and synthesizing knowledge, when possible, into ' +
         'color, with the wish to create and share a "Color Glossary" where color meets perception. For what purpose?',
       'Because to me, COLOR is a universal visual emotion, capable of reaching and inspiring every human being.',
     ) +
@@ -94,9 +94,9 @@ export const SHOW_SHEETS: Readonly<Record<string, ShowSheet>> = {
       '<span class="lede-open">Throughout the lockdown I was away from my studio and my art form – painting.</span>' +
         'I found great comfort reading pieces by philosophers, historians, thinkers, writers, and other artists. ' +
         'They helped me better understand humanity and its role in this globalized world.',
-      'During the past months I have invited them to consider and answer the question: ‘What does color mean to you?’',
+      'During those months I invited them to consider and answer the question: ‘What does color mean to you?’',
       'First of all, to open up a dialogue, to grasp new ways of seeing colors, other perspectives, but also to better ' +
-        'understand the world.<br />I wanted to think of color in a broader context, outside of the artistic view, and ' +
+        'understand the world.<br />I wanted to think of color in a broader context and ' +
         'to discover the notion of color as it is thought of by others.<span class="text-by">Claudia Valsells</span>',
     ) +
       '<div class="is-style-thanks"><p class="fn-gap4">Film below: <b>Mariona Domenech</b><br />Graphic design: <b>Maria Vicente</b></p>' +
@@ -108,7 +108,7 @@ export const SHOW_SHEETS: Readonly<Record<string, ShowSheet>> = {
   'what-s-color-ii-for-architects-and-designers': {
     title: 'What’s Color II',
     answers: 'II',
-    lines: ['Espacio Pavilon', 'Madrid'],
+    lines: ['Espacio Pavilion', 'Madrid'],
     text:
       p(
         '<span class="lede-open">‘The memory of one of my architecture teachers taking off one of his reddish-brown English shoes, rolling up ' +

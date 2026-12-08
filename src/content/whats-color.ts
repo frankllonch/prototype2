@@ -9,9 +9,10 @@ import { hues } from './palette.ts';
 
 /** The standing note about the project, set above the names. */
 export const LEAD =
+  '\u2018WHAT\u2019S COLOR?\u2019 is a personal project I started in 2020 where ' +
   'I assign a color to people who inspire me \u2014 philosophers, historians, ' +
   'thinkers, writers, architects, photographers and other artists \u2014 and ask ' +
-  "each of them a simple question: WHAT\u2019S COLOR? It has run three times, " +
+  "each of them a simple question: WHAT\u2019S COLOR? It has run three editions so far, " +
   'twice in Barcelona (2020 and 2024) and once in Madrid (2021). The fourth ' +
   'will be in April 2027.' +
   // A blank line, then the invitation: its own paragraph on the sheet, set semibold in capitals by
@@ -311,6 +312,16 @@ function cutAt(paras: readonly string[], sentinel: string): string[] {
   return out;
 }
 
+/**
+ * Claudia's corrections to the first edition's text (Revisió 1, 7 Dec 2026), applied
+ * wherever its paragraphs are read from the source.
+ */
+function correctI(text: string): string {
+  return text
+    .replace('During the past months I have invited', 'During those months I invited')
+    .replace(/in a broader context,\s*outside of the artistic view,\s*and/, 'in a broader context and');
+}
+
 function build(): readonly Edition[] {
   const one = exhibitions.find((e) => e.slug === 'what-s-color-i');
   const two = exhibitions.find((e) => e.slug === 'what-s-color-ii-for-architects-and-designers');
@@ -404,9 +415,9 @@ function build(): readonly Edition[] {
       // The four her sheet sets between the entries, in source order.
       says: paragraphs(textColumns(one.rows)[0] ?? '')
         .slice(0, 4)
-        .map((p) => p.replace(/^<p\b[^>]*>/i, '').replace(/<\/p>$/i, '').trim()),
+        .map((p) => correctI(p.replace(/^<p\b[^>]*>/i, '').replace(/<\/p>$/i, '').trim())),
       opening: (() => {
-        const full = paragraphs(textColumns(one.rows)[0] ?? '').slice(0, 4).map(plain);
+        const full = paragraphs(textColumns(one.rows)[0] ?? '').slice(0, 4).map(plain).map(correctI);
         return {
           heading: 'WHAT\u2019S COLOR (I)',
           align: 'justify' as const,
