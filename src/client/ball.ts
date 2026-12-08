@@ -190,7 +190,40 @@ export function initBall(): void {
   // Gone with the pointer when it leaves the window, back when it returns.
   document.documentElement.addEventListener('mouseleave', () => ball.classList.remove('is-on', 'is-down'));
   window.addEventListener('blur', () => ball.classList.remove('is-down'));
-  window.addEventListener('pagehide', () => ball.classList.remove('is-on', 'is-down', 'is-hover'));
+  window.addEventListener('pagehide', () => {
+    remember();
+    ball.classList.remove('is-on', 'is-down', 'is-hover');
+  });
+
+  // Every link is a new page, and a page that has just opened hears nothing from a mouse that
+  // has not moved: the ball would stay hidden, with the arrow already taken away, until it did.
+  // So the page being left says where the pointer was, and the next one puts the ball there.
+  const KEY = 'ball-at';
+  function remember(): void {
+    try {
+      if (!placed || !ball.classList.contains('is-on')) { sessionStorage.removeItem(KEY); return; }
+      sessionStorage.setItem(KEY, JSON.stringify({ x: targetX, y: targetY, w: innerWidth, h: innerHeight, t: Date.now() }));
+    } catch { /* storage refused */ }
+  }
+  const arrive = () => {
+    let at: { x: number; y: number; w: number; h: number; t: number } | null = null;
+    try { at = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch { /* storage refused */ }
+    // Only straight after leaving the last page, in a window of the same size.
+    if (!at || Date.now() - at.t > 20000 || at.w !== innerWidth || at.h !== innerHeight) return;
+    if (placed && ball.classList.contains('is-on')) return;
+    targetX = x = at.x;
+    targetY = y = at.y;
+    vx = vy = 0;
+    placed = true;
+    for (const g of ghosts) { g.x = x; g.y = y; }
+    draw();
+    trail();
+    ball.classList.add('is-on');
+    hover(document.elementFromPoint(x, y));
+  };
+  arrive();
+  // Back to a page kept whole by the browser.
+  window.addEventListener('pageshow', (event) => { if (event.persisted) arrive(); });
 
   // A mouse unplugged, or a tablet's trackpad taken away: the arrow comes back.
   finePointer.addEventListener('change', () => {
