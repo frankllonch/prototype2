@@ -21,9 +21,9 @@ const p = (...paragraphs: string[]): string => paragraphs.map((t) => `<p>${t}</p
 /** The thank-you that closes the What's Color I and III sheets. */
 const THANK_YOU_ALL =
   '‘Thank you all for opening up a dialogue, for showing me new ways of seeing colors, other perspectives, but also ' +
-  'for helping me better understand this world. I wanted to understand color in a broader context, outside of the ' +
-  'artistic view, and to discover the notion of color as it is thought of by others like yourself. Now, this whole ' +
-  'journey has become a process of identifying and synthesizing knowledge, when possible, into color, with the wish ' +
+  'for helping me better understand this world. I wanted to understand color in a broader context and ' +
+  'to discover the notion of color as it is thought of by others like yourself. This whole ' +
+  'journey became a process of identifying and synthesizing knowledge, when possible, into color, with the wish ' +
   'to create and share a ‘Color Glossary’ where color meets perception.’';
 
 export const SHOW_SHEETS: Readonly<Record<string, ShowSheet>> = {
@@ -33,13 +33,15 @@ export const SHOW_SHEETS: Readonly<Record<string, ShowSheet>> = {
     when: 'From May 27 to June 26 2026',
     // The quote's last paragraph a weight up; the signature at 20.
     edits: [
+      ['present Moll de l’os,', 'present ‘Moll de l’os’,'],
+      ['With Moll de l’os,', 'With ‘Moll de l’os’,'],
       ['<p>My hope is that', '<p class="sheet-hope">My hope is that'],
       ['<p>Claudia Valsells</p>', '<p class="sheet-sign">Claudia Valsells</p>'],
     ],
   },
   'mira-m-no-deixis-de-mirar-me': {
-    title: '‘Míra’m no deixis de mirar-me’',
-    lines: ['Solo show at Alzueta Gallery,', 'Palau de Casavells'],
+    title: '‘Mira’m no deixis de mirar-me’',
+    lines: ['Solo show at Alzueta Gallery,', 'Palau de Casavells, Spain'],
     when: 'From April to June 2025',
     // The sheet sets the English gloss on lines of its own, in italic.
     edits: [['“Look at Me, Don’t Stop Looking at Me”', '<br /><em class="lede-gloss">“Look at me, don’t stop looking at me”</em>']],
@@ -73,6 +75,7 @@ export const SHOW_SHEETS: Readonly<Record<string, ShowSheet>> = {
       'LUÍS CERVERÓ, ÁLVARO GALMÉS, JUAN DIEGO VALERA, BELEN GAYÁN, ARNAU BLANCH, MARTA D.RIEZU, CRISTINA STOLHE</p></div>',
   },
   transitions: {
+    lead: 5,
     lines: ['Solo show at Alzueta Gallery,', 'Barcelona'],
     when: 'September 2023',
     // The sheet does not set the name apart in the lede.
@@ -99,8 +102,7 @@ export const SHOW_SHEETS: Readonly<Record<string, ShowSheet>> = {
         'understand the world.<br />I wanted to think of color in a broader context and ' +
         'to discover the notion of color as it is thought of by others.<span class="text-by">Claudia Valsells</span>',
     ) +
-      '<div class="is-style-thanks"><p class="fn-gap4">Film below: <b>Mariona Domenech</b><br />Graphic design: <b>Maria Vicente</b></p>' +
-      `<p>${THANK_YOU_ALL}</p>` +
+      `<div class="is-style-thanks"><p>${THANK_YOU_ALL}</p>` +
       '<p>THANKS TO: MARINA GARCÉS, OLAFUR ELIASSON, LI EDELKOORT, RUPI KAUR, RAMÓN ANDRÉS, VICTORIA CIRLOT, ' +
       'TORTELL POLTRONA, ANGELICA DASS, JAUME FUNES, OSCAR TUSQUETS, DAVID BUENO I TORRENS, FLAVIA COMPANY, ' +
       'SIRI HUSTVEDT, HENRY GIROUX</p></div>',
@@ -160,7 +162,7 @@ export const SHOW_SHEETS: Readonly<Record<string, ShowSheet>> = {
   },
   t10: {
     lines: ['Solo show', 'at Alzueta Gallery', 'Barcelona'],
-    when: 'November 2020',
+    when: 'November 2018',
   },
   'color-y-forma': {
     lines: ['Solo show', 'at Alzueta Gallery,', 'Barcelona'],
@@ -180,7 +182,27 @@ export const SHOW_SHEETS: Readonly<Record<string, ShowSheet>> = {
   // ------------------------------------------------------------ group shows
   'notas-al-pie': {
     lines: ['Group show', 'at Barcelona'],
-    when: 'December 2026',
+    when: 'December 2025',
+    artists:
+      'Hugo Alonso, Manolo Ballesteros, Sune Christiansen, Klas Ernflo, Sabine Finkenauer, Antonio González, ' +
+      'Gabrielle Graessle, Hiroki Kawanabe, David Macho, Francisco Mendes Moreira, Guillem Nadal, Alejo Palacios, ' +
+      'Maru Quiñonero, James Rielly, Xevi Solà, Claudia Valsells and Luis Vidal.',
+    text: p(
+      'Alzueta Gallery presents ‘Notas al pie’ (Footnotes), a collective exhibition that brings together works by ' +
+        'seventeen artists with a shared element: paper, which proves to be a versatile medium where different ' +
+        'materialities, techniques and languages converge. This show emerges as a parallel tour of the usual program, ' +
+        'joining works of art from different projects and periods that, nonetheless, share a connecting thread and a ' +
+        'subtle dialogue among them.',
+      'Paper, with its fragility and its capacity to absorb immediacy, serves here as the common space. Pastel, ' +
+        'acrylic, oil, watercolor, pencil, ink and mixed techniques coexist in a plural ensemble where abstraction and ' +
+        'figuration interlink without hierarchies. Each artist approximates the medium in their singular way: some ' +
+        'works explore the sculptural dimensions of paper, others focus on texture or relief, and others in the ' +
+        'richness of pictorial techniques.',
+      'Notas al pie does not aim to construct a closed narrative but to open a lateral space: a margin where the ' +
+        'diversity of techniques applied to the same material allows new connections to emerge. Just like footnotes in ' +
+        'a text, these works broaden the main narrative and fill it with nuances, offering new ways to approach the ' +
+        'artistic medium and the creative process.',
+    ),
   },
   'shift-towards-coincidence': {
     title: 'Shift towards coincidence',
@@ -215,7 +237,7 @@ export const SHOW_SHEETS: Readonly<Record<string, ShowSheet>> = {
   },
   'marco-limite-y-lugar': {
     lines: ['Group show', 'Alzueta Gallery, Madrid'],
-    when: 'March 2026',
+    when: 'March 2025',
     artists:
       'Jordi Alcaraz, Aythamy Armas, Max Cobalto, Enrich R, Iván Franco, Nuria Maria, Bruno Ollé, Maru Quiñonero, ' +
       'Guim Tió, Claudia Valsells, Maria Yelletisch',

@@ -168,7 +168,7 @@ export const SHEETS: Readonly<Record<string, Sheet>> = {
   'kamanar-10-chairs-10-artists-2022': {
     title: 'Kamanar',
     lines: ['10 ARTISTS, 10 CHAIRS'],
-    when: '2024',
+    when: '2022',
     body: `
       <p class="is-style-lead">A collective exhibition, a choral and solidarity action.</p>
       <p>10 chairs intervened by 10 artists. The intervention of each artist is inspired by anecdotes and stories, which help us to explain the pillars of the project, to understand the context of this rural area of Senegal and to know better its people.</p>
