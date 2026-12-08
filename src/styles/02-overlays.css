@@ -187,7 +187,9 @@ html:not(.js) .panel { position: static; opacity: 1; visibility: visible; transf
   margin-bottom: 1em;
   font-size: var(--about-body);
   line-height: calc(45 / 40);
-  font-weight: 400;
+  /* The lead's weight, in lower case. */
+  font-weight: 500;
+  color: #1d1d1b;
 }
 .about-text > p {
   font-size: var(--about-text-size);
