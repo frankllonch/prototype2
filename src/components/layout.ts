@@ -278,6 +278,7 @@ function siteFoot(className = ''): Html {
       Instagram: <a href="${INSTAGRAM.url}" target="_blank" rel="noopener">${INSTAGRAM.handle}</a>
     </p>
     <p><b>${ABOUT_CARD.name}</b> ${ABOUT_COPYRIGHT}<br />Web design by Frank Llonch &amp; Laia Puig</p>
+    <p class="foot-small"><a href="${withBase('/privacy/')}">Privacy</a></p>
   </footer>`;
 }
 

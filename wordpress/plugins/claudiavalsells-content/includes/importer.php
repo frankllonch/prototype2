@@ -81,7 +81,7 @@ final class CVC_Importer {
 			'commissioned' => count( $m['commissioned'] ?? [] ),
 			'exhibitions'  => count( $m['exhibitions'] ),
 			'editions'     => count( $m['editions'] ),
-			'pages'        => 2,
+			'pages'        => 3,
 			'retire'       => 1,
 			'finish'       => 1,
 		];
@@ -142,7 +142,7 @@ final class CVC_Importer {
 				$this->edition( $this->m['editions'][ $i ], $i );
 				break;
 			case 'pages':
-				0 === $i ? $this->about() : $this->chart();
+				0 === $i ? $this->about() : ( 1 === $i ? $this->chart() : $this->privacy() );
 				break;
 			case 'retire':
 				$this->retire();
@@ -392,6 +392,26 @@ final class CVC_Importer {
 			wp_update_post( [ 'ID' => $id, 'post_content' => wp_slash( $this->blocks( $blocks, $id ) ) ] );
 			$this->stamp( $id );
 			$this->say( 'Colour Chart: done' );
+		}
+	}
+
+	/** The privacy notice, set as the site's privacy policy page (the footer and the order form link it). */
+	private function privacy(): void {
+		$privacy = $this->m['privacy'] ?? null;
+		if ( ! $privacy ) {
+			return;
+		}
+		$id = $this->post( 'page', 'privacy', [ 'post_title' => $privacy['title'] ] );
+		if ( $id ) {
+			wp_update_post( [ 'ID' => $id, 'post_content' => wp_slash( $this->blocks( $privacy['blocks'], $id ) ) ] );
+			$this->stamp( $id );
+			$this->say( 'Privacy: done' );
+		}
+		// Kept by hand or imported, it is the site's privacy page unless another one was chosen.
+		$page = $id ?: (int) ( get_page_by_path( 'privacy' )->ID ?? 0 );
+		$set  = (int) get_option( 'wp_page_for_privacy_policy' );
+		if ( $page && ( ! $set || 'publish' !== get_post_status( $set ) ) ) {
+			update_option( 'wp_page_for_privacy_policy', $page );
 		}
 	}
 

@@ -50,3 +50,7 @@ body:has(.years) .site-foot { padding-top: calc(80 * var(--u)); }
 @media (max-width: 899px) {
   .chart-body .site-foot { padding-top: 2rem; }
 }
+
+/* The privacy link: last, small and soft, under the credit. */
+.site-foot .foot-small { margin-top: 1.2em; font-size: 0.75em; color: var(--ink-soft); }
+.site-foot .foot-small a { font-weight: 400; }
