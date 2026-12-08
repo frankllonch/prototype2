@@ -82,7 +82,7 @@ export const SHEETS: Readonly<Record<string, Sheet>> = {
     body: `
       <p class="is-style-lead">Research and realization of the restored color scheme from Ricardo Bofill’s building, ‘La Muralla Roja’ (The Red Wall).</p>
       <p class="apart">Architect <b>RICARDO BOFILL</b><br>Year <b>1973</b><br>Location <b>CALPE, ALICANTE, SPAIN</b></p>
-      <p class="read-more"><a href="https://www.bofill.com/journal/to-work-with-certainty/"><em>Read full article</em></a></p>
+      <p class="read-more"><a href="https://www.archisearch.gr/architecture/the-eternal-summer-of-la-muralla-roja-ricardo-bofill-taller-de-arquitectura/"><em>Read full article</em></a></p>
       <p class="is-style-note"><span>Photos by <b>@GREGORICIVERA <span>AND</span> @GARATEHAUSMANN</b></span></p>`,
   },
 
