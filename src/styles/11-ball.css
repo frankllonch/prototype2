@@ -3,9 +3,9 @@
 /* The site's pointer: a ball that follows the mouse and shows as the negative of
    whatever is under it (client/ball.ts). */
 :root {
-  --ball-size: 46px;
+  --ball-size: 36.8px;
   /* the ball at rest */
-  --ball-hover-size: 67px;
+  --ball-hover-size: 53.6px;
   /* over anything clickable */
   --ball-press: 2;
   /* while the button is held, as a share of its size */

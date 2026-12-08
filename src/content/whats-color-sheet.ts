@@ -21,6 +21,10 @@ export interface SheetSlot {
   readonly say?: number;
   /** The edition's own title, across the full width. */
   readonly title?: boolean;
+  /** Where and when the show was, under or in place of the title, as HTML. */
+  readonly masthead?: string;
+  /** A credit line in the answers' size, under the statement before it, as HTML. */
+  readonly credit?: string;
   /** A reel of photographs across the full width, in the order it runs. */
   readonly strip?: readonly Plate[];
   /** Which of the three columns, 1 to 3. Full width when left off. */
@@ -57,6 +61,7 @@ export const REEL_II: readonly Plate[] = [
 
 export const SHEET_I: readonly SheetSlot[] = [
   { strip: REEL_I, lead: 0 },
+  { masthead: '<strong><em>\u2018What\u2019s color?\u2019 (I)</em></strong> Solo show December 2020 at <strong>Alzueta Gallery</strong> / Barcelona.', lead: 0.039 },
 
   // One block on the sheet, two paragraphs in the source: the second runs straight on from the
   // first, so it gets no air of its own.
@@ -93,7 +98,9 @@ export const SHEET_I: readonly SheetSlot[] = [
 export const SHEET_II: readonly SheetSlot[] = [
   { strip: REEL_II, lead: 0 },
   { title: true, lead: 0.039 },
+  { masthead: 'Solo show December 2021 at <strong>Espacio Pavilion</strong> / <strong>Plantea Estudio</strong> / Madrid.', lead: 0.008 },
   { say: 0, lead: 0.0696 },
+  { credit: 'Text commissioned by the architect Cristian Cirici on the occasion of my first color chart self edited in 2000.', lead: 0.015 },
 
   { who: 'Plantea Estudio', col: 2, lead: 0.0992 },
   { who: 'Stefano Colli', col: 3 },
@@ -162,9 +169,9 @@ export const REEL_III: readonly Plate[] = [
  * answers were transcribed from Claudia's document.
  */
 export const SAYS_III_SHEET: readonly string[] = [
-  'During the past months I have invited them to consider and answer the question: \u2018What does color mean to you?\u2019',
-  'First of all, to open up a dialogue, to grasp new ways of seeing colors, other perspectives, but also to better understand the world. I wanted to think of color in a broader context, outside of the artistic view, and to discover the notion of color as it is thought of by others.',
-  'Now, this whole journey has become a process of identifying and synthesizing knowledge, when possible, into color, with the wish to create and share a \u2018color glossary\u2019 where color meets perception. For what purpose?',
+  'I invited them to consider and answer the question: \u2018What does color mean to you?\u2019',
+  'First of all, to open up a dialogue, to grasp new ways of seeing colors, other perspectives, but also to better understand the world. I wanted to think of color in a broader context and to discover the notion of color as it is thought of by others.',
+  'This whole journey became a process of identifying and synthesizing knowledge, when possible, into color, with the wish to create and share a \u2018color glossary\u2019 where color meets perception. For what purpose?',
   'Because to me, color is a universal visual emotion, capable of reaching and inspiring every human being.',
 ];
 

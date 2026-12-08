@@ -313,6 +313,14 @@ function sheet(edition: Edition, table: readonly SheetSlot[]): Html {
           band = undefined;
           return strip(slot.strip, slot.lead);
         }
+        if (slot.masthead) {
+          band = undefined;
+          return html`<p class="wc-say wc-sheet-title wc-sheet-masthead" style="${air(slot.lead)}">${raw(slot.masthead)}</p>`;
+        }
+        if (slot.credit) {
+          band = undefined;
+          return html`<p class="wc-say wc-sheet-credit" style="${air(slot.lead)}">${raw(slot.credit)}</p>`;
+        }
         if (slot.say !== undefined) {
           band = undefined;
           return html`<p class="wc-say" style="${air(slot.lead)}">${raw(

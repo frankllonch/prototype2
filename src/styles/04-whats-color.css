@@ -747,6 +747,14 @@ html:has(body.has-film) {
 .wc-sheet-page .wc-sheet-title strong {
   font-weight: 600;
 }
+/* The credit under the opening quote: the answers' size, as written, not in capitals. */
+.wc-sheet-page .wc-say.wc-sheet-credit {
+  font-size: calc(var(--sheet) * 0.5);
+  font-weight: 400;
+  line-height: var(--sheet-answer-lead, 1);
+  text-transform: none;
+  text-align: left;
+}
 
 /* Each sheet opens with its reel, a breath under the roster — the air and the
    reel's height measured off her sheets, as a share of the sheet's width: */
@@ -1356,6 +1364,10 @@ a.wc-bar:focus-visible {
   }
   .wc-sheet-page .wc-strip + .wc-say { margin-top: var(--wc-ed-reel-after); }
   .wc-sheet-page .wc-say + .wc-say { margin-top: var(--wc-ed-say-para); }
+  .wc-sheet-page .wc-say.wc-sheet-credit {
+    font-size: var(--wc-ed-small);
+    line-height: var(--wc-ed-small-lead);
+  }
 
   /* ---- an entry */
   .wc-sheet-page .wc-slot { margin-top: var(--wc-ed-entry-gap); }
