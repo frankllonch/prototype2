@@ -62,7 +62,7 @@ function cv_colour_chart( array $chart ): string {
 		. '</div></div>'
 		// An anchor to a real section further down the document: with scripting the click opens the
 		// form over the page; without it the same href walks to it.
-		. '<a class="chart-order" href="#inquiries" data-inquiries-open> Order yours '
+		. '<a class="chart-order hrow" href="#inquiries" data-inquiries-open> Order yours '
 		. '<svg class="chart-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.4 9.6 9.4 2.6M4.3 2.6h5.1v5.1" fill="none" stroke="currentColor" stroke-width="1.2" /></svg> '
 		. '<svg class="chart-arrow-phone" viewBox="0 0 22.5 22" aria-hidden="true" focusable="false"><path d="M1.5 1.5H21V22M1.2 20.97 20.6 1.57" fill="none" stroke="currentColor" stroke-width="3" /></svg> '
 		. '</a>';
