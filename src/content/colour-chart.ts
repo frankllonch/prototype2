@@ -116,8 +116,24 @@ const divided = (() => {
   return { statement, sections };
 })();
 
+/** Claudia's own wording of the statement (Feedback 4, 8 Dec 2026), where it differs from the old page. */
+const REWORDED: readonly { readonly match: RegExp; readonly text: string }[] = [
+  {
+    match: /^because of my devotion\b/i,
+    text: 'Because of my devotion to color, on 1999, as a colorist specializing in interior design and architecture, I selected, gathered, and synthesized the colors I considered fundamental for these fields and made a color chart for their reference.',
+  },
+  {
+    match: /^few years ago\b/i,
+    text: 'Few years ago, I decided to update and share again that color chart. This time, as a color artist, because I believe everything is a result of my artistic and personal research.',
+  },
+];
+
+function reworded(para: string): string {
+  return REWORDED.find((r) => r.match.test(strip(para)))?.text ?? para;
+}
+
 /** The three opening paragraphs, set in the designer's lines. */
-export const statement: readonly string[] = divided.statement.map((p) => spelled(broken(p)));
+export const statement: readonly string[] = divided.statement.map((p) => spelled(broken(reworded(p))));
 
 /** Features, the technical notes, and About a colour chart. */
 export const sections: readonly ChartSection[] = divided.sections.map((s) => ({

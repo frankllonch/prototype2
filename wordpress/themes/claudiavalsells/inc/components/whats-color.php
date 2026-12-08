@@ -58,23 +58,26 @@ function cv_wc_note( string $text ): string {
 		fn( $p ) => preg_split( '/\s+/u', trim( $p ) ),
 		preg_split( '/\R\s*\R/u', trim( $text ) )
 	);
-	// Only the first run of capitals is highlighted; later ones stay plain capitals (Frank, 8 Dec).
+	// Only the second run of capitals, the question itself, is highlighted; the project's name
+	// that opens the note stays plain capitals (Frank, 8 Dec, reversing the first-run rule).
 	$capitals = fn( string $w ) => mb_strlen( $w ) > 1 && preg_match( '/[A-Z]/', $w ) && $w === mb_strtoupper( $w );
-	$first_p  = -1;
-	$from     = -1;
+	$runs     = [];
 	foreach ( $paragraphs as $i => $words ) {
 		foreach ( $words as $j => $w ) {
-			if ( $capitals( $w ) ) {
-				$first_p = $i;
-				$from    = $j;
-				break 2;
+			if ( ! $capitals( $w ) ) {
+				continue;
+			}
+			$last = count( $runs ) - 1;
+			if ( $last >= 0 && $runs[ $last ]['p'] === $i && $runs[ $last ]['to'] === $j - 1 ) {
+				$runs[ $last ]['to'] = $j;
+			} else {
+				$runs[] = [ 'p' => $i, 'from' => $j, 'to' => $j ];
 			}
 		}
 	}
-	$to = $from;
-	while ( $first_p >= 0 && $capitals( $paragraphs[ $first_p ][ $to + 1 ] ?? '' ) ) {
-		++$to;
-	}
+	$first_p = $runs[1]['p'] ?? -1;
+	$from    = $runs[1]['from'] ?? -1;
+	$to      = $runs[1]['to'] ?? -1;
 	$count  = count( $paragraphs );
 	$out    = '<section class="wc-note"><div class="wc-note-pin"><div class="wc-lead-block">';
 	foreach ( $paragraphs as $p => $list ) {

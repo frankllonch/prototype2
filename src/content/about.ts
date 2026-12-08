@@ -1,5 +1,5 @@
 import type { ProjectImage } from './types.ts';
-import { SHOWS, rowId } from './exhibitions-list.ts';
+import { SHOWS, kindOf, placeOf, rowId, type Show, type ShowGroup } from './exhibitions-list.ts';
 
 /**
  * About, as the designer's sheet sets it: the capitals lead, the studio
@@ -37,8 +37,8 @@ export interface AboutShow {
   readonly lines: readonly string[];
   /** Light weight: where. */
   readonly places?: readonly string[];
-  /** Its row in the Exhibitions list, where the two name it differently. */
-  readonly at?: string;
+  /** Its row in the Exhibitions list, which it links to. */
+  readonly row: string;
 }
 
 export interface AboutShows {
@@ -51,6 +51,7 @@ export interface AboutShows {
 export interface AboutCollection {
   readonly name: string;
   readonly place: string;
+  readonly row: string;
 }
 
 /**
@@ -86,7 +87,7 @@ export const ABOUT_BLOCKS: readonly AboutBlock[] = [
   {
     kind: 'lead',
     text:
-      'Claudia is an artist specialized in color. A multidisciplinary creator, she discovered painting through her own instinct for color. Her formation as a mural painter gave her a professional opportunity, and her passion in color her own artistic language.',
+      'I am an artist specialized in color. A multidisciplinary creator, I discovered painting through my own instinct for color. My formation as a mural painter gave me a professional opportunity, and my passion in color my own artistic language.',
   },
   // The reel, in order.
   { kind: 'figure', image: portrait(1, 'Colour charts pinned to the studio wall above jars of brushes and a broad, paint-spattered brush') },
@@ -110,129 +111,88 @@ export const ABOUT_BLOCKS: readonly AboutBlock[] = [
   {
     kind: 'text',
     text:
-      'Based on her reflections as an artist, her experience in color prediction and mural painting, brings to all her work, with color as a primary tool, an identifiable language.',
+      'Based on my reflections as an artist, my experience in color prediction and mural painting, brings to all my work, with color as a primary tool, my own language.',
   },
   {
     kind: 'text',
     text:
-      'She began her artistic career painting and soon realized that she had a natural ability with color. In her own words, ‘All I have done throughout my career has been to cultivate this natural gift. First as a mural painter, then designing color charts and prescribing color and finally as an artist’.',
+      'I began my artistic career painting and soon realized that I had a natural ability with color. ‘All I have done throughout my career has been to cultivate this natural gift. First as a mural painter, then designing color charts and prescribing color and finally as an artist’.',
   },
   {
     kind: 'text',
     text:
-      'The tireless search for the reason of color and its form has obsessed artists throughout history, from the very creation of pictorial expression. Claudia Valsells knows about this and she aims to portray this into her artwork.',
+      'The tireless search for the reason of color and its form has obsessed artists throughout history, from the very creation of pictorial expression. I aim to portray this into my artwork.',
   },
   {
     kind: 'text',
     text:
-      'In her beginnings as a colorist she worked on commissions, for architects, and on projects of different scales advising and prescribing color. Soon she founded her own Studio, under the name of ‘Arts&Claus’, in allegory to the ‘Arts&Craft’ movement where she always found a lot of inspiration. She specialized in mural painting, color applied to architecture, and interior design for 20 years on projects in Spain and abroad. Her role was to convey the value of color and its texture in the decoration of interior spaces working closely with professionals in the fields of art, design, and architecture. It was in this context, working close with architects and designers, that she found out the communication between professionals was based by the painting companies, relegated the work of the colorist to the background due to ignorance or fear clients to make a mistake or be branded as eccentric. It was then when Claudia Valsells created a specific chromatic selection, a COLOUR CHART, with more than 200 references, which have been used as color communication tools by Spain’s best architects.',
+      'In my beginnings as a colorist I worked on commissions, for architects, and on projects of different scales advising and prescribing color. Soon I founded my own Studio, under the name of ‘Arts&Claus’, in allegory to the ‘Arts&Craft’ movement where I always found a lot of inspiration. I specialized in mural painting, color applied to architecture, and interior design for 20 years on projects in Spain and abroad. My role was to convey the value of color and its texture in the decoration of interior spaces working closely with professionals in the fields of art, design, and architecture. It was in this context, working close with architects and designers, that I found out the communication between professionals was based by the painting companies, relegated the work of the colorist to the background due to ignorance or fear clients to make a mistake or be branded as eccentric. It was then when I created a specific chromatic selection, a COLOUR CHART, with more than 200 references, which have been used as color communication tools by Spain’s best architects.',
   },
   {
     kind: 'text',
     text:
-      'Her work has two very defined characteristics: on the one hand her chromatic instinct, a gift of colors and on the other her ability to select, group and interact colors creating a chromatic language of her own.',
+      'My work has two very defined characteristics: on the one hand my chromatic instinct, a gift of colors and on the other the ability to select, group and interact colors creating a chromatic language.',
   },
   // The last two paragraphs, and the gallery's name in capitals linking to its site.
   {
     kind: 'text',
-    text: 'Currently she combines her activity as an artist with colour prescription in the areas of design and architecture.',
+    text: 'Currently I combine my activity as an artist with colour prescription in the areas of design and architecture.',
   },
   {
     kind: 'text',
-    text: 'Her work is represented, in Spain and abroad, by the Barcelona gallery owner Miquel Alzueta.',
+    text: 'My work is represented, in Spain and abroad, by',
     link: { label: 'ALZUETA GALLERY', href: 'https://alzuetagallery.com' },
   },
 ];
 
 /**
- * The record, column by column, as the designer's sheet sets it — the same
- * entries, the same lines, the same breaks, the same weights.
+ * The record, read off the Exhibitions list (`SHOWS` in exhibitions-list.ts):
+ * the same names, places and dates, so a change made there shows here too.
+ * Each entry links to its row. Solo, group and art fairs as columns, in the
+ * list's own order; the private collections under them.
  */
-export const ABOUT_SHOWS: readonly AboutShows[] = [
-  {
-    heading: 'Solo exhibitions',
-    shows: [
-      { when: '2026 May - June', title: '‘Moll de l’os’ peintures 2026', at: 'moll-de-l-os', lines: ['Alzueta Gallery'] },
-      { when: '2025 April', title: '‘Mira’m no deixis de mirar-me’', at: 'mira-m-no-deixis-de-mirar-me', lines: ['Solo show with Alzueta Gallery'], places: ['at Palau de Casavells, Spain'] },
-      { when: '2024 July', title: 'Painting as a gift from color', at: 'painting-as-a-gift-of-color', lines: ['Solo show'], places: ['Gallery_br, Tetbury, UK'] },
-      { when: '2023 September', title: 'Transitions', at: 'transitions', lines: ['Solo show'], places: ['Alzueta Gallery Turó'] },
-      { when: '2021 December', title: 'Color Dialogues', at: 'color-dialogues', lines: ['Solo exhibition'], places: ['Alzueta Gallery Madrid'] },
-      { when: '2021 December', title: 'What’s color?', at: 'what-s-color-ii-for-architects-and-designers', lines: ['2n edition'], places: ['Espacio Pavillion, Madrid,'] },
-      { when: '2020 December', title: 'What’s color?', at: 'what-s-color-i', lines: ['Solo Exhibition'], places: ['Alzueta Gallery, Barcelona,'] },
-      { when: '2020 February', title: 'AOO & Claudia Valsells ‘Silla8’', at: 'silla-8-aoo-2019-2020', lines: ['Conceptual design show\nwith Marc Morro'], places: ['Alzueta Gallery, Barcelona'] },
-      { when: '2019 November', title: 'Almost Perfect', at: 'almost-perfect-2019', lines: ['Solo Exhibition'], places: ['Tokyo, Japan'] },
-      { when: '2019 October', title: 'Art Élysées-Art & Design', at: 'art-elysees-art-design-2019', lines: ['Solo Exhibition'] },
-      { when: '2018 November', title: 'T10 project', at: 't10', lines: [], places: ['Alzueta Gallery, Barcelona'] },
-      { when: '2018 November', title: 'solo exhibition', at: 'solo-exhibition-2018', lines: [], places: ['Palau de Casavells,', 'Girona, Spain'] },
-      { when: '2017 February', title: 'Color y forma', at: 'color-y-forma', lines: ['solo exhibition\nAlzueta Gallery'] },
-      { when: '2007 May', title: 'Solo Exhibition', at: 'solo-exhibition-2007', lines: [], places: ['Palau de Casavells,\nBaix Empordà'] },
-      { when: '2005 March', title: 'Expresions de mur.\nAbstract Informalism Paintings.', at: 'expresions-de-mur-abstract-in-formalism-paintings-2005', lines: ['Solo exhibition,'], places: ['Galeria Miquel Alzueta, Barcelona'] },
-      { when: '2000 April', title: 'El color no existe, existe la luz\nThe color doesn’t exist, just the light', at: 'el-color-no-existe', lines: [] },
-    ],
-  },
-  {
-    heading: 'Group exhibitions',
-    shows: [
-      { when: '2026 June - July', title: '‘Shift Towards Coincidence’,', at: 'shift-towards-coincidence', lines: ['Group exhibition'], places: ['Palau de Casavells'] },
-      { when: '2026 June - July', title: 'Abstract Paintings', at: 'abstract-paintings', lines: ['Group Exhibition'], places: ['Scroll Ny, New York'] },
-      { when: '2025 March', title: '‘Marco, límite y lugar’,', at: 'marco-limite-y-lugar', lines: ['Group Exhibition,\nwith Alzueta Gallery'], places: ['Madrid'] },
-      { when: '2024 January', title: 'What abstract art means to me?', at: 'what-abstract-art-means-to-me', lines: ['Group exhibition'], places: ['Alzueta Gallery, Séneca'] },
-      { when: '2023 November', title: 'La terre est bleu comme\nune orange', at: 'la-terre-est-bleu', lines: ['Group exhibition'], places: ['Alzueta Gallery Madrid.'] },
-      { when: '2016 December', title: 'Exposición colectiva', at: 'galeria-axel-pairon', lines: [], places: ['Galeria Axel Pairon'] },
-    ],
-  },
-  {
-    heading: 'Art fairs',
-    wide: true,
-    shows: [
-      { when: '2026', title: 'ART COLOGNE', lines: ['Alzueta Gallery'], places: ['Cologne, Germany'] },
-      { when: '2026', title: 'THE ARMORY SHOW', lines: ['Alzueta Gallery'], places: ['New York, USA'] },
-      { when: '2026', title: 'ZONA MACO', lines: ['Alzueta Gallery'], places: ['Mexico City, Mexico'] },
-      { when: '2025', title: 'ESTAMPA', lines: ['Alzueta Gallery'], places: ['Madrid, Spain'] },
-      { when: '2025', title: 'THE ARMORY SHOW', lines: ['Alzueta Gallery'], places: ['New York, USA'] },
-      { when: '2024', title: 'LUXEMBOURG ART WEEK', lines: ['Alzueta Gallery'], places: ['Luxembourg, Luxembourg'] },
-      { when: '2024', title: 'ZONAMACO', lines: ['Alzueta Gallery'], places: ['Mexico City, Mexico'] },
-      { when: '2023', title: 'ART ROTTERDAM', lines: ['Alzueta Gallery'], places: ['Rotterdam, The Netherlands'] },
-      { when: '2022', title: 'ART PARIS', lines: ['Alzueta Gallery'], places: ['Paris, France'] },
-      { when: '2021', title: 'ESTAMPA ART FAIR', lines: ['Alzueta Gallery'], places: ['Madrid, Spain'] },
-      { when: '2021', title: 'ART PARIS', lines: ['Alzueta Gallery'], places: ['Paris, France'] },
-      { when: '2021', title: 'ART MADRID', lines: ['Alzueta Gallery'], places: ['Madrid, Spain'] },
-      { when: '2019', title: 'ART ÉLYSÉES-ART & DESIGN', lines: ['Alzueta Gallery'], places: ['Paris, France'] },
-      { when: '2019', title: 'ART PARIS GRAND PALAIS', lines: ['Alzueta Gallery'], places: ['Paris, France'] },
-      { when: '2019', title: 'ALMONEDA', lines: ['Alzueta Gallery'], places: ['Madrid, Spain'] },
-      { when: '2019', title: 'ART MADRID', lines: ['Alzueta Gallery'], places: ['Madrid, Spain'] },
-      { when: '2018', title: 'THE AFFORDABLE ART FAIR HAMBURG', lines: ['Alzueta Gallery'], places: ['Hamburg, Germany'] },
-      { when: '2018', title: 'STOCKHOLM INDEPENDENT ART FAIR', lines: ['Alzueta Gallery'], places: ['Stockholm, Sweden'] },
-      { when: '2018', title: 'JUST LX', lines: ['Alzueta Gallery'], places: ['Lisbon, Portugal'] },
-      { when: '2018', title: 'ALMONEDA', lines: ['Alzueta Gallery'], places: ['Madrid, Spain'] },
-      { when: '2018', title: 'ART FAIR GRAND PALAIS', lines: ['Alzueta Gallery'], places: ['Paris, France'] },
-      { when: '2018', title: 'EURANTICA ART FAIR', lines: ['Alzueta Gallery'], places: ['Brussels, Belgium'] },
-      { when: '2018', title: 'ART MADRID', lines: ['Alzueta Gallery'], places: ['Madrid, Spain'] },
-      { when: '2017', title: 'ART PARIS', lines: ['Alzueta Gallery'], places: ['Paris, France'] },
-      { when: '2017', title: 'ART MADRID', lines: ['Alzueta Gallery'], places: ['Madrid, Spain'] },
-      { when: '2016', title: 'ANTICA NAMUR', lines: ['Alzueta Gallery'], places: ['Namur, Belgium'] },
-      { when: '2016', title: 'SCOPE BASEL', lines: ['Alzueta Gallery'], places: ['Basel, Switzerland'] },
-    ],
-  },
+const RECORD: readonly { readonly group: ShowGroup; readonly heading: string; readonly wide?: boolean }[] = [
+  { group: 'Solo shows', heading: 'Solo exhibitions' },
+  { group: 'Group shows', heading: 'Group exhibitions' },
+  { group: 'Art fairs', heading: 'Art fairs', wide: true },
 ];
 
-export const ABOUT_COLLECTIONS: readonly AboutCollection[] = [
-  { name: 'Fundació Vilacases', place: 'Barcelona, Spain' },
-  { name: 'Fundació Banc Sabadell', place: 'Barcelona, Spain' },
-  { name: 'Collection Hayot', place: 'France' },
-  { name: 'Martinez Collection', place: 'Mexico-US' },
-  { name: 'Niederberghaus Collection', place: 'Germany' },
-  { name: 'Collection Richard', place: 'France' },
-  { name: 'Smith Collection', place: 'Wyoming, USA' },
-];
+/** "May 27" → "May": the record names months, not days. */
+const month = (s: string | undefined): string => (s ?? '').replace(/\s*\d+\s*$/, '').trim();
 
-const ROWS: ReadonlySet<string> = new Set(SHOWS.map(rowId));
+/** A name as the list writes it, without the comma some rows end on. */
+const named = (title: string): string => title.replace(/[\s,]+$/, '');
 
-/** The row of the Exhibitions list a name of the record lives on, if it has one. */
-export function rowOf(title: string, when = '', at?: string): string | undefined {
-  const row = at ? `row-${at}` : rowId({ group: 'Art fairs', title, year: Number.parseInt(when, 10) || undefined });
-  if (at && !ROWS.has(row)) throw new Error(`About points at a row the Exhibitions list does not have: ${at}`);
-  return ROWS.has(row) ? row : undefined;
+/** One entry of the record, from its row of the list. */
+function entry(show: Show): AboutShow {
+  const year = show.yearEnd ? Math.min(show.year ?? show.yearEnd, show.yearEnd) : show.year;
+  const from = month(show.from);
+  const to = month(show.to);
+  const when = [year ?? '', from ? `${from}${to ? ` - ${to}` : ''}` : ''].filter(Boolean).join(' ');
+  const lines: string[] = [];
+  let place: string | undefined;
+  if (show.group === 'Art fairs') {
+    // "Alzueta Gallery, Cologne, Germany": who took her, then where.
+    const [who, ...where] = (show.venue ?? '').split(',').map((s) => s.trim());
+    if (who) lines.push(who);
+    place = where.join(', ') || undefined;
+  } else {
+    // "Solo show, at Alzueta Gallery, Barcelona": what kind, then where.
+    const kind = kindOf(show.venue);
+    if (kind) lines.push(kind.kind.replace(/,$/, ''));
+    place = placeOf(show.venue)?.replace(/,$/, '');
+  }
+  return { when, title: named(show.title), lines, places: place ? [place] : [], row: rowId(show) };
 }
+
+export const ABOUT_SHOWS: readonly AboutShows[] = RECORD.map(({ group, heading, wide }) => ({
+  heading,
+  shows: SHOWS.filter((s) => s.group === group).map(entry),
+  ...(wide ? { wide } : {}),
+}));
+
+export const ABOUT_COLLECTIONS: readonly AboutCollection[] = SHOWS.filter((s) => s.group === 'Private collections').map(
+  (s) => ({ name: named(s.title), place: s.venue ?? '', row: rowId(s) }),
+);
 
 export const ABOUT_COPYRIGHT = '© All Rights Reserved';

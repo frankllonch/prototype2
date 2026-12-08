@@ -3,7 +3,7 @@ import { scrollCue, stepChevron } from './scroll-cue.ts';
 import { responsiveImage } from './image.ts';
 import type { ProjectImage } from '../content/types.ts';
 import { withBase } from '../content/paths.ts';
-import { ABOUT_BLOCKS, ABOUT_CARD, ABOUT_COLLECTIONS, ABOUT_COPYRIGHT, ABOUT_SHOWS, rowOf, type AboutShow, type AboutShows } from '../content/about.ts';
+import { ABOUT_BLOCKS, ABOUT_CARD, ABOUT_COLLECTIONS, ABOUT_COPYRIGHT, ABOUT_SHOWS, type AboutShow, type AboutShows } from '../content/about.ts';
 import { hueVars } from '../content/palette.ts';
 
 interface LayoutProps {
@@ -91,6 +91,7 @@ function aboutOverlay(): Html {
       <div class="about-text">
         <div class="about-opening" data-about-opening>
           <div class="about-stage" data-about-stage>
+            <p class="about-who">${ABOUT_CARD.name} (${ABOUT_CARD.year}) ${ABOUT_CARD.city}, Spain</p>
             ${lead ? html`<p class="about-lead">${lead.text}</p>` : ''}
             ${images.length ? aboutReel(images) : ''}
           </div>
@@ -113,7 +114,7 @@ function aboutOverlay(): Html {
               ABOUT_COLLECTIONS.map(
                 (c) => html`<li class="about-collection">
                   ${located(html`<span class="about-collection-name">${c.name}</span>
-                  <span class="about-collection-place">${c.place}</span>`, rowOf(c.name))}
+                  <span class="about-collection-place">${c.place}</span>`, c.row)}
                 </li>`,
               ),
             )}
@@ -215,7 +216,7 @@ function aboutShow(show: AboutShow): Html {
     <span class="about-show-title">${broken(show.title)}</span>
     ${join(show.lines.map((line) => html`<span class="about-show-line">${broken(line)}</span>`))}
     ${join((show.places ?? []).map((place) => html`<span class="about-show-place">${broken(place)}</span>`))}`;
-  return html`<li class="about-show">${located(inner, rowOf(show.title, show.when, show.at))}</li>`;
+  return html`<li class="about-show">${located(inner, show.row)}</li>`;
 }
 
 /** An entry of the record, as a link to its row in the Exhibitions list (`client/locate.ts`). */

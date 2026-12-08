@@ -477,8 +477,30 @@ function cv_about(): array {
 		if ( $e['from'] ) {
 			$when .= ' ' . $month( $e['from'] ) . ( $e['to'] ? ' - ' . $month( $e['to'] ) : '' );
 		}
-		$lines = array_values( array_filter( array_map( 'trim', explode( ',', $e['venue'] ) ) ) );
-		$columns[ $e['kindKey'] ]['shows'][] = [ 'when' => $when, 'title' => $e['title'], 'lines' => array_slice( $lines, 0, 3 ), 'row' => $e['row'] ];
+		// What kind of show (or, at a fair, who took her) in the regular weight, then where in
+		// the light one: `entry` in src/content/about.ts, so both read the list the same way.
+		$lines = [];
+		if ( 'fair' === $e['kindKey'] ) {
+			$bits  = array_map( 'trim', explode( ',', $e['venue'] ) );
+			$who   = array_shift( $bits );
+			$place = implode( ', ', $bits );
+			if ( '' !== (string) $who ) {
+				$lines[] = $who;
+			}
+		} else {
+			$kind = cv_show_kind( $e['venue'] );
+			if ( $kind ) {
+				$lines[] = rtrim( $kind['kind'], ',' );
+			}
+			$place = rtrim( cv_show_place( $e['venue'] ), ',' );
+		}
+		$columns[ $e['kindKey'] ]['shows'][] = [
+			'when'   => $when,
+			'title'  => (string) preg_replace( '/[\s,]+$/u', '', html_entity_decode( $e['title'], ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ),
+			'lines'  => $lines,
+			'places' => '' !== $place ? [ $place ] : [],
+			'row'    => $e['row'],
+		];
 	}
 
 	return $about = [

@@ -79,6 +79,8 @@ function cv_about_overlay( bool $open = false ): string {
 		. '<div class="about-sheet">'
 		. '<div class="about-text">'
 		. '<div class="about-opening" data-about-opening><div class="about-stage" data-about-stage>'
+		// Who she is, when and where she was born, over the lead (Claudia, Feedback 4).
+		. '<p class="about-who">' . esc_html( $a['card']['name'] . ' (' . $a['card']['year'] . ') ' . $a['card']['city'] . ', Spain' ) . '</p>'
 		. $a['lead'];
 	if ( $a['images'] ) {
 		$out .= '<div class="about-reel" data-about-reel><div class="about-reel-track" data-about-track>';
@@ -223,6 +225,9 @@ function cv_about_show_list( array $shows ): string {
 			. '<span class="about-show-title">' . esc_html( $show['title'] ) . "</span>\n";
 		foreach ( $show['lines'] as $line ) {
 			$inner .= '<span class="about-show-line">' . esc_html( $line ) . "</span>\n";
+		}
+		foreach ( $show['places'] ?? [] as $place ) {
+			$inner .= '<span class="about-show-place">' . esc_html( $place ) . "</span>\n";
 		}
 		$out .= '<li class="about-show">' . cv_located( $inner, (string) ( $show['row'] ?? '' ) ) . '</li>';
 	}

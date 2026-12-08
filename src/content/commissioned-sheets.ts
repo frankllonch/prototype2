@@ -87,8 +87,8 @@ export const SHEETS: Readonly<Record<string, Sheet>> = {
   },
 
   'silla-8-aoo-2019-2020': {
-    title: 'Siete Sillas 8',
-    lines: ['an AOO EXERCISE IN “COLORING”', 'WITH CLAUDIA VALSELLS'],
+    title: 'Siete Sillas 8 with Marc Morro',
+    lines: ['EXERCISE IN ‘COLORING’', 'WITH CLAUDIA VALSELLS'],
     when: '2020',
     body: `
       <p class="is-style-lead">A project with AOO where I created and designed the different colour combinations for ‘8 Chair’.</p>
@@ -124,7 +124,7 @@ export const SHEETS: Readonly<Record<string, Sheet>> = {
 
   'trainings_silences': {
     title: 'Silences Trainings',
-    lines: ['AT DADA BARCELONA PROJECT AT MAMT'],
+    lines: ['A ‘DADA BARCELONA’ PROJECT AT MAMT'],
     when: '2021',
     body: `
       <p class="is-style-lead">Workshops for adults structured along these four axis.<br>Movement / Sonority / Presence<br>Otherness</p>
@@ -182,7 +182,7 @@ export const SHEETS: Readonly<Record<string, Sheet>> = {
     when: 'since 2017 to 2026',
     body: `
       <p class="is-style-lead">There have been 7 designs for 9 consecutive years collaborating in the campaign for women’s cancer research.</p>
-      <p>I was invited to participate in this project by the Top model and friend Judit Mascó who, together with other personalities, allows the campaign to reach more audiences. Sale and distribution in Natura stores throughout Spain or online at <em>@naturaselection.</em></p>
+      <p>I was invited to participate in this project by the Top model and friend Judit Mascó who, together with other personalities, allows the campaign to reach more audiences. Sale and distribution in Natura stores throughout Spain or online at <a href="https://www.instagram.com/naturaselection/"><em>@naturaselection</em></a>.</p>
       <p class="is-style-cta"><a href="https://naturaselection.com/collections/productos-solidarios/products/panuelo-contra-el-cancer">Click here to buy solidary fulard.</a></p>`,
   },
 };
