@@ -196,11 +196,12 @@ export function inquiries(desk: InquiryDesk = 'chart'): Html {
         Out of sight, out of the tab order, and out of the accessibility tree:
         three separate statements that no person is meant to reach this. Not
         a hidden input, which is the one kind of field a form robot knows to
-        leave alone.
+        leave alone. Not named for anything a browser fills in by itself
+        (a website, a company): autofill would trip it for a real person.
       -->
       <div class="inq-trap" aria-hidden="true">
-        <label for="inq-website">Website</label>
-        <input id="inq-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        <label for="inq-leave-blank">Leave this empty</label>
+        <input id="inq-leave-blank" name="leave_blank" type="text" tabindex="-1" autocomplete="off" />
       </div>
       <input type="hidden" name="started" value="" data-inquiries-started />
       <input type="hidden" name="desk" value="${desk}" />

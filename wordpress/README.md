@@ -181,12 +181,29 @@ cd wordpress && npx wp-env run cli wp option update cv_inquiry_to orders@example
 curl -s -X POST http://localhost:8888/wp-json/cv/v1/inquiries \
   --data-urlencode name=Ana --data-urlencode email=ana@example.test \
   --data-urlencode 'message=One colour chart, please.' \
-  --data-urlencode started=$(node -e 'console.log(Date.now()-15000)')
+  --data-urlencode elapsed=15000
 docker exec wp-env-wordpress-b532b15e-wordpress-1 cat /var/www/html/wp-content/cv-mail.log.php
 ```
 
 Once a privacy notice is published (Settings → Privacy), a line under the form
 links to it.
+
+The time the form was open is counted in the visitor's browser and sent as
+`elapsed`: their clock is never set against the server's, so a clock that runs
+fast drops nothing. The honeypot field is `leave_blank`, a name no browser
+fills in by itself. Both traps answer "sent" without sending, so neither may
+ever catch a person.
+
+## What is closed
+
+`includes/hardening.php`: XML-RPC is off; the list of users is not given to
+anyone signed out (REST, `?author=1`, authors' pages, the sitemap); addresses
+the site does not have — a month, a category, a tag, a search, a blog post —
+answer 404 instead of a copy of Artwork; and every answer carries
+`X-Content-Type-Options`, `X-Frame-Options` and `Referrer-Policy`. The pages
+and files the server hands out by itself get the same three from the Fast pages
+rules, so after an update that changes them Tools → Site check asks for "Turn
+on fast pages" to be pressed once more.
 
 ## Which site is this
 

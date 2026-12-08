@@ -195,9 +195,11 @@ export function initInquiries(): void {
       email: value('email'),
       subject: value('subject'),
       message: value('message'),
-      website: value('website'),
+      leave_blank: value('leave_blank'),
       desk: value('desk'),
       started: Number(started.value) || 0,
+      // How long the form was open, counted here: the handler does not set this clock against its own.
+      elapsed: Date.now() - (Number(started.value) || Date.now()),
       token: '',
     };
 
