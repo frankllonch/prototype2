@@ -80,7 +80,13 @@ function cvc_security_headers(): array {
 	];
 }
 
+// Not while Fast pages is on: its rules already put them on every answer the server gives, the
+// pages built here included, and on a host that runs PHP as a separate process the server adds
+// its own beside these instead of replacing them, so each would be sent twice.
 add_action( 'send_headers', function () {
+	if ( cvc_speed_on() ) {
+		return;
+	}
 	foreach ( cvc_security_headers() as $name => $value ) {
 		header( "$name: $value", true );
 	}
