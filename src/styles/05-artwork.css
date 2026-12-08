@@ -276,6 +276,19 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
   }
 }
 
+/* A PHONE ON ITS SIDE: the screen is shorter than the one-screen sheet's own words and margins,
+   which left the painting no height at all. The painting takes what is under Close and the words
+   follow it down the page. */
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 560px) {
+  .detail {
+    --plate-max: calc(100dvh - var(--work-top) - var(--work-plate));
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    justify-content: flex-start;
+  }
+}
+
 /* ------------------------------------------- the gallery, on a phone */
 
 /* THE GALLERY ON A PHONE — the numbers to change are all here. */
