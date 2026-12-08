@@ -6,9 +6,9 @@ const GROUPS: ReadonlyArray<{ name: string; slugs: readonly string[] }> = [
   {
     name: 'Commissioned',
     slugs: [
+      'santa-cole-color-palette-2023',   // first: still running (Frank, 8 Dec)
       'terra-rossa-milan-design-week-2024',
       'color-chart-el-taller-de-arquitectura-rbta',
-      'santa-cole-color-palette-2023',
       'artist-residence-2022',
       'tones-collection-2022',
       'dada-workshops-2017-2',          // Color Atlas for Muralla Roja — the slug is the source's
