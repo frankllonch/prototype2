@@ -174,10 +174,15 @@ function cv_single_quotes( string $page ): string {
 	return implode( '', array_column( $tokens, 'value' ) );
 }
 
-/* Every page a visitor is served goes through it; the admin, the feeds and the REST API do not. */
+/*
+ * Every page a visitor is served goes through it; the admin, the feeds and the REST API do not.
+ * Nor does the sitemap, which is XML: the marks around its declaration's values are not
+ * quotations, and curled, no search engine can read the file.
+ */
 add_action( 'template_redirect', function () {
-	if ( is_feed() || is_robots() || is_favicon() || is_embed() ) {
+	if ( is_feed() || is_robots() || is_favicon() || is_embed()
+		|| '' !== (string) get_query_var( 'sitemap' ) || '' !== (string) get_query_var( 'sitemap-stylesheet' ) ) {
 		return;
 	}
-	ob_start( 'cv_single_quotes' );
+	ob_start( fn( string $page ): string => str_starts_with( ltrim( $page ), '<?xml' ) ? $page : cv_single_quotes( $page ) );
 }, 0 );

@@ -41,6 +41,10 @@ function cvc_speed_base(): string {
 function cvc_speed_rules( string $files, string $url ): string {
 	$year  = 'public, max-age=31536000';
 	$month = 'public, max-age=2592000';
+	$safe = [];
+	foreach ( cvc_security_headers() as $name => $value ) {
+		$safe[] = 'Header set ' . $name . ' "' . $value . '"';
+	}
 	return implode( "\n", [
 		'# BEGIN ' . CVC_SPEED_MARK,
 		'<IfModule mod_rewrite.c>',
@@ -55,6 +59,9 @@ function cvc_speed_rules( string $files, string $url ): string {
 		'RewriteRule ^(' . CVC_SPEED_PATH . ')$ ' . $url . '/$1index.html [L]',
 		'</IfModule>',
 		'<IfModule mod_headers.c>',
+		// The same lines WordPress sends with the pages it builds (includes/hardening.php), for
+		// the pages and files the server hands out by itself.
+		...$safe,
 		'Header set Cache-Control "' . $year . ', immutable" env=CV_STAMPED',
 		'<FilesMatch "\.(?:woff2?|ttf|otf)$">',
 		'Header set Cache-Control "' . $year . '"',

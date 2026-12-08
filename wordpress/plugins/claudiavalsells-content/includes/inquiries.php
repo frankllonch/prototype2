@@ -95,13 +95,23 @@ function cvc_inquiry( WP_REST_Request $request ) {
 	}
 
 	// The two silent traps: a field no person can see, and a form submitted in less time than a
-	// message takes to type, or left open past any reason.
-	if ( '' !== trim( $p( 'website' ) ) ) {
+	// message takes to type, or left open past any reason. The field is `leave_blank`; `website`
+	// was its name before, which a browser's autofill could fill in for a real person.
+	if ( '' !== trim( $p( 'website' ) ) || '' !== trim( $p( 'leave_blank' ) ) ) {
 		return new WP_REST_Response( [ 'ok' => true ], 200 );
 	}
-	$started = (float) $p( 'started' );
-	$age     = ( microtime( true ) * 1000 ) - $started;
-	if ( $started <= 0 || $age < 3000 || $age > 12 * HOUR_IN_SECONDS * 1000 ) {
+	// How long the form was open, as the visitor's browser counted it. Not the time on their clock
+	// set against the time on this server's: a clock a minute fast would make a message typed in
+	// that minute look sent before it was started, and it would be dropped without a word. A page
+	// still running an older script sends only `started`, read as before.
+	$elapsed = $request->get_param( 'elapsed' );
+	if ( is_numeric( $elapsed ) ) {
+		$age = (float) $elapsed;
+	} else {
+		$started = (float) $p( 'started' );
+		$age     = $started > 0 ? ( microtime( true ) * 1000 ) - $started : -1;
+	}
+	if ( $age < 3000 || $age > 12 * HOUR_IN_SECONDS * 1000 ) {
 		return new WP_REST_Response( [ 'ok' => true ], 200 );
 	}
 

@@ -207,8 +207,12 @@ export default {
     const str = (key: string): string => (typeof body[key] === 'string' ? (body[key] as string) : '');
 
     /* The two cheap ones, first and silently. */
-    if (str('website').trim() !== '') return json(200, { ok: true }, origin);
-    const elapsed = Date.now() - (Number(body.started) || 0);
+    if (str('website').trim() !== '' || str('leave_blank').trim() !== '') return json(200, { ok: true }, origin);
+    // As the visitor's browser counted it, so a clock that is fast or slow drops nothing; an older
+    // page sends only when it started.
+    const elapsed = typeof body.elapsed === 'number' && Number.isFinite(body.elapsed)
+      ? body.elapsed
+      : Date.now() - (Number(body.started) || 0);
     if (!(elapsed > TYPING.atLeast && elapsed < TYPING.atMost)) {
       return json(200, { ok: true }, origin);
     }

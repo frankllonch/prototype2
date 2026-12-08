@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Claudia Valsells — Content
  * Description: The content types, fields, redirects and order desk of claudiavalsells.com. The theme draws; this says what there is to draw.
- * Version: 0.2.7
+ * Version: 0.2.8
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Author: Frank Llonch
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CVC_VERSION', '0.2.7' );
+define( 'CVC_VERSION', '0.2.8' );
 define( 'CVC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CVC_URL', plugin_dir_url( __FILE__ ) );
 
@@ -29,6 +29,7 @@ require_once CVC_DIR . 'includes/redirects.php';
 require_once CVC_DIR . 'includes/inquiries.php';
 require_once CVC_DIR . 'includes/colours.php';
 require_once CVC_DIR . 'includes/environment.php';
+require_once CVC_DIR . 'includes/hardening.php';
 require_once CVC_DIR . 'includes/speed.php';
 require_once CVC_DIR . 'includes/importer.php';
 require_once CVC_DIR . 'includes/import-admin.php';

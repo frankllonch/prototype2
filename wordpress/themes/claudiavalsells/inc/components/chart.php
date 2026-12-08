@@ -105,7 +105,7 @@ function cv_inquiries( string $desk = 'chart' ): string {
 		. $field( 'email', 'Your email:', '<input class="inq-input" id="inq-email" name="email" type="email" required maxlength="160" autocomplete="email" spellcheck="false" enterkeyhint="next" />' )
 		. $field( 'subject', 'Subject:', '<input class="inq-input" id="inq-subject" name="subject" type="text" maxlength="160" enterkeyhint="next" />' )
 		. $field( 'message', 'Your message:', '<textarea class="inq-input inq-area" id="inq-message" name="message" required maxlength="4000" rows="1"></textarea>' )
-		. '<div class="inq-trap" aria-hidden="true"><label for="inq-website">Website</label><input id="inq-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>'
+		. '<div class="inq-trap" aria-hidden="true"><label for="inq-leave-blank">Leave this empty</label><input id="inq-leave-blank" name="leave_blank" type="text" tabindex="-1" autocomplete="off" /></div>'
 		. '<input type="hidden" name="started" value="" data-inquiries-started />'
 		. '<input type="hidden" name="desk" value="' . esc_attr( $desk ) . '" />'
 		. '<div class="inq-check" data-inquiries-check></div>'
