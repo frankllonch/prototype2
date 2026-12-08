@@ -70,7 +70,7 @@ const WHEN: Readonly<Record<string, string>> = {
   'trainings_silences': '2021',
   'dada-workshops-2018': '2018',
   'dada-workshops-2017': '2017',
-  'kamanar-10-chairs-10-artists-2022': '2024',
+  'kamanar-10-chairs-10-artists-2022': '2022',
   'solidary-fulard': '2017 - 2026',
 };
 
