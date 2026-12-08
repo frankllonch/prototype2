@@ -13,6 +13,29 @@ add_action( 'rest_api_init', function () {
 	] );
 } );
 
+/**
+ * Mail leaves from info@ at the site's own domain, as the old site's forms did, instead of
+ * WordPress's wordpress@. Only WordPress's default is replaced, so a sender set by a mail plugin
+ * (WP Mail SMTP) still wins.
+ */
+function cvc_mail_domain(): string {
+	$host = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	return preg_replace( '/^www\./', '', $host ) ?? $host;
+}
+
+add_filter( 'wp_mail_from', function ( $from ) {
+	$from = (string) $from;
+	if ( '' !== $from && ! str_starts_with( strtolower( $from ), 'wordpress@' ) ) {
+		return $from;
+	}
+	$domain = cvc_mail_domain();
+	return str_contains( $domain, '.' ) ? 'info@' . $domain : $from;
+} );
+
+add_filter( 'wp_mail_from_name', function ( $name ) {
+	return ( '' === (string) $name || 'WordPress' === $name ) ? get_bloginfo( 'name' ) : $name;
+} );
+
 /** Where the form posts. The theme prints it as the form's action. */
 function cvc_inquiries_endpoint(): string {
 	return rest_url( 'cv/v1/inquiries' );
