@@ -58,18 +58,35 @@ function cv_wc_note( string $text ): string {
 		fn( $p ) => preg_split( '/\s+/u', trim( $p ) ),
 		preg_split( '/\R\s*\R/u', trim( $text ) )
 	);
-	$marked = fn( string $w ) => mb_strlen( $w ) > 1 && preg_match( '/[A-Z]/', $w ) && $w === mb_strtoupper( $w );
+	// Only the first run of capitals is highlighted; later ones stay plain capitals (Frank, 8 Dec).
+	$capitals = fn( string $w ) => mb_strlen( $w ) > 1 && preg_match( '/[A-Z]/', $w ) && $w === mb_strtoupper( $w );
+	$first_p  = -1;
+	$from     = -1;
+	foreach ( $paragraphs as $i => $words ) {
+		foreach ( $words as $j => $w ) {
+			if ( $capitals( $w ) ) {
+				$first_p = $i;
+				$from    = $j;
+				break 2;
+			}
+		}
+	}
+	$to = $from;
+	while ( $first_p >= 0 && $capitals( $paragraphs[ $first_p ][ $to + 1 ] ?? '' ) ) {
+		++$to;
+	}
 	$count  = count( $paragraphs );
 	$out    = '<section class="wc-note"><div class="wc-note-pin"><div class="wc-lead-block">';
 	foreach ( $paragraphs as $p => $list ) {
 		$out .= '<p class="wc-lead' . ( $p > 0 && $p === $count - 1 ? ' wc-lead-call' : '' ) . '">';
-		$len  = count( $list );
+		$len    = count( $list );
+		$at     = fn( int $k ) => $p === $first_p && $k >= $from && $k <= $to;
 		foreach ( $list as $k => $word ) {
 			$is_end = $k === $len - 1;
-			$joined = $marked( $word ) && ! $is_end && $marked( $list[ $k + 1 ] );
-			if ( $marked( $word ) && preg_match( '/^(.*?)([.,:;]*)$/u', $word, $parts ) ) {
+			$joined = $at( $k ) && ! $is_end && $at( $k + 1 );
+			if ( $at( $k ) && preg_match( '/^(.*?)([.,:;]*)$/u', $word, $parts ) ) {
 				$class = 'wc-ask'
-					. ( $k > 0 && $marked( $list[ $k - 1 ] ) ? '' : ' wc-ask-start' )
+					. ( $k > 0 && $at( $k - 1 ) ? '' : ' wc-ask-start' )
 					. ( $joined ? '' : ' wc-ask-end' );
 				$inner = '<mark class="' . $class . '">' . esc_html( $parts[1] ) . ( $joined ? "\u{00A0}" : '' ) . '</mark>' . esc_html( $parts[2] );
 			} else {
@@ -290,6 +307,16 @@ function cv_wc_sheet( array $edition, array $table ): string {
 			$band  = null;
 			$strip = true;
 			$out  .= cv_wc_strip( $slot['strip'], $lead );
+			continue;
+		}
+		if ( ! empty( $slot['masthead'] ) ) {
+			$band = null;
+			$out .= '<p class="wc-say wc-sheet-title wc-sheet-masthead" style="' . cv_wc_air( $lead ) . '">' . wp_kses_post( $slot['masthead'] ) . '</p>';
+			continue;
+		}
+		if ( ! empty( $slot['credit'] ) ) {
+			$band = null;
+			$out .= '<p class="wc-say wc-sheet-credit" style="' . cv_wc_air( $lead ) . '">' . wp_kses_post( $slot['credit'] ) . '</p>';
 			continue;
 		}
 		if ( isset( $slot['say'] ) ) {
