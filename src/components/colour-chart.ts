@@ -64,7 +64,7 @@ export function colourChart(): Html {
       it the same href simply walks to the form, which is standing open at the
       foot of the page.
     -->
-    <a class="chart-order" href="#inquiries" data-inquiries-open>
+    <a class="chart-order hrow" href="#inquiries" data-inquiries-open>
       Order yours
       <!--
         The arrow is drawn rather than typed, about its own centre, because it
