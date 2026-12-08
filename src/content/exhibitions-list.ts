@@ -28,7 +28,7 @@ export const SHOWS: readonly Show[] = [
   { group: 'Solo shows', title: 'What’s color (III)', venue: 'Solo show, Terranova Bookstore, Barcelona', from: 'April', year: 2024, slug: 'whats-color-iii' },
   { group: 'Solo shows', title: 'Transitions', venue: 'Solo show, Alzueta Gallery, Barcelona', from: 'September', year: 2023, slug: 'transitions' },
   { group: 'Solo shows', title: 'Color dialogues', venue: 'Solo show, Alzueta Gallery, Madrid', from: 'December', to: 'January', year: 2021, slug: 'color-dialogues' },
-  { group: 'Solo shows', title: 'What’s color (II)', venue: 'Solo show, Espacio Pavilon, Madrid', from: 'December', year: 2021, slug: 'what-s-color-ii-for-architects-and-designers' },
+  { group: 'Solo shows', title: 'What’s color (II)', venue: 'Solo show, Espacio Pavilion, Madrid', from: 'December', year: 2021, slug: 'what-s-color-ii-for-architects-and-designers' },
   { group: 'Solo shows', title: 'What’s color (I)', venue: 'Solo show, Alzueta Gallery, Barcelona', from: 'December', year: 2020, slug: 'what-s-color-i' },
   { group: 'Solo shows', title: 'T10', venue: 'Solo show, at Alzueta Gallery, Barcelona', from: 'November', year: 2020, slug: 't10' },
   { group: 'Solo shows', title: 'Aoo&Claudia Valsells ‘Silla8’ show', venue: 'Solo show, Alzueta Gallery, Barcelona', from: 'February', year: 2020, commission: 'silla-8-aoo-2019-2020' },
