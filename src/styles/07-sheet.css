@@ -69,6 +69,9 @@
   text-transform: uppercase;
   line-height: 1;
 }
+/* Solidary Fulard reads as one name, 'Solidary Fulard Design for Vall d’Hebron Campus':
+   no gap between the name and its line (Claudia, Feedback 4), on every width. */
+#commissioned-solidary-fulard .sheet-lines { margin-top: 0; }
 .sheet-when {
   margin-top: calc(var(--f) * 1);
   /* Regular italic, 40 on 40: DATA on both typography sheets. */

@@ -54,7 +54,9 @@ export function initAbout(): void {
   if (!sheet || !opening || !stage || !leadEl) return;
   const cue = document.querySelector<HTMLElement>('[data-about-cue]');
 
-  const lead = splitWords(leadEl);
+  // The line naming her (born, city) writes itself first, as part of the lead.
+  const whoEl = about.querySelector<HTMLElement>('.about-who');
+  const lead = [...(whoEl ? splitWords(whoEl) : []), ...splitWords(leadEl)];
   const body = [...about.querySelectorAll<HTMLElement>('.about-text > p:not(.about-lead)')].flatMap(splitWords);
   const pops = [
     ...about.querySelectorAll<HTMLElement>(

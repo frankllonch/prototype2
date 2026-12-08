@@ -113,13 +113,20 @@ function note(text: string): Html {
     .trim()
     .split(/\n\s*\n/)
     .map((p) => p.trim().split(/\s+/));
-  // Only the first run of capitals is highlighted; later ones stay plain capitals (Frank, 8 Dec).
+  // Only the second run of capitals, the question itself, is highlighted; the project's name
+  // that opens the note stays plain capitals (Frank, 8 Dec, reversing the first-run rule).
   const capitals = (w: string) => w.length > 1 && /[A-Z]/.test(w) && w === w.toUpperCase();
-  const firstP = paragraphs.findIndex((ws) => ws.some(capitals));
-  const from = firstP < 0 ? -1 : (paragraphs[firstP] ?? []).findIndex(capitals);
-  let to = from;
-  while (firstP >= 0 && capitals(paragraphs[firstP]?.[to + 1] ?? '')) to += 1;
-  const marked = (p: number, k: number) => p === firstP && k >= from && k <= to;
+  const runs: { p: number; from: number; to: number }[] = [];
+  paragraphs.forEach((ws, p) =>
+    ws.forEach((w, k) => {
+      if (!capitals(w)) return;
+      const run = runs[runs.length - 1];
+      if (run && run.p === p && run.to === k - 1) run.to = k;
+      else runs.push({ p, from: k, to: k });
+    }),
+  );
+  const asked = runs[1];
+  const marked = (p: number, k: number) => !!asked && p === asked.p && k >= asked.from && k <= asked.to;
   const word = (w: string, p: number, k: number, last: boolean): Html => {
     if (!marked(p, k)) return html`${w}`;
     const joined = !last && marked(p, k + 1);
