@@ -80,11 +80,9 @@ export const SHEETS: Readonly<Record<string, Sheet>> = {
     lines: ['FOR LA MURALLA ROJA'],
     when: '2016 - 2020',
     body: `
-      <p>Architect <b>RICARDO BOFILL</b><br>Year <b>1973</b><br>Location <b>CALPE, ALICANTE, SPAIN</b></p>
-      <p class="is-style-lead apart">Research and realization of the restored color scheme from Ricardo Bofill’s building, ‘La Muralla Roja’.</p>
-      <p class="apart">Within the context of La Manzanera, La Muralla Roja (The Red Wall) asks to be considered as a case apart. It embodies a clear reference to the popular architecture of the Arab Mediterranean, in particular to the adobe towers of North Africa. The Red Wall is like a fortress which marks a vertical silhouette following the contour lines of the rocky cliff.</p>
-      <p>With this building, RBTA wanted to break the post-Renaissance division between public and private spaces reinterpreting the Mediterranean tradition of the Kasbah. The labyrinth of this recreated Kasbah corresponds to a precise geometric plan based on the typology of…</p>
-      <p class="read-more"><a href="https://ricardobofill.com/projects/la-muralla-roja/"><em>Read full article</em></a></p>
+      <p class="is-style-lead">Research and realization of the restored color scheme from Ricardo Bofill’s building, ‘La Muralla Roja’ (The Red Wall).</p>
+      <p class="apart">Architect <b>RICARDO BOFILL</b><br>Year <b>1973</b><br>Location <b>CALPE, ALICANTE, SPAIN</b></p>
+      <p class="read-more"><a href="https://www.bofill.com/journal/to-work-with-certainty/"><em>Read full article</em></a></p>
       <p class="is-style-note"><span>Photos by <b>@GREGORICIVERA <span>AND</span> @GARATEHAUSMANN</b></span></p>`,
   },
 
