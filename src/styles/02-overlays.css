@@ -118,6 +118,13 @@ html:not(.js) .panel { position: static; opacity: 1; visibility: visible; transf
   overflow-x: hidden;
 }
 
+/* Over a sheet (a phone, by its menu) the veil is under the sheet and blurs nothing of it: About blurs it itself, to the same ground. */
+body:has(.panel.is-open) .about {
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
+  backdrop-filter: blur(var(--veil-blur)) saturate(108%);
+  -webkit-backdrop-filter: blur(var(--veil-blur)) saturate(108%);
+}
+
 .about-sheet {
   container-type: inline-size;
   --u: calc(100cqw / 1920);

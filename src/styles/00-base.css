@@ -130,6 +130,28 @@
 @keyframes veil-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes veil-in { from { opacity: 0; } to { opacity: 1; } }
 
+/* UNDER THE BARS — Safari on an iPhone draws the page under the status bar and under its toolbar,
+   and cuts what is fixed at their edges. The paper lies in the page instead, its whole length, and
+   the covers are carried past the edges by strips laid in the page (client/edges.ts, which also
+   says how far). */
+@media (hover: none) and (pointer: coarse) {
+  html { position: relative; min-height: 100%; }
+  .page-veil { position: absolute; }
+  .edges {
+    position: absolute; inset: 0;
+    overflow: hidden; overflow: clip;
+    pointer-events: none;
+  }
+  .edge {
+    position: absolute; left: 0; right: 0;
+    top: var(--edge-over, 0px); height: var(--edge-reach, 0px);
+    pointer-events: none;
+  }
+  .edge:nth-child(even) { top: var(--edge-under, 0px); }
+  .edge[hidden] { display: none; }
+  .edges-probe { position: fixed; inset: 0; visibility: hidden; pointer-events: none; }
+}
+
 /* Arriving on one answer of an edition: covered until the page stands on it (client/focus.ts). */
 @media (prefers-reduced-motion: no-preference) {
   html.wc-landing .page-veil { animation: veil-hold 1s linear both; }
