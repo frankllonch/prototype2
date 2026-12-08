@@ -24,6 +24,7 @@ import { withBase } from '../content/paths.ts';
 import { REEL_I, REEL_II, type Plate } from '../content/whats-color-sheet.ts';
 import type { Exhibition } from '../content/sections.ts';
 import type { Project, ProjectImage } from '../content/types.ts';
+import { PRIVACY, PRIVACY_TITLE, PRIVACY_UPDATED } from '../content/privacy.ts';
 
 const TAGLINE = 'Claudia Valsells — an artist working with colour as material, language and subject.';
 
@@ -366,5 +367,21 @@ export function commissionedPage(items: readonly Project[]): Html {
       <h1 class="sr-only">Commissioned</h1>
       ${commissionedList(groups, commissionReel)}
     `,
+  });
+}
+
+/** The privacy notice: a column of plain text, reached from the small link in the footer. */
+export function privacyPage(): Html {
+  return layout({
+    title: PRIVACY_TITLE,
+    path: '/privacy/',
+    description: 'How claudiavalsells.com handles the personal data you send through its forms.',
+    children: html`<article class="page-plain">
+      <h1>${PRIVACY_TITLE}</h1>
+      <div class="prose">
+        <p class="page-updated">Last updated: ${PRIVACY_UPDATED}</p>
+        ${join(PRIVACY.map((s) => html`<h2>${s.heading}</h2>${join(s.paragraphs.map((p) => html`<p>${raw(p)}</p>`))}`))}
+      </div>
+    </article>`,
   });
 }

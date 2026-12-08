@@ -1,3 +1,4 @@
+import { withBase } from '../content/paths.ts';
 import { html, join, raw, type Html } from './html.ts';
 import { photographs, price, sections, statement, type ChartSection } from '../content/colour-chart.ts';
 import { panelShell } from './panels.ts';
@@ -211,6 +212,7 @@ export function inquiries(desk: InquiryDesk = 'chart'): Html {
         <p class="inq-status" data-inquiries-status role="status" aria-live="polite"></p>
         <button type="submit" class="inq-button" data-inquiries-submit>Send</button>
       </div>
+      <p class="inq-privacy">Your message goes to Claudia Valsells to answer your inquiry, and is not kept on this site. <a href="${withBase('/privacy/')}">Privacy notice</a></p>
     </form>
   </section>`;
 }

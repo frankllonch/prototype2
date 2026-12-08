@@ -1,0 +1,59 @@
+/* ------------------------------------------------------------------ page */
+
+/* A plain page of text (the privacy notice; on WordPress the not-found page too)
+   and the order form's line that points to it. Moved here from the theme's
+   wp.css (2026-12-08) so the static site and WordPress share them. */
+
+/* The line under the order form that links the privacy notice: under the
+   message, in the form's own small soft type, so it reads as a footnote to the
+   form rather than one of its fields. */
+.inq-privacy {
+  grid-column: 2 / -1;
+  margin: 0;
+  font-size: var(--type);
+  line-height: var(--lead);
+  letter-spacing: -0.01em;
+  color: var(--ink-soft);
+}
+.inq-privacy a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.inq-privacy a:hover, .inq-privacy a:focus-visible { color: var(--ink); }
+/* On a phone it goes on the phone's unit with the rest of the form
+   (06-colour-chart.css): 14 of the 375 sheet, as the form's footnote. */
+@media (max-width: 899px) {
+  .inq-privacy {
+    grid-column: 1;
+    font-size: calc(14 * var(--p));
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+}
+
+/* A plain page — the privacy notice, a not-found — reads as a column of text. */
+.page-plain {
+  --u: calc(100vw / 1920);
+  max-width: 44rem;
+  padding: calc(var(--bar) + var(--gap)) var(--pad) var(--gap);
+  /* Small print: the footer's size, a touch larger, not the pages' big type. */
+  font-size: max(0.9rem, calc(22 * var(--u)));
+  line-height: 1.4;
+}
+.page-plain h1 {
+  margin: 0 0 0.4em;
+  font-size: inherit;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.page-plain h2 {
+  margin: 2.2em 0 0.6em;
+  font-size: inherit;
+  font-weight: 500;
+}
+.page-plain .prose { font-size: inherit; line-height: inherit; }
+.page-plain .prose a { border-bottom: 0; color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.page-plain .prose a:hover,
+.page-plain .prose a:focus-visible { background: var(--ink); color: var(--paper); text-decoration: none; outline: none; }
+.page-updated { color: var(--ink-soft); }
+.page-plain .prose p { margin: 0 0 1.1em; }
+.page-figure { margin: 0 0 1.1em; }
+.page-figure figcaption { color: var(--ink-soft); margin-top: 0.4rem; }

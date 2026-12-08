@@ -32,48 +32,6 @@ html:not(.js) .plates-frame { height: auto; }
 html:not(.js) .plates-figure { position: static; opacity: 1; margin-bottom: var(--gap); }
 html:not(.js) .plates-figure img { height: auto; }
 
-/* The line under the order form that links the privacy notice: under the
-   message, in the form's own small soft type, so it reads as a footnote to the
-   form rather than one of its fields. */
-.inq-privacy {
-  grid-column: 2 / -1;
-  margin: 0;
-  font-size: var(--type);
-  line-height: var(--lead);
-  letter-spacing: -0.01em;
-  color: var(--ink-soft);
-}
-.inq-privacy a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
-.inq-privacy a:hover, .inq-privacy a:focus-visible { color: var(--ink); }
-/* On a phone it goes on the phone's unit with the rest of the form
-   (06-colour-chart.css): 14 of the 375 sheet, as the form's footnote. */
-@media (max-width: 899px) {
-  .inq-privacy {
-    grid-column: 1;
-    font-size: calc(14 * var(--p));
-    line-height: 1.2;
-    font-weight: 400;
-    letter-spacing: 0;
-  }
-}
-
-/* A plain page — the privacy notice, a not-found — reads as a column of text. */
-.page-plain {
-  max-width: 44rem;
-  padding: calc(var(--bar) + var(--gap)) var(--pad) var(--gap);
-  font-size: var(--type);
-  line-height: var(--lead);
-}
-.page-plain h1 {
-  margin: 0 0 1.5em;
-  font-size: inherit;
-  font-weight: 500;
-  text-transform: uppercase;
-}
-.page-plain .prose p { margin: 0 0 1.1em; }
-.page-figure { margin: 0 0 1.1em; }
-.page-figure figcaption { color: var(--ink-soft); margin-top: 0.4rem; }
-
 /* The editor's own figure markup, should any reach the page. */
 .prose .wp-block-image,
 .about-text .wp-block-image { margin: 0 0 1.1em; }

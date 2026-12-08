@@ -15,6 +15,7 @@ import { showReel, commissionReel } from '../src/pages/index.ts';
 import { EDITIONS_ALL, LEAD, finalColourFor } from '../src/content/whats-color.ts';
 import { ABOUT_BLOCKS, ABOUT_CARD, ABOUT_COLLECTIONS, ABOUT_COPYRIGHT } from '../src/content/about.ts';
 import { BANDS, photographs, price, sections, statement } from '../src/content/colour-chart.ts';
+import { PRIVACY, PRIVACY_TITLE, PRIVACY_UPDATED } from '../src/content/privacy.ts';
 import { SET as CHART_SET } from '../src/components/colour-chart.ts';
 import { displayTitle } from '../src/content/title.ts';
 import { describeImage } from '../src/content/describe.ts';
@@ -479,6 +480,16 @@ async function exportAbout() {
 }
 
 /** The Colour Chart. */
+/** The privacy notice, as headings and paragraphs, for the page set as the site's privacy policy. */
+function exportPrivacy() {
+  const blocks: object[] = [{ type: 'paragraph', className: 'page-updated', html: `Last updated: ${PRIVACY_UPDATED}` }];
+  for (const s of PRIVACY) {
+    blocks.push({ type: 'heading', level: 2, html: entities(s.heading) });
+    for (const p of s.paragraphs) blocks.push({ type: 'paragraph', html: entities(p) });
+  }
+  return { title: PRIVACY_TITLE, blocks };
+}
+
 async function exportChart() {
   const body = statement.map((block) => `<p>${block}</p>`).join('');
   const inUse: ImageRef[] = [];
@@ -526,6 +537,7 @@ async function main() {
     editions: exportEditions(),
     about: await exportAbout(),
     chart: await exportChart(),
+    privacy: exportPrivacy(),
   };
 
   await writeFile(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 1));
@@ -534,7 +546,7 @@ async function main() {
   console.log(
     `Wrote ${manifest.works.length} works, ${manifest.commissioned.length} commissioned, ` +
     `${manifest.exhibitions.length} exhibitions (${manifest.exhibitions.filter((e) => e.blocks.length).length} with pages), ` +
-    `${manifest.editions.length} editions with ${answers} people, About, the Colour Chart; ` +
+    `${manifest.editions.length} editions with ${answers} people, About, the Colour Chart, Privacy; ` +
     `${exported.size} photographs and ${exportedCrops.size} cut-outs` +
     (missing ? `; ${missing} files missing` : '') + '.',
   );

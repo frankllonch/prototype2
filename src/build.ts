@@ -11,7 +11,7 @@ import { singleQuotes } from './content/quotes.ts';
 import { ENDPOINT as INQUIRIES } from './content/inquiries.ts';
 import {
   artworkDetailPage, artworkPage, commissionedPage, colourChartPage, exhibitionsPage,
-  startPage, whatsColorPage, whatsColorEditionPage,
+  startPage, whatsColorPage, whatsColorEditionPage, privacyPage,
 } from './pages/index.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -64,6 +64,7 @@ async function main() {
   await writePage('exhibitions', exhibitionsPage(exhibitions, commissioned));
   await writePage('commissioned', commissionedPage(commissioned));
   if (colourChart) await writePage('color-chart', colourChartPage());
+  await writePage('privacy', privacyPage());
 
   // Behind an open work the phone shows the gallery, faintly: the twelve paintings round it on the
   // gallery's two columns.
