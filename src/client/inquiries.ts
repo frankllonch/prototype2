@@ -1,4 +1,4 @@
-import { isPlainClick, phone } from './env.ts';
+import { isPlainClick, phone, returnFocus } from './env.ts';
 import { keepScroll, stepBack, stepState } from './panels.ts';
 
 /** Ordering a colour chart. */
@@ -119,7 +119,8 @@ export function initInquiries(): void {
     panel.classList.remove('is-open');
     document.body.classList.remove('is-locked');
     if (!byHistory) history.replaceState(null, '', location.pathname + location.search);
-    opener?.focus({ preventScroll: true });
+    // Quietly: handed back from a field it would otherwise stay lit, as if still pointed at.
+    returnFocus(opener);
     opener = null;
   };
 

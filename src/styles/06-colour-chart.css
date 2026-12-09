@@ -101,6 +101,9 @@
 .chart-order {
   --exh-hover: var(--ink);
   display: inline-flex;
+  /* No wider than its words and arrow: the page is a column that would stretch it from margin
+     to margin, and it would answer a pointer nowhere near it. */
+  align-self: flex-start;
   align-items: center;
   gap: 0.55em;
   margin-top: var(--chart-order-gap);
@@ -132,7 +135,7 @@
 
 /* The site shows focus the way it shows hover; this one also underlines, since a
    keyboard arriving on a control that opens a form should be unmistakable. */
-.chart-order:focus-visible { text-decoration: underline; text-underline-offset: 0.3em; }
+.chart-order:focus-visible:not([data-quiet-focus]) { text-decoration: underline; text-underline-offset: 0.3em; }
 
 .chart-price {
   margin: var(--chart-cost-gap) 0 0;
@@ -245,7 +248,6 @@
   .chart-statement p { margin-bottom: var(--chart-phone-para); }
 
   .chart-order {
-    align-self: flex-start;
     align-items: baseline;
     gap: var(--chart-phone-arrow-gap);
     margin-top: var(--chart-phone-order-gap);

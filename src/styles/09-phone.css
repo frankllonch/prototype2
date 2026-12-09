@@ -4,9 +4,11 @@
 @media (max-width: 899px) {
   :root {
     --phone-frame-max: 480px;
+    /* `svh`, the window with the browser's bars out: with `dvh` an upright iPad changed the unit,
+       and with it the size of everything, each time Safari's bar came or went. */
     --p: max(
       calc(min(100vw, var(--phone-frame-max)) / 375),
-      min(calc(100vw / 375), calc(100dvh / 667))
+      min(calc(100vw / 375), calc(100svh / 667))
     );
     /* The page margin of the phone sheets: 20 either side, content 335 wide. */
     --phone-pad: calc(20 * var(--p));

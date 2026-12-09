@@ -138,7 +138,11 @@ export function initOil(ball: HTMLElement, dot: HTMLElement): Oil {
     step(ms);
     turn += (s.swirl * Math.PI / 180) * (ms / 1000);
     if (rippled >= 0) { rippled += ms; if (rippled >= s.ringTime) rippled = -1; }
-    if (!s.on || (energy() < 0.004 && rippled < 0)) { rest(); return; }
+    const e = energy();
+    // A figure that is no number would never settle, and would draw no outline at all: the pointer
+    // gone until the page was loaded again. Back to the plain ball instead.
+    if (!Number.isFinite(e) || !Number.isFinite(turn)) { turn = 0; rest(); return; }
+    if (!s.on || (e < 0.004 && rippled < 0)) { rest(); return; }
     draw();
     frame = requestAnimationFrame(tick);
   };
@@ -166,6 +170,7 @@ export function initOil(ball: HTMLElement, dot: HTMLElement): Oil {
       wake();
     },
     drag(vx, vy, ms) {
+      if (!Number.isFinite(vx) || !Number.isFinite(vy) || !Number.isFinite(ms)) vx = vy = ms = 0;
       const swell = modes[0];
       const quick = s.on && !reduceMotion.matches ? Math.hypot(vx, vy) * 0.15 : 0;
       const pull = Math.min(s.stretch * quick, s.stretchMax);

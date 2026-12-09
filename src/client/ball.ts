@@ -101,7 +101,9 @@ export function initBall(): void {
   const tick = (time: number) => {
     // A share of the way per 120th of a second, applied by elapsed time so the trail feels the
     // same at 60fps (Safari) as at 120.
-    const elapsed = tickedAt ? Math.min(time - tickedAt, 100) : 1000 / 120;
+    // Two frames can be handed the same time (a screen waking, a browser that rounds its clock):
+    // no time passed is still a frame, never a division by nothing.
+    const elapsed = tickedAt ? Math.min(Math.max(time - tickedAt, 1), 100) : 1000 / 120;
     tickedAt = time;
     const share = (rate: number) => rate >= 1 ? 1 : 1 - Math.pow(1 - rate, elapsed / (1000 / 120));
     const fromX = x, fromY = y;
@@ -121,6 +123,8 @@ export function initBall(): void {
       y += (targetY - y) * ease;
       vx = vy = 0;
     }
+    // Lost its place, however that came about: straight to the pointer rather than nowhere.
+    if (!Number.isFinite(x) || !Number.isFinite(y)) { x = targetX; y = targetY; vx = vy = 0; }
     draw();
     let trailing = false, leadX = x, leadY = y;
     for (const g of ghosts) {
