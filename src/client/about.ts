@@ -333,6 +333,8 @@ export function initReel(root: HTMLElement, bounds: HTMLElement): Loop | null {
   let before = 0;
   let start = 0;
   let looped = false;
+  /** What the reel was last built from. */
+  let built = '';
 
   let entry = 0;
   let along = 0;
@@ -397,6 +399,12 @@ export function initReel(root: HTMLElement, bounds: HTMLElement): Loop | null {
     const left = track.getBoundingClientRect().left;
     const lead = Math.max(0, left - box.left);
     const tail = Math.max(span, box.right - left);
+    // Nothing it is built from has changed: a phone's or tablet's browser bar coming or going
+    // resizes the window many times over, and taking the copies out and putting them back each
+    // time made the photographs blink and stutter mid-scroll.
+    const from = [span, gap, lead, tail, ...widths].map((n) => n.toFixed(1)).join(' ');
+    if (from === built && slots.length) { place(); return true; }
+    built = from;
     before = lead + widest + gap;
     // Far enough right that even the photograph ahead of the first is unseen.
     start = tail + (looped ? before : 0);
