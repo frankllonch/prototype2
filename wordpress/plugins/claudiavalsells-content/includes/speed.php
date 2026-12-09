@@ -210,6 +210,16 @@ function cvc_speed_file_for( string $uri ): string {
 	return cvc_speed_dir() . '/' . substr( $uri, strlen( $base ) ) . 'index.html';
 }
 
+/** The scheme the site's address is written with (https or http), not the one of this request. */
+function cvc_speed_scheme(): string {
+	return 'https' === wp_parse_url( (string) get_option( 'home' ), PHP_URL_SCHEME ) ? 'https' : 'http';
+}
+
+/** Whether this request came the way the site's address is written. */
+function cvc_speed_scheme_ok(): bool {
+	return ( is_ssl() ? 'https' : 'http' ) === cvc_speed_scheme();
+}
+
 /**
  * Which emptying the kept pages belong to: a page built from what was there before one must
  * not be kept after it. `$fresh` reads the database rather than this request's memory.
@@ -228,6 +238,11 @@ add_action( 'template_redirect', function () {
 	if ( ! cvc_speed_on() || 'GET' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! empty( $_GET ) || is_user_logged_in()
 		|| is_404() || is_search() || is_feed() || is_preview() || is_trackback() || is_robots() || is_favicon() || is_embed()
 		|| ( is_singular() && post_password_required() ) || ( defined( 'DONOTCACHEPAGE' ) && DONOTCACHEPAGE ) ) {
+		return;
+	}
+	// One copy serves every visitor, so only a page asked for the way the site's address is
+	// written is kept: one built over http links its styles over http, which an https page blocks.
+	if ( ! cvc_speed_scheme_ok() ) {
 		return;
 	}
 	$file = cvc_speed_file_for( (string) ( $_SERVER['REQUEST_URI'] ?? '' ) );
@@ -336,13 +351,15 @@ add_action( 'admin_init', function () {
 /** Every public page's address, the menu's pages first. */
 function cvc_speed_addresses(): array {
 	$types = array_values( array_diff( get_post_types( [ 'public' => true ] ), [ 'attachment' ] ) );
-	$urls  = [ home_url( '/' ) ];
+	// home_url() follows the request running this: a cron run started over http gives http.
+	$urls  = [ home_url( '/', cvc_speed_scheme() ) ];
 	foreach ( $types as $type ) {
 		$urls[] = (string) get_post_type_archive_link( $type );
 	}
 	foreach ( get_posts( [ 'post_type' => $types, 'post_status' => 'publish', 'has_password' => false, 'numberposts' => -1, 'fields' => 'ids', 'orderby' => 'type', 'order' => 'DESC' ] ) as $id ) {
 		$urls[] = (string) get_permalink( $id );
 	}
+	$urls = array_map( fn( $url ) => set_url_scheme( (string) $url, cvc_speed_scheme() ), $urls );
 	$path = fn( string $url ): string => (string) wp_parse_url( $url, PHP_URL_PATH );
 	return array_values( array_unique( array_filter( $urls, fn( $url ) => '' !== cvc_speed_file_for( $path( (string) $url ) ) ) ) );
 }
@@ -400,7 +417,7 @@ add_action( 'cvc_speed_warm', function () {
 } );
 
 function cvc_speed_next_run(): void {
-	wp_remote_post( site_url( 'wp-cron.php' ), [ 'timeout' => 0.01, 'blocking' => false, 'sslverify' => apply_filters( 'https_local_ssl_verify', false ) ] );
+	wp_remote_post( site_url( 'wp-cron.php', cvc_speed_scheme() ), [ 'timeout' => 0.01, 'blocking' => false, 'sslverify' => apply_filters( 'https_local_ssl_verify', false ) ] );
 }
 
 register_deactivation_hook( CVC_DIR . 'claudiavalsells-content.php', function () {
