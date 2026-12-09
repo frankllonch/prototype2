@@ -12,6 +12,8 @@ export function initHoverList(): void {
   for (const link of document.querySelectorAll<HTMLElement>('.about-link')) wireRow(link);
   // And the Color Chart's "Order yours".
   for (const link of document.querySelectorAll<HTMLElement>('.chart-order')) wireRow(link);
+  // And Frank's name in the footer's credit.
+  for (const link of document.querySelectorAll<HTMLElement>('.foot-credit')) wireRow(link);
   // And the entries of About's record that have a row in the Exhibitions list.
   for (const link of document.querySelectorAll<HTMLElement>('.about-go')) wireRow(link);
   // And every corner control: Close, Next, Previous and the arrows.
