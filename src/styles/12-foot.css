@@ -22,11 +22,10 @@
 .site-foot a { color: inherit; text-decoration: none; }
 .site-foot a:hover,
 .site-foot a:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
-/* Frank's name in the credit: set as the line is, and lit like the list rows
-   (a new hue each time from hover-list.ts) rather than inverted. */
+/* Frank's name in the credit: semibold like the other links, and lit like the
+   list rows (a new hue each time from hover-list.ts) rather than inverted. */
 .site-foot a.foot-credit {
   --exh-hover: var(--ink);
-  font-weight: inherit;
   transition: color var(--hover) var(--ease);
 }
 .site-foot a.foot-credit:is(:hover, :focus-visible) { background: none; color: var(--exh-hover); }

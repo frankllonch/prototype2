@@ -191,7 +191,7 @@ function cv_site_foot( string $class = '' ): string {
 	}
 	return '<footer class="site-foot' . ( '' !== $class ? ' ' . esc_attr( $class ) : '' ) . '">'
 		. ( $lines ? '<p>' . implode( '<br />', $lines ) . '</p>' : '' )
-		. '<p><b>' . esc_html( $a['card']['name'] ) . '</b> ' . esc_html( $a['copyright'] ) . '<br />Web design by <a class="foot-credit hrow" href="https://frankllonch.com" target="_blank" rel="noopener">Frank Llonch</a> &amp; Laia Puig</p>'
+		. '<p><b>' . esc_html( $a['card']['name'] ) . '</b> ' . esc_html( $a['copyright'] ) . '<br />Web design by <a class="foot-credit hrow" href="https://frankllonch.com" target="_blank" rel="noopener">Frank Llonch</a> &amp; <b>Laia Puig</b></p>'
 		// The privacy notice, small, last: the page set under Settings → Privacy.
 		. ( '' !== get_privacy_policy_url() ? '<p class="foot-small"><a href="' . esc_url( get_privacy_policy_url() ) . '">Privacy</a></p>' : '' )
 		. '</footer>';

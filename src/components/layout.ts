@@ -278,7 +278,7 @@ function siteFoot(className = ''): Html {
       Other’s: <a href="mailto:${other}">${other}</a><br />
       Instagram: <a href="${INSTAGRAM.url}" target="_blank" rel="noopener">${INSTAGRAM.handle}</a>
     </p>
-    <p><b>${ABOUT_CARD.name}</b> ${ABOUT_COPYRIGHT}<br />Web design by <a class="foot-credit hrow" href="https://frankllonch.com" target="_blank" rel="noopener">Frank Llonch</a> &amp; Laia Puig</p>
+    <p><b>${ABOUT_CARD.name}</b> ${ABOUT_COPYRIGHT}<br />Web design by <a class="foot-credit hrow" href="https://frankllonch.com" target="_blank" rel="noopener">Frank Llonch</a> &amp; <b>Laia Puig</b></p>
     <p class="foot-small"><a href="${withBase('/privacy/')}">Privacy</a></p>
   </footer>`;
 }
