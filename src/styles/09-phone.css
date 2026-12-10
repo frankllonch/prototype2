@@ -160,8 +160,9 @@
   :root {
     --tap-sweep-time: 420ms;    /* the block sliding in */
     --tap-sweep-hold: 480ms;    /* from the tap until the menu leaves */
-    --tap-sweep-height: 1.05em;
-    --tap-sweep-drop: -0.13em;
+    --tap-sweep-height: 0.8em;   /* as close round the capitals as on every side */
+    --tap-sweep-drop: 0.025em;
+    --tap-sweep-trim: 0.08em;   /* the letter-spacing after the last letter, left out */
   }
   html[data-hover='sweep'] .top [data-roll] .roll-text {
     background: linear-gradient(var(--tap-paint, transparent), var(--tap-paint, transparent)) no-repeat;
@@ -172,7 +173,7 @@
   /* The browser's own grey flash under a tapped link would stand over the block. */
   html[data-hover='sweep'] .top [data-roll] { -webkit-tap-highlight-color: transparent; }
   html[data-hover='sweep'] .top [data-roll].is-swept .roll-text {
-    background-size: 100% var(--tap-sweep-height);
+    background-size: calc(100% - var(--tap-sweep-trim)) var(--tap-sweep-height);
     transition: background-size var(--tap-sweep-time) var(--ease);
   }
   html[data-hover='sweep'] .top [data-roll].is-swept:is(*, :hover, :focus-visible) {
