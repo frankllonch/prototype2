@@ -1,7 +1,7 @@
 /** Boot. */
 import { initTextRoll } from './text-roll.ts';
 import { initScramble } from './scramble.ts';
-import { initSweep } from './sweep.ts';
+import { initSweep, initTapSweep } from './sweep.ts';
 import { initTransitions } from './transitions.ts';
 import { initControls } from './controls.ts';
 import { initStack } from './stack.ts';
@@ -46,6 +46,8 @@ const modules: readonly (() => void)[] = [
   initMenu,
   // The bar's hover, as components/layout.ts chose it.
   { scramble: initScramble, roll: initTextRoll }[root.dataset.hover ?? ''] ?? initSweep,
+  // The phone's menu screen, where a tap plays the sweep before it goes on.
+  initTapSweep,
   initTransitions,
   initControls,
   initStack,

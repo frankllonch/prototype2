@@ -151,6 +151,37 @@
   .menu { margin-top: max(calc(40 * var(--p)), calc(103 * var(--p) - 0.365 * var(--menu-short))); }
 }
 
+/* ------------------------------------------- the sweep, on a tap */
+/* No pointer to hover with: the tapped word takes a block from the What's Color
+   list, sliding in under it and knocking its letters out to the paper, and only
+   then does the tap go on (client/sweep.ts). Each line of a name that breaks
+   gets its own block. */
+@media (max-width: 899px) {
+  :root {
+    --tap-sweep-time: 420ms;    /* the block sliding in */
+    --tap-sweep-hold: 480ms;    /* from the tap until the menu leaves */
+    --tap-sweep-height: 0.8em;   /* as close round the capitals as on every side */
+    --tap-sweep-drop: 0.025em;
+    --tap-sweep-trim: 0.08em;   /* the letter-spacing after the last letter, left out */
+  }
+  html[data-hover='sweep'] .top [data-roll] .roll-text {
+    background: linear-gradient(var(--tap-paint, transparent), var(--tap-paint, transparent)) no-repeat;
+    background-size: 0% var(--tap-sweep-height);
+    background-position: 0 calc(50% + var(--tap-sweep-drop));
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  /* The browser's own grey flash under a tapped link would stand over the block. */
+  html[data-hover='sweep'] .top [data-roll] { -webkit-tap-highlight-color: transparent; }
+  html[data-hover='sweep'] .top [data-roll].is-swept .roll-text {
+    background-size: calc(100% - var(--tap-sweep-trim)) var(--tap-sweep-height);
+    transition: background-size var(--tap-sweep-time) var(--ease);
+  }
+  html[data-hover='sweep'] .top [data-roll].is-swept:is(*, :hover, :focus-visible) {
+    color: var(--paper); --roll-color: var(--paper); text-decoration: none;
+    transition: color calc(var(--tap-sweep-time) / 2) linear calc(var(--tap-sweep-time) / 4);
+  }
+}
+
 /* ============================================================================
    THE MENU'S MOTION — every knob for the three bars and the cascade is here. */
 @media (max-width: 899px) {
