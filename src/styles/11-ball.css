@@ -5,8 +5,8 @@
 :root {
   --ball-size: 36.8px;
   /* the ball at rest */
-  --ball-hover-size: 53.6px;
-  /* over anything clickable */
+  --ball-hover-size: 40px;
+  /* over anything clickable: only a touch bigger than at rest (was 53.6px) */
   --ball-press: 2;
   /* while the button is held, as a share of its size */
   --ball-follow: 0.47;
