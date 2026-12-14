@@ -23,8 +23,7 @@ const SHEETS: Record<string, readonly SheetSlot[] | undefined> = {
 };
 
 /**
- * The opening view of What's Color?: everyone who has answered, in one run, and
- * the three editions introduced beneath.
+ * The opening view of What's Color?: everyone who has answered, in one run.
  */
 export function whatsColorNames(
   participants: readonly Participant[],
@@ -50,58 +49,11 @@ export function whatsColorNames(
     )}
   </p>`;
 }
-/** The opening view entire. */
+/** The opening view entire: the note, then the names, nothing under them (Frank, 2026-12-14). */
 export function whatsColorOpening(editions: readonly Edition[]): Html {
   return html`<div class="wc wc-page" id="whats-color">
     ${note(LEAD)}
     ${join(editions.map(namesOfEdition))}
-    ${whatsColorTexts(editions)}
-  </div>`;
-}
-
-/**
- * The three editions' writing, at the foot of the opening view, the way the
- * start-page sheets set it: each a full-width block.
- */
-function whatsColorTexts(editions: readonly Edition[]): Html {
-  return html`<section class="wc-texts" aria-label="About the three editions">
-    ${join(editions.map(openingText))}
-  </section>`;
-}
-
-function openingText(edition: Edition): Html {
-  const opening = edition.opening;
-  if (!opening) return html``;
-  const href = withBase(`/whats-color/${edition.numeral.toLowerCase()}/`);
-  const head = html`<p class="wc-text-head"><a href="${href}">${opening.heading}</a></p>`;
-  const teaser = opening.teaser.map(
-    (para, i) =>
-      html`<p>
-        ${para}${i === opening.teaser.length - 1
-          ? html` <button type="button" class="wc-more" aria-expanded="false">
-              Read more...
-            </button>`
-          : ''}
-      </p>`,
-  );
-  return html`<div
-    class="wc-text"
-    data-edition="${edition.numeral.toLowerCase()}"
-    style="--wc-text-align: ${opening.align}"
-  >
-    <div class="wc-text-closed">${head}${join(teaser)}</div>
-    <div class="wc-text-open">
-      ${head}${join(
-        opening.full.map(
-          (para, i) =>
-            html`<p>
-              ${para}${i === opening.full.length - 1
-                ? html` <button type="button" class="wc-less">Read less</button>`
-                : ''}
-            </p>`,
-        ),
-      )}
-    </div>
   </div>`;
 }
 
@@ -227,8 +179,38 @@ export function whatsColorEdition(edition: Edition): Html {
       Shown on a phone only; the words are About's own.
     -->
     <p class="wc-foot"><b>${ABOUT_CARD.name}</b> ${ABOUT_COPYRIGHT}</p>
-  </div>`;
+  </div>
+  <script>${raw(EDITION_TOP)}</script>`;
 }
+
+/**
+ * Where an edition's page opens on a computer (Frank, 2026-12-14): the numeral,
+ * the names and the photo row as one block, set a little above the middle of the
+ * window under the bar, so the whole row of photos shows with a small margin
+ * under it. Of the room left over, ED_ABOVE goes above the block and the rest
+ * below; never closer than ED_MIN to the bar, never lower than the old fixed
+ * drop (--wc-top). Inline, so the page paints in place from its first frame;
+ * kept word for word in the theme's cv_wc_edition().
+ */
+export const EDITION_TOP = `(function (ed) {
+  var ED_ABOVE = 0.7, ED_MIN = 32;
+  var wide = matchMedia('(min-width: 900px)');
+  function set() {
+    ed.style.paddingTop = '';
+    if (!wide.matches) return;
+    var n = ed.querySelector('.wc-numeral'), s = ed.querySelector('.wc-strip');
+    if (!n || !s) return;
+    var most = parseFloat(getComputedStyle(ed).paddingTop);
+    var block = s.getBoundingClientRect().bottom - n.getBoundingClientRect().top;
+    ed.style.paddingTop = 'var(--bar)';
+    var bar = parseFloat(getComputedStyle(ed).paddingTop);
+    var gap = Math.max(ED_MIN, (innerHeight - bar - block) * ED_ABOVE);
+    ed.style.paddingTop = Math.min(most, bar + gap) + 'px';
+  }
+  set();
+  addEventListener('resize', set);
+  if (document.fonts) document.fonts.ready.then(set);
+})(document.currentScript.previousElementSibling)`;
 
 /**
  * The edition's colour chart, at the very foot of its page: a bar of each

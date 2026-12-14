@@ -49,8 +49,8 @@ function cv_exhibition_list( array $shows, array $collections = [], array $share
 	}
 
 	$out = '<div class="xlist exh-list"><h2 class="sr-only">Exhibitions</h2>';
-	// The four kinds named at the top, each a way straight down to its group (client/jump.ts).
 	$id   = fn( string $name ): string => (string) preg_replace( '/[^a-z]+/', '-', strtolower( $name ) );
+	// The four kinds named at the top, each a way straight down to its group (client/jump.ts).
 	$out .= '<nav class="exh-jump" aria-label="Exhibitions by kind">';
 	foreach ( CV_SHOW_GROUPS as $group => $name ) {
 		if ( array_filter( $rows, fn( $row ) => $row['group'] === $group ) ) {
