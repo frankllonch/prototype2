@@ -119,7 +119,7 @@ export function initMenu(): void {
     leave(() => {
       lower();
       if (within) toggle.focus({ preventScroll: true });
-      document.querySelector<HTMLElement>('.panel.is-open [data-panel-close]')?.click();
+      document.querySelector<HTMLElement>('.panel.is-open [data-panel-close], .about.is-open ~ [data-panel-close]')?.click();
       // And its content rises again, as it does on arriving (client/rise.ts).
       window.scrollTo({ top: 0, behavior: 'instant' });
       replayRise();

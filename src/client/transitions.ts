@@ -139,7 +139,7 @@ export function initTransitions(): void {
     if (url.pathname === location.pathname && url.search === location.search && !url.hash
       && link.closest('.top') && rises()) {
       event.preventDefault();
-      document.querySelector<HTMLElement>('.panel.is-open [data-panel-close]')?.click();
+      document.querySelector<HTMLElement>('.panel.is-open [data-panel-close], .about.is-open ~ [data-panel-close]')?.click();
       window.scrollTo({ top: 0, behavior: 'instant' });
       replayRise();
       return;

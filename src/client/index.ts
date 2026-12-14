@@ -34,6 +34,7 @@ import { initReveal } from './reveal.ts';
 import { initLocate } from './locate.ts';
 import { initArrive } from './arrive.ts';
 import { initBack } from './back.ts';
+import { initAboutBar } from './about-bar.ts';
 import { initEdges } from './edges.ts';
 
 const root = document.documentElement;
@@ -70,6 +71,7 @@ const modules: readonly (() => void)[] = [
   initViews,
   initScrollCue,
   initAbout,
+  initAboutBar,
   initInquiries,
   initChart,
   initBlocks,

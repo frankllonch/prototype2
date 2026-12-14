@@ -41,8 +41,7 @@
   .menu-toggle::before { content: ''; position: absolute; inset: calc(-13.5 * var(--p)) calc(-8.5 * var(--p)); }
   /* Reached by key, a frame round the bars. */
   .menu-toggle:focus-visible { outline: calc(2 * var(--p)) solid currentColor; outline-offset: calc(8 * var(--p)); }
-  /* The overlays that keep a Close of their own in this corner. */
-  body:has(.about.is-open) .menu-toggle,
+  /* The overlays that keep a Close of their own in this corner. About has none: the menu is the way on. */
   body:has(.lightbox.is-open) .menu-toggle,
   body:has(.inq.is-open) .menu-toggle,
   body:has(.wc-book-view.is-open) .menu-toggle { opacity: 0; visibility: hidden; transition: opacity 0.35s var(--ease), visibility 0s linear 0.35s; }

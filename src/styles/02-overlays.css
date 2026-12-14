@@ -167,6 +167,12 @@ body:has(.panel.is-open) .about {
     visibility 0s linear 0.9s;
 }
 .about.is-open ~ .about-close { opacity: 1; visibility: visible; transition-delay: 0s, 0s, 0s; }
+/* About is a section like the others (Claudia, 14 Dec): no Close of its own. The
+   bar stands clear above it, ABOUT lit as the page you are on (client/about-bar.ts),
+   and is the way on; Back and Escape still put About away. Not over a photograph
+   shown large. */
+.about-close { display: none; }
+body:has(.about.is-open:not(.is-viewing)) .top { z-index: 75; }
 @media (max-width: 899px) {
   .about-close { top: 1.6rem; right: calc(var(--pad) - 0.071em); translate: none; line-height: var(--lead); }
 }
