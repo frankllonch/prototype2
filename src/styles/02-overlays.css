@@ -423,7 +423,7 @@ body:has(.panel.is-open) .about {
   display: grid;
   grid-template-columns: calc(260.9 * var(--u)) minmax(0, 1fr);
 }
-.about-show-columns > .about-show-list { padding-right: 1em; }
+.about-show-columns > .about-show:nth-child(odd) { padding-right: 1em; }
 .about-show-list, .about-collection-list {
   list-style: none;
   margin: 0;
@@ -520,7 +520,7 @@ html.is-leaving body.has-film .about.is-open, html.is-leaving body.has-film .abo
   .about-show-list, .about-collection-list { row-gap: 1.4em; }
   .about-shows, .about-collections { padding-right: 0; }
   .about-show-columns { column-gap: calc(14 * var(--p, 1px)); }
-  .about-show-columns > .about-show-list { padding-right: 0; }
+  .about-show-columns > .about-show:nth-child(odd) { padding-right: 0; }
 }
 
 html:not(.js) .about { display: none; }

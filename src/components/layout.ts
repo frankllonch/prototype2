@@ -200,14 +200,10 @@ function aboutShows(group: AboutShows): Html {
       ${list(group.shows)}
     </section>`;
   }
-  const others = ABOUT_SHOWS.filter((g) => !g.wide).map((g) => g.shows);
-  const n = firstColumn(group.shows, others);
+  // The fairs in two columns read along each row, left to right, then down (Claudia, 14 Dec).
   return html`<section class="about-shows is-wide">
     <h3 class="about-label">${group.heading}</h3>
-    <div class="about-show-columns">
-      ${list(group.shows.slice(0, n))}
-      ${n < group.shows.length ? list(group.shows.slice(n)) : ''}
-    </div>
+    <ul class="about-show-list about-show-columns">${join(group.shows.map(aboutShow))}</ul>
   </section>`;
 }
 
@@ -224,23 +220,6 @@ function located(inner: Html, row: string | undefined): Html {
   return row
     ? html`<a class="about-go hrow" href="${withBase('/exhibitions/')}#${row}" data-locate="${row}">${inner}</a>`
     : inner;
-}
-
-/** How many of a two-column list stand in its first column. */
-function firstColumn(shows: readonly AboutShow[], others: readonly (readonly AboutShow[])[]): number {
-  const entry = (s: AboutShow) =>
-    [s.when, s.title, ...s.lines, ...(s.places ?? [])].reduce(
-      (h, part, i) => h + (i ? 22.75 : 20) + (part.split('\n').length - 1) * 20,
-      0,
-    );
-  const column = (list: readonly AboutShow[]) => list.reduce((h, s, i) => h + entry(s) + (i ? 65.5 : 0), 0);
-  const level = Math.max(0, ...others.map(column));
-  let height = 0;
-  for (let i = 0; i < shows.length; i++) {
-    height += entry(shows[i]!) + (i ? 65.5 : 0);
-    if (height >= level && height >= column(shows.slice(i + 1))) return i + 1;
-  }
-  return shows.length;
 }
 
 /** A line the sheet breaks in two (`\n`), held together at the tighter pitch. */

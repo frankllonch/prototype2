@@ -11,8 +11,23 @@ import { SHOW_GROUPS, kindOf, placeOf, rowId, type Show, type ShowGroup } from '
 export function exhibitionList(shows: readonly Show[], covers: ReadonlyMap<string, ProjectImage>): Html {
   return html`<div class="xlist exh-list">
     <h2 class="sr-only">Exhibitions</h2>
+    ${jump(SHOW_GROUPS.filter((name) => shows.some((s) => s.group === name)))}
     ${join(SHOW_GROUPS.map((name) => group(name, shows.filter((s) => s.group === name), covers)))}
   </div>`;
+}
+
+/** A group's anchor: "Private collections" → "private-collections". */
+export const groupId = (name: string): string => name.toLowerCase().replace(/[^a-z]+/g, '-');
+
+/**
+ * The four kinds named at the top, each a way straight down to its group, so
+ * the private collections are found without scrolling past everything else
+ * (Claudia, 14 Dec). `client/jump.ts` glides there.
+ */
+function jump(names: readonly string[]): Html {
+  return html`<nav class="exh-jump" aria-label="Exhibitions by kind">
+    ${join(names.map((name) => html`<a class="hrow" href="#${groupId(name)}" data-jump>${name}</a>`))}
+  </nav>`;
 }
 
 /**
@@ -25,7 +40,7 @@ function group(
   covers: ReadonlyMap<string, ProjectImage>,
 ): Html {
   if (!shows.length) return html``;
-  return html`<section class="xgroup" data-group="${name}">
+  return html`<section class="xgroup" id="${groupId(name)}" data-group="${name}">
     <h2 class="xgroup-name">${name}</h2>
     <div class="xrows">
       ${join(shows.map((s) => row(s, covers.get(s.commission ?? s.slug ?? ''))))}

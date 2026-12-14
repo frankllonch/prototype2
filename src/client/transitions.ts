@@ -3,7 +3,7 @@ import { nextHue } from './hues.ts';
 import { replayRise, rises } from './rise.ts';
 import { clearCurrent, makeCurrent } from './current.ts';
 import { glide } from './glide.ts';
-import { uncover } from './back.ts';
+import { lastPaintingAt, standAt, uncover } from './back.ts';
 
 /** Moving between pages, and the loading screen that precedes the first one. */
 export const OUT_MS = 420;
@@ -92,6 +92,8 @@ export function initTransitions(): void {
     if (event.persisted && root.classList.contains('is-leaving')
       && !root.classList.contains('is-leaving-start') && !root.classList.contains('is-leaving-to-start')) {
       root.classList.add('arrive-back');
+      const last = lastPaintingAt();
+      if (last !== null) standAt(last);
       requestAnimationFrame(() => requestAnimationFrame(uncover));
     }
     arrive();

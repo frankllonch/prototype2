@@ -34,6 +34,8 @@ import { initReveal } from './reveal.ts';
 import { initLocate } from './locate.ts';
 import { initArrive } from './arrive.ts';
 import { initBack } from './back.ts';
+import { initOutbound } from './outbound.ts';
+import { initJump } from './jump.ts';
 import { initEdges } from './edges.ts';
 
 const root = document.documentElement;
@@ -49,6 +51,7 @@ const modules: readonly (() => void)[] = [
   // The phone's menu screen, where a tap plays the sweep before it goes on.
   initTapSweep,
   initTransitions,
+  initOutbound,
   initControls,
   initStack,
   initArrive,
@@ -77,6 +80,7 @@ const modules: readonly (() => void)[] = [
   initWcFocus,
   initWcTexts,
   initGlide,
+  initJump,
   initReveal,
   initLocate,
   initEdges,

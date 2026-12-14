@@ -24,6 +24,48 @@ function ready(img: HTMLImageElement): Promise<void> {
   });
 }
 
+/*
+ * THE LAST PAINTING — walking on from painting to painting, the gallery is still the one step
+ * back. Back to it, it stands at the painting last looked at rather than at the one the walk
+ * started from. A painting's page notes itself (`notePainting`, client/paging.ts); the gallery
+ * reads the note once.
+ */
+const LAST = 'cv-last-painting';
+
+/** On a painting's page: this is the one last looked at, from that gallery. */
+export function notePainting(gallery: string): void {
+  try { sessionStorage.setItem(LAST, JSON.stringify({ gallery, painting: location.pathname })); } catch { /* private mode */ }
+}
+
+/** Where the gallery should stand to show the painting last looked at, or null where it is already in view. */
+export function lastPaintingAt(): number | null {
+  let note: { gallery?: string; painting?: string } | null = null;
+  try {
+    note = JSON.parse(sessionStorage.getItem(LAST) ?? 'null');
+    sessionStorage.removeItem(LAST);
+  } catch { return null; }
+  if (!note?.painting || note.gallery !== location.pathname) return null;
+  const tile = [...document.querySelectorAll<HTMLAnchorElement>('a.tile')]
+    .find((a) => new URL(a.href, location.href).pathname === note!.painting);
+  if (!tile) return null;
+  // Where it is drawn: the gallery places its paintings itself (client/stack.ts).
+  const box = tile.getBoundingClientRect();
+  const h = window.innerHeight;
+  // Already wholly on the window where the page was left: it stays there.
+  if (box.top >= 0 && box.bottom <= h) return null;
+  return Math.max(0, Math.round(window.scrollY + box.top - (h - box.height) / 2));
+}
+
+/** The page goes to `y`, and stays there through the browser's own putting back of the scroll at load. */
+export function standAt(y: number): void {
+  window.scrollTo(0, y);
+  try { history.replaceState({ ...(history.state ?? {}), cvY: y }, ''); } catch { /* no matter */ }
+  if (document.readyState === 'complete') return;
+  window.addEventListener('load', () => requestAnimationFrame(() => {
+    if (Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
+  }), { once: true });
+}
+
 let unmark = 0;
 /** Out from under the paper, in one dissolve. */
 export function uncover(): void {
@@ -42,6 +84,8 @@ export function initBack(): void {
   // The browser puts the page back where it was by itself; where it has not yet, it goes there now.
   const y = (history.state as { cvY?: unknown } | null)?.cvY;
   if (typeof y === 'number' && Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
+  const last = lastPaintingAt();
+  if (last !== null) standAt(last);
 
   // The pictures on the window, and a little past it either way.
   const h = window.innerHeight;
