@@ -1,4 +1,4 @@
-import { phone, reduceMotion, targetElement } from './env.ts';
+import { phone, reduceMotion, targetElement, viewH } from './env.ts';
 import { scrollSpan } from './pile.ts';
 import { glide } from './glide.ts';
 
@@ -59,7 +59,7 @@ export function initYears(): void {
     // off for reduced motion, but `stack.ts` removes the hero, and a floor held against an opening
     // that never runs would scroll straight past the newest year and put it out of reach
     // altogether.
-    const floor = document.querySelector('[data-hero]') ? window.innerHeight * scrollSpan() + 8 : 0;
+    const floor = document.querySelector('[data-hero]') ? viewH() * scrollSpan() + 8 : 0;
     const ceiling = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     return Math.max(0, Math.min(Math.max(floor, wanted), ceiling));
   };
@@ -92,7 +92,7 @@ export function initYears(): void {
       jumping = true;
 
       // A journey that starts above the opening's end sets the pile unfolding, and the page ends at the opening until it has.
-      const opening = document.querySelector('[data-hero]') !== null && window.scrollY < window.innerHeight * scrollSpan();
+      const opening = document.querySelector('[data-hero]') !== null && window.scrollY < viewH() * scrollSpan();
       const go = () => afterRelayout(() => travel(centreOn(target)));
       go();
 

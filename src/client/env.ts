@@ -3,6 +3,12 @@ export const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)'
 export const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 /** The phone layout: everything below 900px wide. */
 export const phone = window.matchMedia('(max-width: 899px)');
+/**
+ * The window's height as the Artwork opening reads it. On a phone the browser's own bars grow and
+ * shrink as the page scrolls, and with them the window: the opening is measured against the
+ * height with the bars shown, which holds still, so the pile does not jump when they move.
+ */
+export const viewH = (): number => (phone.matches ? document.documentElement.clientHeight : window.innerHeight);
 /** The gallery's opening is running: the paintings cannot be pointed at, and nothing else under the pointer scrolls. */
 export const piling = (): boolean => document.documentElement.classList.contains('stack-running');
 
