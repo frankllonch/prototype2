@@ -306,6 +306,15 @@ body.is-locked { overflow: hidden; }
 /* Evenly spaced, and the sheet says how far apart: 75px of 1866, four times
    over, to within a pixel each time. */
 .menu { display: flex; justify-content: flex-end; gap: clamp(1rem, 4.019vw, 4.7rem); }
+/* A name in the bar never breaks across lines: on a narrow computer window the
+   gaps close up instead, so the bar still fits on one line down to the phone's 900. */
+.wordmark, .top-soon, .menu a { white-space: nowrap; }
+@media (min-width: 900px) and (max-width: 1099px) {
+  .menu { gap: 2.6vw; }
+}
+@media (min-width: 900px) and (max-width: 999px) {
+  .menu { gap: 2.1vw; }
+}
 /* Source colours chosen so that, over white, they resolve to the indigo and to a
    softer tint of it. */
 /* These are the inverses, not the colours. */
