@@ -890,3 +890,21 @@ html:not(.js) .plates-figure { position: static; opacity: 1; }
 @media (min-width: 900px) {
   .reel-count { display: none; }
 }
+
+/* A sheet moves only up and down: a sideways swipe on its text does not slide
+   it (Frank, 14 Dec). The photograph's own swipe (client/figures.ts) still
+   turns the reel, since it reads the touch rather than the scroll. */
+.panel { overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }
+
+/* On a phone the reel keeps the height of its tallest photograph, so turning
+   it never moves the text under it: every photograph stands in the same cell,
+   the others hidden rather than taken out, and each is centred in the cell
+   (Frank, 14 Dec). */
+@media (max-width: 899px) {
+  html.js .panel > .sheet .sheet-frame,
+  html.js .panel > .plates .plates-frame { display: grid; align-items: center; }
+  html.js .panel > .sheet .sheet-frame > .sheet-figure,
+  html.js .panel > .plates .plates-frame > .plates-figure { grid-area: 1 / 1; }
+  html.js .panel > .sheet .sheet-figure:not(.is-current),
+  html.js .panel > .plates .plates-figure:not(.is-current) { display: block; visibility: hidden; }
+}
