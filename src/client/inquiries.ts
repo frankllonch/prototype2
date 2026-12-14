@@ -1,4 +1,4 @@
-import { isPlainClick, phone, returnFocus } from './env.ts';
+import { isPlainClick, returnFocus } from './env.ts';
 import { keepScroll, stepBack, stepState } from './panels.ts';
 
 /** Ordering a colour chart. */
@@ -128,9 +128,9 @@ export function initInquiries(): void {
     trigger.addEventListener('click', (event) => {
       if (!isPlainClick(event)) return;
       event.preventDefault();
-      if (phone.matches) history.pushState({ view: 'inquiries' }, '', '#inquiries');
-      else history.replaceState(null, '', '#inquiries');
-      stepped = phone.matches;
+      // A step of its own, so that the browser's Back puts the form away as Close does.
+      if (!stepped) history.pushState({ view: 'inquiries' }, '', '#inquiries');
+      stepped = true;
       open(trigger);
     });
   }

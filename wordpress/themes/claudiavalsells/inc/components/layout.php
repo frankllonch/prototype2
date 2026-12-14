@@ -101,25 +101,11 @@ function cv_about_overlay( bool $open = false ): string {
 	$out .= '</div></div>' . $a['rest'] . '</div>'
 		. '<div class="about-record">';
 
-	$others = [];
-	foreach ( $a['record'] as $group ) {
-		if ( ! $group['wide'] ) {
-			$others[] = $group['shows'];
-		}
-	}
 	foreach ( $a['record'] as $group ) {
 		$out .= '<section class="about-shows' . ( $group['wide'] ? ' is-wide' : '' ) . '">'
 			. '<h3 class="about-label">' . esc_html( $group['heading'] ) . '</h3>';
-		if ( $group['wide'] ) {
-			$n    = cv_about_first_column( $group['shows'], $others );
-			$out .= '<div class="about-show-columns">' . cv_about_show_list( array_slice( $group['shows'], 0, $n ) );
-			if ( $n < count( $group['shows'] ) ) {
-				$out .= cv_about_show_list( array_slice( $group['shows'], $n ) );
-			}
-			$out .= '</div>';
-		} else {
-			$out .= cv_about_show_list( $group['shows'] );
-		}
+		// The fairs in two columns read along each row, left to right, then down.
+		$out .= cv_about_show_list( $group['shows'], $group['wide'] ? ' about-show-columns' : '' );
 		$out .= '</section>';
 	}
 	if ( $a['collections'] ) {
@@ -217,8 +203,8 @@ function cv_about_reel_sizes( int $id ): string {
 	return sprintf( '(max-width: 1097px) %dpx, %svw', (int) round( 120 * $ratio ), number_format( 10.9375 * $ratio, 1, '.', '' ) );
 }
 
-function cv_about_show_list( array $shows ): string {
-	$out = '<ul class="about-show-list">';
+function cv_about_show_list( array $shows, string $extra = '' ): string {
+	$out = '<ul class="about-show-list' . $extra . '">';
 	foreach ( $shows as $show ) {
 		// A line between the parts, as the static page has, for the quote-mark pass.
 		$inner = '<span class="about-show-when">' . esc_html( $show['when'] ) . "</span>\n"
@@ -232,42 +218,6 @@ function cv_about_show_list( array $shows ): string {
 		$out .= '<li class="about-show">' . cv_located( $inner, (string) ( $show['row'] ?? '' ) ) . '</li>';
 	}
 	return $out . '</ul>';
-}
-
-/**
- * How many of a two-column list stand in its first column: filled until it is
- * level with the longest of the other columns, and never fewer than would leave
- * the second the taller.
- */
-function cv_about_first_column( array $shows, array $others ): int {
-	$entry = function ( array $s ): float {
-		$parts = array_merge( [ $s['when'], $s['title'] ], $s['lines'] ?? [], $s['places'] ?? [] );
-		$h     = 0.0;
-		foreach ( array_values( $parts ) as $i => $part ) {
-			$h += ( $i ? 22.75 : 20 ) + substr_count( (string) $part, "\n" ) * 20;
-		}
-		return $h;
-	};
-	$column = function ( array $list ) use ( $entry ): float {
-		$h = 0.0;
-		foreach ( array_values( $list ) as $i => $s ) {
-			$h += $entry( $s ) + ( $i ? 65.5 : 0 );
-		}
-		return $h;
-	};
-	$level = 0.0;
-	foreach ( $others as $list ) {
-		$level = max( $level, $column( $list ) );
-	}
-	$height = 0.0;
-	$shows  = array_values( $shows );
-	foreach ( $shows as $i => $s ) {
-		$height += $entry( $s ) + ( $i ? 65.5 : 0 );
-		if ( $height >= $level && $height >= $column( array_slice( $shows, $i + 1 ) ) ) {
-			return $i + 1;
-		}
-	}
-	return count( $shows );
 }
 
 function cv_lightbox(): string {

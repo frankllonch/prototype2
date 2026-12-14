@@ -1,5 +1,6 @@
 import { isPlainClick, phone, reduceMotion, targetElement } from './env.ts';
 import { OUT_MS } from './transitions.ts';
+import { notePainting } from './back.ts';
 
 /** Leaving a painting the way you came: a step back, not a fresh gallery. */
 const BEHIND = 'cv-gallery-behind';
@@ -22,6 +23,7 @@ function backStepsBack(): void {
   // The page's two corners at the top — the section's name and Close — both lead back to the
   // gallery.
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.detail-back')];
+  if (links.length) notePainting(new URL(links[0]!.href).pathname);
   if (!links.length || !galleryIsBehind(links[0]!)) return;
 
   for (const back of links) back.addEventListener('click', (event) => {

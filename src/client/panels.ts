@@ -151,9 +151,10 @@ export function initPanels(): void {
       const own = panel.dataset.panelUrl;
       const here = own !== undefined && (!phone.matches || new URL(own, location.href).pathname.startsWith(index));
       const url = here ? own : `#${id}`;
-      // One step per panel.
+      // One step per panel, so that the browser's Back closes it as Close does, rather than leaving
+      // the page. On a computer a panel raised over another takes its place, on the same step.
       const over = phone.matches && open && open !== panel ? open : null;
-      if (phone.matches && (!open || over)) {
+      if (!open || over) {
         history.pushState(over ? { panel: id, over: over.id } : { panel: id }, '', url);
         stepped = true;
       } else history.replaceState(stepped ? { panel: id } : null, '', url);

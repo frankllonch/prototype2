@@ -783,3 +783,41 @@ html.stack-pinned main + .site-foot {
     display: none;
   }
 }
+/* Exhibitions' kinds at the top, a way straight down to each group (client/jump.ts).
+   Set as the bar is, over the rows' column, and taking no room: the list below
+   starts where it always has, level with Commissioned. --jump-above is how far
+   its top stands above SOLO SHOWS'. */
+.exh-jump {
+  --jump-above: 6.25vw;
+  position: relative;
+  top: calc(-1 * var(--jump-above));
+  height: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em clamp(1rem, 4.019vw, 4.7rem);
+  padding-left: 25.53%;
+  font-size: var(--type-menu);
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.exh-jump a {
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--hover) var(--ease);
+}
+.exh-jump a:is(:hover, :focus-visible) { color: var(--exh-hover); }
+/* Where a group comes to stand once glided to: just under the bar. */
+.exh-list .xgroup { scroll-margin-top: calc(var(--bar) + 2rem); }
+@media (max-width: 899px) {
+  .exh-jump {
+    --jump-above: calc(34 * var(--p));
+    padding-left: 0;
+    justify-content: space-between;
+    gap: calc(8 * var(--p));
+    font-size: calc(10 * var(--p));
+    letter-spacing: 0.04em;
+  }
+  .exh-list .xgroup { scroll-margin-top: calc(var(--bar) + 16 * var(--p)); }
+}
