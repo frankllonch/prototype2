@@ -809,7 +809,7 @@ html.stack-pinned main + .site-foot {
 }
 .exh-jump a:is(:hover, :focus-visible) { color: var(--exh-hover); }
 /* Where a group comes to stand once glided to: just under the bar. */
-.exh-list .xgroup { scroll-margin-top: calc(var(--bar) + 2rem); }
+.xlist .xgroup { scroll-margin-top: calc(var(--bar) + 2rem); }
 @media (max-width: 899px) {
   .exh-jump {
     --jump-above: calc(34 * var(--p));
@@ -819,5 +819,5 @@ html.stack-pinned main + .site-foot {
     font-size: calc(10 * var(--p));
     letter-spacing: 0.04em;
   }
-  .exh-list .xgroup { scroll-margin-top: calc(var(--bar) + 16 * var(--p)); }
+  .xlist .xgroup { scroll-margin-top: calc(var(--bar) + 16 * var(--p)); }
 }

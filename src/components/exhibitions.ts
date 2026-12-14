@@ -24,9 +24,9 @@ export const groupId = (name: string): string => name.toLowerCase().replace(/[^a
  * the private collections are found without scrolling past everything else
  * (Claudia, 14 Dec). `client/jump.ts` glides there.
  */
-function jump(names: readonly string[]): Html {
-  return html`<nav class="exh-jump" aria-label="Exhibitions by kind">
-    ${join(names.map((name) => html`<a class="hrow" href="#${groupId(name)}" data-jump>${name}</a>`))}
+export function jump(names: readonly string[], label = 'Exhibitions by kind', idOf = groupId): Html {
+  return html`<nav class="exh-jump" aria-label="${label}">
+    ${join(names.map((name) => html`<a class="hrow" href="#${idOf(name)}" data-jump>${name}</a>`))}
   </nav>`;
 }
 
