@@ -406,33 +406,6 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
   .year-label { display: block; margin: 0; color: inherit; }
 }
 
-/* THE PHONE'S EDGES WHILE THE PILE UNFOLDS — Safari on an iPhone draws the page under the status
-   bar and the toolbar but cuts everything `position: fixed` at the window's inner edges, so the
-   pinned grid's paintings ended on a hard line under the notch, white paper above it. A short
-   fade of paper at each fixed edge lets them dissolve into that paper instead. --edge-fade is
-   how far it reaches. Touch screens only, and only while the grid is pinned (client/stack.ts). */
-@media (hover: none) and (pointer: coarse) {
-  html.stack-pinned body::before,
-  html.stack-pinned body::after {
-    --edge-fade: 28px;
-    content: '';
-    position: fixed;
-    left: 0;
-    right: 0;
-    z-index: 20;
-    height: var(--edge-fade);
-    pointer-events: none;
-  }
-  html.stack-pinned body::before {
-    top: 0;
-    background: linear-gradient(var(--paper), rgb(255 255 255 / 0));
-  }
-  html.stack-pinned body::after {
-    bottom: 0;
-    background: linear-gradient(rgb(255 255 255 / 0), var(--paper));
-  }
-}
-
 /* The Gallery's opening scatters the paintings past the right edge of the
    screen, and those transformed tiles widened the page, so it could be slid
    sideways while it was still loading. */
