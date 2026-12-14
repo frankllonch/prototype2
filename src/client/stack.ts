@@ -1,6 +1,6 @@
-import { phone, reduceMotion, targetElement } from './env.ts';
+import { phone, reduceMotion, targetElement, viewH } from './env.ts';
 import { coasting, glide, wheelSpeed } from './glide.ts';
-import { CAP, MOTION, PACE, SCATTER, WATER, scrollSpan, seeded } from './pile.ts';
+import { CAP, MOTION, PACE, SCATTER, SCATTER_PHONE, WATER, scrollSpan, seeded } from './pile.ts';
 import { arrived } from './arrive.ts';
 import { freeThumb, holdThumb, moveThumb } from './scrollbar.ts';
 
@@ -12,7 +12,7 @@ import { freeThumb, holdThumb, moveThumb } from './scrollbar.ts';
 /* The opening's settings live in client/pile.ts. */
 export const SCROLL_SPAN = scrollSpan();
 /** Where a glide into the gallery lands: a little past the opening's end, as a whole pixel short of it leaves the grid unsettled. */
-export const gridAt = (): number => Math.ceil(window.innerHeight * SCROLL_SPAN) + 8;
+export const gridAt = (): number => Math.ceil(viewH() * SCROLL_SPAN) + 8;
 /** Where the page ends while the opening runs: it cannot be scrolled past until the paintings are in. */
 const wallAt = (h: number): number => Math.ceil(h * SCROLL_SPAN) + Math.max(8, Math.round(h * PACE.slack));
 const WATCHDOG = 4000;      // ms: if the pile cannot be measured by now, show the grid
@@ -57,8 +57,8 @@ export function initStack(): void {
   const every = [...grid.querySelectorAll<HTMLElement>('.tile')];
   const tiles = every.slice(0, CAP.most);
   for (const tile of every.slice(CAP.most)) tile.classList.add('is-after');
-  // Nor on a phone: the gallery there is two plain columns, there from the start (05-artwork.css).
-  if (!tiles.length || reduceMotion.matches || phone.matches) { freed(); hero.remove(); reveal(); return; }
+  // A phone has the same opening, unfolding into its two columns (05-artwork.css).
+  if (!tiles.length || reduceMotion.matches) { freed(); hero.remove(); reveal(); return; }
 
   /* Coming back from a painting: the grid at once, where the reader left it, and the pile still above it. */
   const entry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
@@ -136,7 +136,7 @@ export function initStack(): void {
     hero.style.height = `${stage.run}px`;
     holdThumb(stage.whole, scroll);
     layer();
-    place(Math.max(scroll + lead, Math.min(unfold * window.innerHeight * SCROLL_SPAN, stood)));
+    place(Math.max(scroll + lead, Math.min(unfold * viewH() * SCROLL_SPAN, stood)));
   };
   const unpin = () => {
     if (!pinned) return;
@@ -290,7 +290,7 @@ export function initStack(): void {
     pictures = live.map((tile) => pictureOf.get(tile)!);
     imgs = live.map((tile) => tile.querySelector('img'));
     read = [];
-    const h = window.innerHeight;
+    const h = viewH();
     const scroll = window.scrollY;
 
     // The pile rises into the page on arrival (THE CONTENT RISING, 00-base.css), which moves the
@@ -300,7 +300,7 @@ export function initStack(): void {
     const vw = window.innerWidth;
     const seed = MOTION.seed * 7919;
     const wait = seeded(seed + 17);
-    const size = h * SCATTER.size;
+    const size = h * (phone.matches ? SCATTER_PHONE.size : SCATTER.size);
     const box = grid.getBoundingClientRect();
     const wall = wallAt(h);
     stage = { top: box.top - lift + scroll, left: box.left, width: box.width, whole: root.scrollHeight, run: wall + h };
@@ -419,7 +419,7 @@ export function initStack(): void {
     if (!measured) { measure(); if (!measured) return; }
 
     // Read once, before anything is written: a read after a write is a style pass of its own.
-    const h = window.innerHeight;
+    const h = viewH();
     const vw = window.innerWidth;
     const scroll = window.scrollY;
     const span = h * SCROLL_SPAN;
@@ -675,19 +675,22 @@ export function initStack(): void {
   }
 
   window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', relayout, { passive: true });
+  /* On a phone the bars coming and going resize the window, but not the opening (viewH): nothing to measure again. */
+  let size = `${window.innerWidth}x${viewH()}`;
+  window.addEventListener('resize', () => {
+    const now = `${window.innerWidth}x${viewH()}`;
+    if (phone.matches && now === size) return;
+    size = now;
+    relayout();
+  }, { passive: true });
   // The grid can change shape under the pile (density).
   grid.addEventListener('gridchange', relayoutAfterResize);
   window.addEventListener('load', relayout);
   void document.fonts.ready.then(relayout);
 
-  // A tablet turned upright, or a window drawn in below 900px: the gallery becomes the phone's two
-  // columns, which have no pile.
-  phone.addEventListener('change', () => {
-    if (!phone.matches || disabled) return;
-    giveUp();
-    hero.remove();
-  });
+  // A tablet turned upright, or a window drawn in below 900px: the paintings unfold into the
+  // phone's two columns instead, measured again.
+  phone.addEventListener('change', relayoutAfterResize);
 
   relayout();
 }

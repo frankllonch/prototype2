@@ -1,3 +1,4 @@
+import { viewH } from './env.ts';
 import { glide, topOf } from './glide.ts';
 import { SCROLL_SPAN, gridAt, pileReady } from './stack.ts';
 
@@ -28,7 +29,7 @@ export function initScrollCue(): void {
    */
   if (document.querySelector('[data-stack]')) {
     threshold = () => (document.querySelector('[data-hero]')
-      ? window.innerHeight * SCROLL_SPAN - 2
+      ? viewH() * SCROLL_SPAN - 2
       : window.innerHeight * 0.1);
   }
 
