@@ -5,6 +5,12 @@
 
 /* The paintings thrown across the window: how far, in windows; their height, in window heights (repeated in the theme's cv_pile_sizes()); the first year shown. */
 export const SCATTER = { spreadX: 1.2, spreadY: 0.95, size: 0.24, since: 2021 };
+/*
+ * On a phone (under 900px wide) the window is tall and narrow: a painting a quarter of its height
+ * would be half its width. The pile there is drawn smaller, so it covers the window about as
+ * thickly as it does a computer's.
+ */
+export const SCATTER_PHONE = { size: 0.13 };
 
 /*
  * THE CAP — how many paintings, the newest first, the opening holds: fetched before the scroll is

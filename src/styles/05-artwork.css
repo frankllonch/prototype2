@@ -302,9 +302,6 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
     --wall-row: calc(10 * var(--p));
     --wall-foot: calc(120 * var(--p));
   }
-  /* The runway the pile unfolds over: gone before the script takes it out. */
-  .hero[data-hero] { display: none; }
-
   .grid[data-stack],
   html.js .hero[data-hero] + .grid[data-stack] {
     display: grid;
@@ -313,6 +310,14 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
     /* A pair of different shapes stands on one middle line, as on the wall. */
     align-items: center;
     padding: var(--wall-top) var(--wall-pad) calc(var(--wall-foot) + env(safe-area-inset-bottom, 0px));
+  }
+  /* After the runway the pile unfolds over (client/stack.ts): the first row lands just under the
+     bar, where it stands without the opening, once the scroll has laid the paintings in. 145 is
+     MOTION.span in client/pile.ts, in hundredths of the window with the browser's bars shown;
+     the runway itself (.hero) is 100vh. */
+  html.js .hero[data-hero] + .grid[data-stack] {
+    padding-top: calc(45vh + var(--wall-top));
+    padding-top: calc(145svh - 100vh + var(--wall-top));
   }
   .grid[data-stack]::after { content: none; }
   /* Every painting a column wide, whatever size it was drawn at to scale. */
@@ -327,9 +332,8 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
   .grid[data-stack] .tile:hover img,
   .grid[data-stack] .tile:focus-visible img { filter: none; opacity: 1; }
 
-  /* Sizes and scale mean nothing in two fixed columns, and the chevron announced the pile. */
+  /* Sizes and scale mean nothing in two fixed columns. The chevron stays: it announces the pile. */
   .controls { display: none; }
-  .side-row ~ .scroll-cue { display: none; }
 
 }
 
@@ -408,6 +412,22 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
   }
   .year-swatch { display: none; }
   .year-label { display: block; margin: 0; color: inherit; }
+}
+
+/* While the pile unfolds the phone's years and Inquiries wait, as the computer's row does
+   (03-years.css), and come in once the paintings are in their columns. */
+@media (max-width: 899px) {
+  html.js.stack-running .years,
+  html.js.stack-running .side-inquiries {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: none;
+  }
+  html.js.stack-settled .years,
+  html.js.stack-settled .side-inquiries {
+    transition: opacity 0.8s var(--ease), visibility 0s;
+  }
 }
 
 /* The Gallery's opening scatters the paintings past the right edge of the
