@@ -341,7 +341,7 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
    THE YEAR WHEEL — the phone's years, every knob here. */
 @media (max-width: 899px) {
   .years {
-    --wheel-type: calc(19.6 * var(--p));   /* 28 until 14 Dec, 30% smaller (Frank) */
+    --wheel-type: calc(78.4 * var(--p));   /* 28 until 14 Dec, then 19.6; four times that later that day (Frank) */
     --wheel-gap: calc(32 * var(--p));
     --wheel-foot: calc(18 * var(--p));
     --wheel-zoom: 1.25;
@@ -371,11 +371,7 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     mix-blend-mode: difference;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    animation: none;
-    transition: none;
+    /* Shown and hidden as the computer's years are (03-years.css): only once the opening is over. */
   }
   .years::-webkit-scrollbar { display: none; }
   .year {
@@ -398,35 +394,42 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
     z-index: 30;
     top: auto;
     left: 50%;
-    bottom: calc(18 * var(--p) * 2 + 19.6 * var(--p) * 1.25 + env(safe-area-inset-bottom, 0px));
+    bottom: calc(18 * var(--p) * 2 + 78.4 * var(--p) * 1.25 + env(safe-area-inset-bottom, 0px));
     margin: 0;
     transform: translateX(-50%);
     font-size: calc(14.7 * var(--p));   /* 21 until 14 Dec, 30% smaller (Frank) */
     color: #fff;
     mix-blend-mode: difference;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    animation: none;
     -webkit-tap-highlight-color: transparent;
   }
   .year-swatch { display: none; }
   .year-label { display: block; margin: 0; color: inherit; }
 }
 
-/* While the pile unfolds the phone's years and Inquiries wait, as the computer's row does
-   (03-years.css), and come in once the paintings are in their columns. */
-@media (max-width: 899px) {
-  html.js.stack-running .years,
-  html.js.stack-running .side-inquiries {
-    opacity: 0;
-    visibility: hidden;
+/* THE PHONE'S EDGES WHILE THE PILE UNFOLDS — Safari on an iPhone draws the page under the status
+   bar and the toolbar but cuts everything `position: fixed` at the window's inner edges, so the
+   pinned grid's paintings ended on a hard line under the notch, white paper above it. A short
+   fade of paper at each fixed edge lets them dissolve into that paper instead. --edge-fade is
+   how far it reaches. Touch screens only, and only while the grid is pinned (client/stack.ts). */
+@media (hover: none) and (pointer: coarse) {
+  html.stack-pinned body::before,
+  html.stack-pinned body::after {
+    --edge-fade: 28px;
+    content: '';
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    height: var(--edge-fade);
     pointer-events: none;
-    transition: none;
   }
-  html.js.stack-settled .years,
-  html.js.stack-settled .side-inquiries {
-    transition: opacity 0.8s var(--ease), visibility 0s;
+  html.stack-pinned body::before {
+    top: 0;
+    background: linear-gradient(var(--paper), rgb(255 255 255 / 0));
+  }
+  html.stack-pinned body::after {
+    bottom: 0;
+    background: linear-gradient(rgb(255 255 255 / 0), var(--paper));
   }
 }
 
