@@ -201,3 +201,6 @@ html:has(.cursor.is-visible) .ball.is-on {
     display: none;
   }
 }
+
+/* Out of sight for the moment Safari takes its picture of the page for Back (client/panels.ts). */
+html.is-snapshot .ball { visibility: hidden !important; transition: none !important; }

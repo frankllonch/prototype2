@@ -4,6 +4,9 @@ import { isPlainClick, phone, returnFocus } from './env.ts';
 export type Step = { panel?: string; over?: string; view?: string; at?: number };
 export const stepState = (): Step => (history.state ?? {}) as Step;
 
+/** Safari, on a Mac or an iPhone: not Chrome, Edge or anything else built on WebKit's name. */
+const safari = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|FxiOS|Edg/.test(navigator.userAgent);
+
 let leaving = false;
 /** Back over a step, once. */
 export function stepBack(): void {
@@ -155,9 +158,30 @@ export function initPanels(): void {
       // the page. On a computer a panel raised over another takes its place, on the same step.
       const over = phone.matches && open && open !== panel ? open : null;
       if (!open || over) {
-        history.pushState(over ? { panel: id, over: over.id } : { panel: id }, '', url);
-        stepped = true;
-      } else history.replaceState(stepped ? { panel: id } : null, '', url);
+        const step = () => {
+          history.pushState(over ? { panel: id, over: over.id } : { panel: id }, '', url);
+          stepped = true;
+          opener = trigger;
+          show(id, false, over);
+        };
+        /*
+         * Safari keeps a picture of the page as it stands when the step is made, and slides it back
+         * in on a trackpad swipe Back: with the pointer's ball in it, swollen from the click (Frank,
+         * 14 Dec). So the ball is put out of sight first, and the step made once that is drawn.
+         */
+        if (safari && document.querySelector('.ball.is-on')) {
+          const root = document.documentElement;
+          root.classList.add('is-snapshot');
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            step();
+            requestAnimationFrame(() => root.classList.remove('is-snapshot'));
+          }));
+          return;
+        }
+        step();
+        return;
+      }
+      history.replaceState(stepped ? { panel: id } : null, '', url);
       opener = trigger;
       show(id, false, over);
     });
