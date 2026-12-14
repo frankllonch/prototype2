@@ -341,7 +341,7 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
    THE YEAR WHEEL — the phone's years, every knob here. */
 @media (max-width: 899px) {
   .years {
-    --wheel-type: calc(78.4 * var(--p));   /* 28 until 14 Dec, then 19.6; four times that later that day (Frank) */
+    --wheel-type: calc(19.6 * var(--p));   /* 28 until 14 Dec, 30% smaller (Frank); 4x tried that evening, too big */
     --wheel-gap: calc(32 * var(--p));
     --wheel-foot: calc(18 * var(--p));
     --wheel-zoom: 1.25;
@@ -394,7 +394,7 @@ html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
     z-index: 30;
     top: auto;
     left: 50%;
-    bottom: calc(18 * var(--p) * 2 + 78.4 * var(--p) * 1.25 + env(safe-area-inset-bottom, 0px));
+    bottom: calc(18 * var(--p) * 2 + 19.6 * var(--p) * 1.25 + env(safe-area-inset-bottom, 0px));
     margin: 0;
     transform: translateX(-50%);
     font-size: calc(14.7 * var(--p));   /* 21 until 14 Dec, 30% smaller (Frank) */
