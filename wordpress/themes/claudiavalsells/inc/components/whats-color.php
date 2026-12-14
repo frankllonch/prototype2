@@ -46,7 +46,7 @@ function cv_wc_opening( array $editions ): string {
 			. cv_wc_names( $edition['roster'] ?: $edition['participants'] )
 			. '</div></section>';
 	}
-	return $out . cv_wc_texts( $editions ) . '</div>';
+	return $out . '</div>';
 }
 
 /** The note above the names, with the question in its band — note() in whats-color.ts. */
@@ -104,34 +104,6 @@ function cv_wc_note( string $text ): string {
 	return $out . '</div></div></section>';
 }
 
-/**
- * The three editions' writing at the foot of the opening view, newest first, III
- * to I, in the order of the rosters above: a heading line, then the text cut
- * where the start-page sheet cuts it, the rest behind "Read more".
- */
-function cv_wc_texts( array $editions ): string {
-	$out = '<section class="wc-texts" aria-label="About the three editions">';
-	foreach ( $editions as $edition ) {
-		$o = $edition['opening'];
-		if ( ! $o ) {
-			continue;
-		}
-		$head  = '<p class="wc-text-head"><a href="' . esc_url( $edition['url'] ) . '">' . esc_html( $o['heading'] ) . '</a></p>';
-		$paras = function ( array $list, string $button ): string {
-			$html = '';
-			foreach ( $list as $i => $para ) {
-				$html .= '<p>' . $para . ( count( $list ) - 1 === $i ? ' ' . $button : '' ) . '</p>';
-			}
-			return $html;
-		};
-		$out .= '<div class="wc-text" data-edition="' . esc_attr( strtolower( $edition['numeral'] ) ) . '" style="--wc-text-align: ' . esc_attr( $o['align'] ) . '">'
-			. '<div class="wc-text-closed">' . $head . $paras( $o['teaser'], '<button type="button" class="wc-more" aria-expanded="false">Read more...</button>' ) . '</div>'
-			. '<div class="wc-text-open">' . $head . $paras( $o['full'], '<button type="button" class="wc-less">Read less</button>' ) . '</div>'
-			. '</div>';
-	}
-	return $out . '</section>';
-}
-
 /** 'AC071 Pompeian red', or just the name where there is no code (edition II). */
 function cv_wc_colour_line( array $p ): string {
 	return implode( ' ', array_filter( [ $p['code'], $p['colourName'] ], 'strlen' ) );
@@ -175,8 +147,36 @@ function cv_wc_edition( array $edition ): string {
 		. cv_wc_chart( $edition );
 	// The line the phone sheets close an edition on.
 	$about = cv_about();
-	return $out . '<p class="wc-foot"><b>' . esc_html( $about['card']['name'] ) . '</b> ' . esc_html( $about['copyright'] ) . '</p></div>';
+	return $out . '<p class="wc-foot"><b>' . esc_html( $about['card']['name'] ) . '</b> ' . esc_html( $about['copyright'] ) . '</p></div>'
+		. '<script>' . CV_WC_EDITION_TOP . '</script>';
 }
+
+/**
+ * Where an edition's page opens on a computer: numeral, names and photo row
+ * set a little above the middle of the window — EDITION_TOP in whats-color.ts,
+ * word for word.
+ */
+const CV_WC_EDITION_TOP = <<<'JS'
+(function (ed) {
+  var ED_ABOVE = 0.7, ED_MIN = 32;
+  var wide = matchMedia('(min-width: 900px)');
+  function set() {
+    ed.style.paddingTop = '';
+    if (!wide.matches) return;
+    var n = ed.querySelector('.wc-numeral'), s = ed.querySelector('.wc-strip');
+    if (!n || !s) return;
+    var most = parseFloat(getComputedStyle(ed).paddingTop);
+    var block = s.getBoundingClientRect().bottom - n.getBoundingClientRect().top;
+    ed.style.paddingTop = 'var(--bar)';
+    var bar = parseFloat(getComputedStyle(ed).paddingTop);
+    var gap = Math.max(ED_MIN, (innerHeight - bar - block) * ED_ABOVE);
+    ed.style.paddingTop = Math.min(most, bar + gap) + 'px';
+  }
+  set();
+  addEventListener('resize', set);
+  if (document.fonts) document.fonts.ready.then(set);
+})(document.currentScript.previousElementSibling)
+JS;
 
 /**
  * The edition's colour chart, at the very foot of its page — chart() in

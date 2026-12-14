@@ -188,7 +188,7 @@ export function startPage(): Html {
   });
 }
 
-/** What's Color?: the note, everyone who has answered by edition, and the three editions' writing. */
+/** What's Color?: the note and everyone who has answered, by edition. */
 export function whatsColorPage(): Html {
   return layout({
     title: 'What’s Color?',
