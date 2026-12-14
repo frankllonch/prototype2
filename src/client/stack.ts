@@ -53,10 +53,11 @@ export function initStack(): void {
   // Safari's own layers for the paintings a chosen year pushes back (01-grid.css, .is-webkit).
   if (webkit) grid.classList.add('is-webkit');
 
-  // The opening holds the newest CAP.most paintings; the older ones are only in the grid below it.
+  // The opening holds the newest CAP.most paintings (fewer on a phone); the older ones are only in the grid below it.
+  const cap = phone.matches ? SCATTER_PHONE : CAP;
   const every = [...grid.querySelectorAll<HTMLElement>('.tile')];
-  const tiles = every.slice(0, CAP.most);
-  for (const tile of every.slice(CAP.most)) tile.classList.add('is-after');
+  const tiles = every.slice(0, cap.most);
+  for (const tile of every.slice(cap.most)) tile.classList.add('is-after');
   // A phone has the same opening, unfolding into its two columns (05-artwork.css).
   if (!tiles.length || reduceMotion.matches) { freed(); hero.remove(); reveal(); return; }
 
@@ -308,8 +309,8 @@ export function initStack(): void {
     targets = live.map((tile, i) => {
       const r = tile.getBoundingClientRect();
       // Paintings from before `since` are not thrown: they wait unseen at the centre.
-      // And no more than CAP.thrown of them, the newest.
-      const shown = Number(tile.dataset.year) >= SCATTER.since && tiles.indexOf(tile) < CAP.thrown;
+      // And no more than CAP.thrown of them (SCATTER_PHONE.thrown on a phone), the newest.
+      const shown = Number(tile.dataset.year) >= SCATTER.since && tiles.indexOf(tile) < cap.thrown;
       const rand = seeded(seed + i * 101);
       return {
         tx: r.left + r.width / 2,
