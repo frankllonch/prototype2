@@ -908,3 +908,15 @@ html:not(.js) .plates-figure { position: static; opacity: 1; }
   html.js .panel > .sheet .sheet-figure:not(.is-current),
   html.js .panel > .plates .plates-figure:not(.is-current) { display: block; visibility: hidden; }
 }
+
+/* Frank, 14 Dec: on a computer too the text only goes up and down, never sideways.
+   An exhibition's name runs past the text's column (above), which made the column
+   scroll sideways and cut the name; the column now reaches on towards the photos
+   by that much, empty, so the whole name shows and nothing is left to slide. */
+@media (min-width: 900px) {
+  .sheet.is-show:not(.is-wide-text) .sheet-text {
+    margin-right: calc(var(--f) * -220);
+    padding-right: calc(var(--f) * 220);
+  }
+  .sheet-text { overflow-x: hidden; overscroll-behavior-x: none; }
+}
