@@ -9,10 +9,10 @@ export const SCATTER = { spreadX: 1.2, spreadY: 0.95, size: 0.24, since: 2021 };
  * THE PHONE (under 900px wide, as the page is first opened). The window is tall and narrow: a
  * painting a quarter of its height would be half its width, so the pile is drawn smaller there.
  * And it holds a fifth of the paintings a computer's does (Frank, 14 Dec: the full pile lagged,
- * then half of it still did):
+ * then half of it still did; 36 too few, 15 back):
  * `most` in the opening at all, `thrown` of those across the window, as CAP below.
  */
-export const SCATTER_PHONE = { size: 0.17, most: 36, thrown: 24 };
+export const SCATTER_PHONE = { size: 0.17, most: 51, thrown: 39 };
 
 /*
  * THE CAP — how many paintings, the newest first, the opening holds: fetched before the scroll is
