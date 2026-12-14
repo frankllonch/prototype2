@@ -114,7 +114,36 @@ html.js.stack-running .side-inquiries {
 }
 
 @keyframes control-failsafe {
-  to { opacity: 1; visibility: visible; pointer-events: auto; }
+  to { opacity: 1; visibility: visible; pointer-events: auto; translate: none; }
+}
+
+/* THE ROW RISING — as the paintings come into the grid the years slide up into place from the
+   foot of the screen, and slide back down as the pile gathers again (Frank, 14 Dec). On a
+   computer the whole row moves; on a phone, where the row has no box of its own, the years and
+   Inquiries move together. --row-rise-time is how long it takes. */
+:root { --row-rise-time: 0.9s; }
+@media (min-width: 900px) {
+  html.js .side-row {
+    translate: 0 100%;
+    transition: opacity 0.8s var(--ease), translate var(--row-rise-time) var(--rise-ease), visibility 0s linear 0.8s;
+  }
+  html.js.stack-settled .side-row {
+    translate: none;
+    transition: opacity 0.8s var(--ease), translate var(--row-rise-time) var(--rise-ease), visibility 0s;
+  }
+}
+@media (max-width: 899px) {
+  html.js .years,
+  html.js .side-inquiries {
+    /* The wheel's own height (05-artwork.css), so Inquiries rises with it. */
+    translate: 0 calc(18 * var(--p) * 2 + 19.6 * var(--p) * 1.25 + env(safe-area-inset-bottom, 0px));
+    transition: opacity 0.8s var(--ease), translate var(--row-rise-time) var(--rise-ease), visibility 0s linear 0.8s;
+  }
+  html.js.stack-settled .years,
+  html.js.stack-settled .side-inquiries {
+    translate: none;
+    transition: opacity 0.8s var(--ease), translate var(--row-rise-time) var(--rise-ease), visibility 0s;
+  }
 }
 
 /* On a phone the row has no box of its own: its years and Inquiries stand on
