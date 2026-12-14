@@ -26,6 +26,9 @@ const TRICKLE = 0.2;
 const SHARP = { over: 1.05, each: 2 };
 /** ms: Safari, the way back to the pile: how long a painting still off the window goes before its file is read again. */
 const AHEAD = 500;
+/** On a phone: the least room, in px, between a painting of the pile and the window's top and sides; and how much of its speed one keeps as it bounces off them. */
+const EDGE = 6;
+const BOUNCE = 0.6;
 
 /* THE HOLD — the opening does not scroll until its paintings have arrived; `pileReady` resolves when it may. */
 let freed: () => void = () => undefined;
@@ -306,6 +309,8 @@ export function initStack(): void {
     const wall = wallAt(h);
     stage = { top: box.top - lift + scroll, left: box.left, width: box.width, whole: root.scrollHeight, run: wall + h };
 
+    // On a phone every painting of the pile starts wholly on the window (THE PHONE'S EDGES, below).
+    const inside = phone.matches;
     targets = live.map((tile, i) => {
       const r = tile.getBoundingClientRect();
       // Paintings from before `since` are not thrown: they wait unseen at the centre.
@@ -318,8 +323,8 @@ export function initStack(): void {
         w: r.width,
         h: r.height,
         s: r.height ? size / r.height : 1,
-        ox: shown ? (rand() * 2 - 1) * vw * SCATTER.spreadX / 2 : 0,
-        oy: shown ? (rand() * 2 - 1) * h * SCATTER.spreadY / 2 : 0,
+        ox: shown ? (rand() * 2 - 1) * (inside ? Math.max(0, vw / 2 - (size * r.width) / r.height / 2 - EDGE) : vw * SCATTER.spreadX / 2) : 0,
+        oy: shown ? (rand() * 2 - 1) * (inside ? Math.max(0, h / 2 - size / 2 - EDGE) : h * SCATTER.spreadY / 2) : 0,
         shown,
         // The stagger: each waits its share of the unfold before it moves, in a random order.
         delay: MOTION.stagger * wait(),
@@ -591,6 +596,29 @@ export function initStack(): void {
         }
         dx += (d.x + WATER.bob * Math.sin(sway + d.phase)) * calm;
         dy += (d.y + WATER.bob * Math.cos(sway * 0.83 + d.phase * 1.7)) * calm;
+      }
+      /*
+       * THE PHONE'S EDGES — Safari on an iPhone cuts the pinned grid at the window's edges, under
+       * the notch, so on a phone a painting never crosses the top or the sides: it bounces off
+       * them. Below, the paintings have to leave the window on their way to the grid.
+       */
+      if (phone.matches && e < 1) {
+        const hw = (t.w * s) / 2;
+        const hh = (t.h * s) / 2;
+        const X = t.tx + dx;
+        const Y = t.ty + dy - at;
+        const pushX = Math.max(0, EDGE + hw - X) - Math.max(0, X + hw - (vw - EDGE));
+        const pushY = Math.max(0, EDGE + hh - Y);
+        if (pushX || pushY) {
+          dx += pushX;
+          dy += pushY;
+          const d = drifts.get(tile);
+          if (d) {
+            if (pushX > 0 && d.vx < 0) d.vx = -d.vx * BOUNCE;
+            if (pushX < 0 && d.vx > 0) d.vx = -d.vx * BOUNCE;
+            if (pushY > 0 && d.vy < 0) d.vy = -d.vy * BOUNCE;
+          }
+        }
       }
       // In its place it carries no transform; a value that has not changed is not written again.
       const css = e >= 1 ? '' : `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
