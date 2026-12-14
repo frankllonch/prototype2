@@ -27,7 +27,7 @@ const SHARP = { over: 1.05, each: 2 };
 /** ms: Safari, the way back to the pile: how long a painting still off the window goes before its file is read again. */
 const AHEAD = 500;
 /** On a phone: the least room, in px, between a painting of the pile and the window's top and sides; and how much of its speed one keeps as it bounces off them. */
-const EDGE = 6;
+const EDGE = 2;
 const BOUNCE = 0.6;
 
 /* THE HOLD — the opening does not scroll until its paintings have arrived; `pileReady` resolves when it may. */
