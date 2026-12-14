@@ -172,7 +172,13 @@ export function initPanels(): void {
   document.addEventListener('keydown', (event) => { if (open && event.key === 'Escape') close(); });
 
   // Back from a panel's step closes it; Forward onto one raises it again.
-  window.addEventListener('popstate', () => {
+  window.addEventListener('popstate', (event) => {
+    // The browser has drawn the way back itself (Safari's trackpad swipe): the page it slid in is
+    // the one without the panel, so the panel goes at once rather than fading out over it.
+    if ((event as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition) {
+      document.documentElement.classList.add('is-instant');
+      requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('is-instant')));
+    }
     // Back onto an address this page is never at.
     if (!addresses.has(location.pathname)) { location.reload(); return; }
     const { panel: id, over } = stepState();
