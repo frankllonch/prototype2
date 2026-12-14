@@ -82,6 +82,18 @@ export function initTransitions(): void {
     delete root.dataset.leaveMs;
     target = ''; gone = false; replace = false;
   };
+  /*
+   * Kept by the browser for Back, the page is put away as it will be wanted again, not under the
+   * paper it went out under: what the browser shows first on the way back (its swipe, or the
+   * first frame of the restore) is then the page itself, never a blank sheet.
+   */
+  window.addEventListener('pagehide', (event) => {
+    if (!event.persisted || !root.classList.contains('is-leaving')
+      || root.classList.contains('is-leaving-start') || root.classList.contains('is-leaving-to-start')) return;
+    root.classList.add('arrive-back');
+    root.classList.remove('is-leaving');
+    root.dataset.keptBack = '1';
+  });
   window.addEventListener('pageshow', (event) => {
     /*
      * Back from the back/forward cache, the page was kept under the paper it went out under. It
@@ -89,12 +101,11 @@ export function initTransitions(): void {
      * than all at once. Held for two frames first: a dissolve started in the same moment as the
      * restore is already over by the first frame drawn.
      */
-    if (event.persisted && root.classList.contains('is-leaving')
-      && !root.classList.contains('is-leaving-start') && !root.classList.contains('is-leaving-to-start')) {
-      root.classList.add('arrive-back');
+    if (event.persisted && root.dataset.keptBack) {
+      delete root.dataset.keptBack;
       const last = lastPaintingAt();
       if (last !== null) standAt(last);
-      requestAnimationFrame(() => requestAnimationFrame(uncover));
+      requestAnimationFrame(uncover);
     }
     arrive();
     // Back on the start page from the cache, with the film gone: put it back as it was.

@@ -214,7 +214,8 @@ export function initBall(): void {
     try { at = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch { /* storage refused */ }
     // Only straight after leaving the last page, in a window of the same size.
     if (!at || Date.now() - at.t > 20000 || at.w !== innerWidth || at.h !== innerHeight) return;
-    if (placed && ball.classList.contains('is-on')) return;
+    // Still on, as a page kept whole by the browser left it: only what it is over is asked again.
+    if (placed && ball.classList.contains('is-on')) { hover(document.elementFromPoint(x, y)); return; }
     targetX = x = at.x;
     targetY = y = at.y;
     vx = vy = 0;

@@ -894,7 +894,9 @@ html:not(.js) .plates-figure { position: static; opacity: 1; }
 /* A sheet moves only up and down: a sideways swipe on its text does not slide
    it (Frank, 14 Dec). The photograph's own swipe (client/figures.ts) still
    turns the reel, since it reads the touch rather than the scroll. */
-.panel { overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }
+/* overscroll-behavior-x stays auto: a sideways trackpad swipe goes on to the browser, whose Back
+   closes the sheet (Frank, 14 Dec, Chrome). */
+.panel { overflow-x: hidden; touch-action: pan-y pinch-zoom; }
 
 /* On a phone the reel keeps the height of its tallest photograph, so turning
    it never moves the text under it: every photograph stands in the same cell,
@@ -918,5 +920,8 @@ html:not(.js) .plates-figure { position: static; opacity: 1; }
     margin-right: calc(var(--f) * -220);
     padding-right: calc(var(--f) * 220);
   }
-  .sheet-text { overflow-x: hidden; overscroll-behavior-x: none; }
+  .sheet-text { overflow-x: hidden; overscroll-behavior-x: auto; }
 }
+
+/* The browser drew the way back itself: the panel and its veil go without their fade. */
+html.is-instant :is(.panel, .about, .panel-veil) { transition: none !important; }
