@@ -11,6 +11,7 @@ import { SHOW_GROUPS, kindOf, placeOf, rowId, type Show, type ShowGroup } from '
 export function exhibitionList(shows: readonly Show[], covers: ReadonlyMap<string, ProjectImage>): Html {
   return html`<div class="xlist exh-list">
     <h2 class="sr-only">Exhibitions</h2>
+    ${jump(SHOW_GROUPS.filter((name) => shows.some((s) => s.group === name)))}
     ${join(SHOW_GROUPS.map((name) => group(name, shows.filter((s) => s.group === name), covers)))}
   </div>`;
 }
@@ -23,10 +24,9 @@ export const groupId = (name: string): string => name.toLowerCase().replace(/[^a
  * the private collections are found without scrolling past everything else
  * (Claudia, 14 Dec). `client/jump.ts` glides there.
  */
-// Held back until Frank has reviewed it (PR #215 puts it on Exhibitions and Commissioned).
-export function jump(names: readonly string[]): Html {
-  return html`<nav class="exh-jump" aria-label="Exhibitions by kind">
-    ${join(names.map((name) => html`<a class="hrow" href="#${groupId(name)}" data-jump>${name}</a>`))}
+export function jump(names: readonly string[], label = 'Exhibitions by kind', idOf = groupId): Html {
+  return html`<nav class="exh-jump" aria-label="${label}">
+    ${join(names.map((name) => html`<a class="hrow" href="#${idOf(name)}" data-jump>${name}</a>`))}
   </nav>`;
 }
 

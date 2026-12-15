@@ -1,5 +1,6 @@
 import { html, join, type Html } from './html.ts';
 import { responsiveImage } from './image.ts';
+import { groupId, jump } from './exhibitions.ts';
 import type { GroupedProject, ProjectGroup } from '../content/groups.ts';
 import type { Project, ProjectImage } from '../content/types.ts';
 
@@ -12,12 +13,16 @@ type ReelOf = (project: Project) => readonly ProjectImage[];
  */
 export function commissionedList(groups: readonly ProjectGroup[], reelOf: ReelOf): Html {
   return html`<div class="xlist com-list">
+    ${groups.length > 1 ? jump(groups.map((g) => g.name), 'Commissioned by kind', kindId) : ''}
     ${join(groups.map((section) => group(section, reelOf)))}
   </div>`;
 }
 
+/** A group's anchor, kept apart from the sheets' own (`commissioned-…`). */
+const kindId = (name: string): string => `kind-${groupId(name)}`;
+
 function group(section: ProjectGroup, reelOf: ReelOf): Html {
-  return html`<section class="xgroup">
+  return html`<section class="xgroup" id="${kindId(section.name)}">
     <h2 class="xgroup-name">${section.name}</h2>
     <div class="xrows">
       ${join(

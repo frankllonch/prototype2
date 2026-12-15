@@ -783,21 +783,24 @@ html.stack-pinned main + .site-foot {
     display: none;
   }
 }
-/* Exhibitions' kinds at the top, a way straight down to each group (client/jump.ts).
-   Set as the bar is, over the rows' column, and taking no room: the list below
-   starts where it always has, level with Commissioned. --jump-above is how far
-   its top stands above SOLO SHOWS'. */
+/* The kinds at the top of Exhibitions and Commissioned, as filters (client/jump.ts;
+   Frank's mockup, 15 Dec): over the rows, against the right edge, in the list's
+   semibold without tracking, taking no room, so the list below starts where it
+   always has, level between the two pages. --jump-above is how far its top
+   stands above the first group's name. The kind chosen takes the rows' hover
+   colour; the others step back. */
 .exh-jump {
   --jump-above: 6.25vw;
   position: relative;
   top: calc(-1 * var(--jump-above));
   height: 0;
   display: flex;
+  justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 0.6em clamp(1rem, 4.019vw, 4.7rem);
-  padding-left: 25.53%;
+  gap: 0.6em clamp(1.5rem, 3.9vw, 4.4rem);
   font-size: var(--type-menu);
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -805,19 +808,21 @@ html.stack-pinned main + .site-foot {
   color: inherit;
   text-decoration: none;
   white-space: nowrap;
-  transition: color var(--hover) var(--ease);
+  transition: color var(--hover) var(--ease), opacity 0.5s var(--ease);
 }
-.exh-jump a:is(:hover, :focus-visible) { color: var(--exh-hover); }
+.exh-jump a:is(:hover, :focus-visible), .exh-jump a[aria-current] { color: var(--exh-hover); }
+.exh-jump.is-filtered a:not([aria-current]):not(:hover):not(:focus-visible) { opacity: 0.4; }
+.xlist .xgroup[hidden] { display: none; }
 /* Where a group comes to stand once glided to: just under the bar. */
-.exh-list .xgroup { scroll-margin-top: calc(var(--bar) + 2rem); }
+.xlist .xgroup { scroll-margin-top: calc(var(--bar) + 2rem); }
 @media (max-width: 899px) {
   .exh-jump {
     --jump-above: calc(34 * var(--p));
-    padding-left: 0;
     justify-content: space-between;
     gap: calc(8 * var(--p));
     font-size: calc(10 * var(--p));
-    letter-spacing: 0.04em;
   }
-  .exh-list .xgroup { scroll-margin-top: calc(var(--bar) + 16 * var(--p)); }
+  .xlist .xgroup { scroll-margin-top: calc(var(--bar) + 16 * var(--p)); }
+  /* One kind chosen: its group stands where the first one does. */
+  .exh-list.is-filtered .xgroup { margin-top: 0; }
 }

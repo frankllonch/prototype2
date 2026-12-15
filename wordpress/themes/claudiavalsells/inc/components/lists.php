@@ -50,6 +50,14 @@ function cv_exhibition_list( array $shows, array $collections = [], array $share
 
 	$out = '<div class="xlist exh-list"><h2 class="sr-only">Exhibitions</h2>';
 	$id   = fn( string $name ): string => (string) preg_replace( '/[^a-z]+/', '-', strtolower( $name ) );
+	// The four kinds named at the top, each a way straight down to its group (client/jump.ts).
+	$out .= '<nav class="exh-jump" aria-label="Exhibitions by kind">';
+	foreach ( CV_SHOW_GROUPS as $group => $name ) {
+		if ( array_filter( $rows, fn( $row ) => $row['group'] === $group ) ) {
+			$out .= '<a class="hrow" href="#' . esc_attr( $id( $name ) ) . '" data-jump>' . esc_html( $name ) . '</a>';
+		}
+	}
+	$out .= '</nav>';
 	foreach ( CV_SHOW_GROUPS as $group => $name ) {
 		$mine = array_filter( $rows, fn( $row ) => $row['group'] === $group );
 		if ( ! $mine ) {
@@ -134,8 +142,17 @@ function cv_index_title( string $slug, string $title ): string {
 /** `$groups`: [{name, items: [project arrays]}]. */
 function cv_commissioned_list( array $groups ): string {
 	$out = '<div class="xlist com-list">';
+	// The kinds named at the top, each a way straight down to its group (client/jump.ts).
+	$id = fn( string $name ): string => 'kind-' . preg_replace( '/[^a-z]+/', '-', strtolower( $name ) );
+	if ( count( $groups ) > 1 ) {
+		$out .= '<nav class="exh-jump" aria-label="Commissioned by kind">';
+		foreach ( $groups as $group ) {
+			$out .= '<a class="hrow" href="#' . esc_attr( $id( $group['name'] ) ) . '" data-jump>' . esc_html( $group['name'] ) . '</a>';
+		}
+		$out .= '</nav>';
+	}
 	foreach ( $groups as $group ) {
-		$out .= '<section class="xgroup"><h2 class="xgroup-name">' . esc_html( $group['name'] ) . '</h2><div class="xrows">';
+		$out .= '<section class="xgroup" id="' . esc_attr( $id( $group['name'] ) ) . '"><h2 class="xgroup-name">' . esc_html( $group['name'] ) . '</h2><div class="xrows">';
 		foreach ( $group['items'] as $item ) {
 			// The first photograph of the project's reel, never one set apart.
 			$cover = (int) ( $item['images'][0]['id'] ?? 0 );
