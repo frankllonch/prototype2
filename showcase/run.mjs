@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * The site showcase: the ball cursor walks through the whole site on its own and tries
- * every effect, from a ‘Claudia Valsells’ card that becomes ‘Nova web’ to the credits.
+ * The site showcase. By default a one-minute film of the site's effects, each one big in the
+ * frame and flowing into the next, the ball cursor leading (film.mjs). With --tour, the ball
+ * walks the real site page by page instead (scenes.mjs).
  *
  *   node showcase/run.mjs                  watch it play in a browser window
  *   node showcase/run.mjs --record         record it too (showcase/out/showcase-reel.mp4)
@@ -17,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { serve } from './lib/server.mjs';
 import { Hand } from './lib/hand.mjs';
 import { startRecording, encode } from './lib/recorder.mjs';
-import { SCENES } from './scenes.mjs';
+
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -76,6 +77,7 @@ const hand = new Hand(page, { pace });
 const go = async (p, { wait = 'load' } = {}) => { await page.goto(origin + p, { waitUntil: wait }); };
 const tools = { page, hand, origin, go, format, wait: (ms) => hand.wait(ms) };
 
+const { SCENES } = await import(flag('tour') ? './scenes.mjs' : './film.mjs');
 const scenes = only ? SCENES.filter((s) => only.split(',').includes(s.name)) : SCENES;
 let recording = null;
 try {

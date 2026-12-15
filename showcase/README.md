@@ -1,9 +1,15 @@
 # Showcase
 
-A self-running tour of the site for the launch reel. The ball cursor is the thread: it
-types in on a ‘Claudia Valsells’ card that becomes ‘Nova web’, clicks through, and tries
-every effect on the real site with the real content, then ends on ‘Link a la bio’ →
-‘Esperem que us agradi’ → a black card with the credits.
+The launch reel: a film under a minute of the site's effects, each one big in the frame and
+flowing into the next, the ball cursor leading. ‘Claudia Valsells’ → sweep → ‘Nova web’ →
+click; the paintings arrive one by one into the pile, the scroll deals them into the grid,
+the pointer becomes the caption, density and to scale, the tilt, the sweep down the menu,
+the switchover, About written by the scroll, Read more written in; then ‘Link a la bio’ →
+‘Esperem que us agradi’ → click → black, with the credits. Paintings and texts are read from
+the built site (pages/film.html, film.js, film.css; the steps in film.mjs).
+
+`--tour` plays the older version instead: the ball walking the real site page by page
+(scenes.mjs).
 
 The pointer is moved with real mouse events, so everything answers exactly as it does
 for a visitor (the ball, its wobble on click, the sweep, the names over paintings, the tilt).
@@ -33,9 +39,7 @@ It serves `dist/` itself on port 4400, so localhost:4321 can keep running.
 
 ## Change the film
 
-- `scenes.mjs`: the scenes, in order. Each one is a few lines: where the ball goes, what it
+- `film.mjs`: the film's steps, in order (scenes.mjs for --tour). Each one is a few lines: where the ball goes, what it
   clicks, how long it waits. Change texts, order and timings there.
-- `pages/intro.html`, `pages/outro.html`: the title cards (texts in `data-from`/`data-to`).
-  `pages/cards.css` for their look. Open them by hand at
-  `http://127.0.0.1:4400/__showcase/intro.html` while a run is going and they play on their own.
+- `pages/film.html`, `film.css`, `film.js`: the film's stage, each effect's look and motion.
 - `lib/hand.mjs`: how the hand moves (curves, speed, scroll).

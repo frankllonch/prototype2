@@ -1,0 +1,133 @@
+/* The showcase film: the site's effects, each one big in the frame, one flowing into the next.
+   Loads after the site's stylesheet, so fonts, colours and the ball are the site's own. */
+html.fx-film, html.fx-film body {
+  margin: 0; height: 100%; overflow: hidden; background: #fff; color: #000;
+  /* The ball, a size up: it leads the film. */
+  --ball-size: 44px; --ball-hover-size: 74px;
+}
+html.fx-film body { font-family: var(--sans); }
+.fx-stage { position: fixed; inset: 0; overflow: hidden; }
+
+/* A scene: stacked, the next one opens out of the ball (clip-path circle from the pointer). */
+.fx-sc { position: absolute; inset: 0; background: #fff; visibility: hidden; }
+.fx-sc.is-on { visibility: visible; }
+.fx-sc.is-opening { visibility: visible; z-index: 5; clip-path: circle(0 at var(--wx, 50%) var(--wy, 50%)); }
+.fx-sc.is-opening.is-open { clip-path: circle(150vmax at var(--wx, 50%) var(--wy, 50%)); transition: clip-path 0.95s cubic-bezier(0.7, 0, 0.2, 1); }
+
+/* ---------------------------------------------------------------- words */
+.fx-big {
+  font-weight: 500; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.02;
+}
+.fx-sweep {
+  position: relative; display: inline-block; z-index: 0; padding: 0 0.06em; white-space: pre;
+}
+.fx-sweep::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none; left: 0; right: 0;
+  top: calc(50% - 0.53em - 0.05em); height: 1.06em; background: var(--paint, #000);
+  transform: scaleX(0); transform-origin: right; transition: transform 700ms var(--ease);
+}
+.fx-sweep.is-swept::after { transform: none; transform-origin: left; }
+.fx-sweep.is-swept { color: #fff; transition: color 300ms linear 160ms; }
+.fx-caret::before {
+  content: ''; position: absolute; right: -0.1em; top: 0.1em; bottom: 0.1em; width: 0.05em;
+  background: currentColor; animation: caret 0.8s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+
+/* Title cards: the first and the last. */
+.fx-card { display: grid; place-items: center; }
+.fx-card .fx-big { font-size: 7.4vw; }
+[data-sc="intro"] .fx-big { font-size: 9vw; }
+.fx-card.is-night { background: #000; color: #fff; transition: background-color 0.7s var(--ease), color 0.7s var(--ease); }
+.fx-card.is-night .fx-sweep { display: none; }
+.fx-credit {
+  position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+  font-size: 6.4vw; line-height: 1.15; opacity: 0; transform: translateY(0.6em);
+  transition: opacity 1s var(--ease) 0.35s, transform 1.2s var(--ease) 0.35s;
+}
+.fx-card.is-night .fx-credit { opacity: 1; transform: none; }
+
+/* ---------------------------------------------------------------- the paintings */
+.fx-wall { perspective: 1400px; }
+.fx-p {
+  position: absolute; left: 0; top: 0; will-change: transform; transform-origin: 50% 50%;
+}
+.fx-p img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fx-p.is-out { opacity: 0; }
+.fx-wall.is-quiet .fx-p:not(.is-lead) { opacity: 0; transition: opacity 0.6s var(--ease); }
+.fx-p.is-lead { z-index: 50; }
+
+/* The pointer is the caption: over a painting the ball steps aside and the name is drawn
+   where it was, in the negative. */
+.fx-cap {
+  position: fixed; left: 0; top: 0; z-index: 2147483646; pointer-events: none; color: #fff;
+  mix-blend-mode: difference; font-weight: 500; text-transform: uppercase; font-size: 3.4vw;
+  line-height: 1.12; white-space: pre; transform: translate(-50%, -50%); opacity: 0;
+  text-align: center; transition: opacity 0.18s; font-size: 4.4vw;
+}
+html.fx-capping .fx-cap { opacity: 1; }
+html.fx-capping .ball { opacity: 0 !important; transition: opacity 0.12s; }
+
+/* Density and To scale: the site's controls, big. */
+.fx-controls {
+  position: absolute; left: 0; right: 0; bottom: 3.4vh; z-index: 60; display: flex; justify-content: center;
+  gap: 4.4vw; font-size: 5vw; font-weight: 500; text-transform: uppercase; opacity: 0;
+  transform: translateY(1em); transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
+  background: rgba(255, 255, 255, 0.92); padding: 0.35em 0;
+}
+.fx-controls.is-on { opacity: 1; transform: none; }
+.fx-controls button {
+  font: inherit; color: #bbb; background: none; border: 0; padding: 0 0.1em; transition: color 0.3s;
+}
+.fx-controls button.is-active { color: var(--paint, #000); }
+.fx-controls .fx-gap { width: 2vw; }
+
+/* ---------------------------------------------------------------- the menu */
+.fx-menu { display: flex; flex-direction: column; justify-content: center; padding-left: 7vw; gap: 1.2vh; }
+.fx-menu .fx-big { font-size: 10.6vw; }
+.fx-menu .fx-row { display: block; }
+/* The bar it folds into. */
+.fx-bar {
+  position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-around;
+  font-size: 3.7vw; font-weight: 500; text-transform: uppercase; padding: 2.2vh 2vw 0;
+  opacity: 0; transition: opacity 0.4s var(--ease);
+}
+.fx-bar.is-on { opacity: 1; }
+.fx-bar a { position: relative; z-index: 0; color: #000; text-decoration: none; padding: 0.15em 0.25em; }
+.fx-bar a::before {
+  content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: -3vh; bottom: 0;
+  background: var(--paint, #000); transform: translateY(-101%);
+  transition: transform 0.75s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.fx-bar a.is-here::before { transform: none; }
+.fx-bar a.is-here { color: #fff; transition: color 0.3s 0.3s; }
+.fx-menu .fx-rows { transition: opacity 0.4s var(--ease), transform 0.8s var(--ease); }
+.fx-menu.is-bar .fx-rows { opacity: 0; transform: translateY(-12vh); pointer-events: none; }
+
+/* ---------------------------------------------------------------- the words */
+.fx-page {
+  position: absolute; left: 7vw; right: 7vw; top: 16vh; bottom: 6vh; opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+.fx-page.is-on { opacity: 1; }
+.fx-page .fx-lead, .fx-page .fx-rest { font-size: 6.2vw; font-weight: 500; text-transform: uppercase; line-height: 1.08; }
+.fx-page .fx-rest { font-size: 4.2vw; margin-top: 1.1em; font-weight: 400; text-transform: none; line-height: 1.22; }
+.fx-w { display: inline-block; opacity: 0; transform: translateY(0.45em); transition: opacity 0.35s var(--ease), transform 0.5s var(--ease); }
+.fx-w.is-in { opacity: 1; transform: none; }
+.fx-more {
+  display: inline-block; margin-top: 1.1em; font-size: 4.6vw; font-weight: 500; text-transform: uppercase;
+  opacity: 0; transition: opacity 0.4s;
+}
+.fx-more.is-on { opacity: 1; }
+.fx-art {
+  position: absolute; left: 12vw; right: 12vw; top: 18vh; bottom: 12vh; opacity: 0; transform: translateY(4vh);
+  transition: opacity 0.6s var(--ease), transform 0.8s var(--ease); display: grid; place-items: center;
+}
+.fx-art.is-on { opacity: 1; transform: none; }
+.fx-art img { max-width: 100%; max-height: 100%; box-shadow: 0 1.6vw 4vw rgba(0, 0, 0, 0.18); }
+
+/* Layers that are not showing take no pointer. */
+.fx-page, .fx-art, .fx-bar { pointer-events: none; }
+.fx-page.is-on, .fx-bar.is-on { pointer-events: auto; }
+.fx-page.is-on .fx-lead, .fx-page.is-on .fx-rest { pointer-events: none; }
+.fx-credit { z-index: 2; color: #fff; margin: 0; pointer-events: none; }
