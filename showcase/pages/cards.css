@@ -1,0 +1,38 @@
+/* The showcase's own title cards (intro and outro). They load the site's
+   stylesheet and script, so the ball is the site's own ball. */
+html.card-page, html.card-page body {
+  margin: 0; height: 100%; overflow: hidden; background: #fff;
+}
+.card {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  font-family: var(--sans, 'Switzer', sans-serif); font-weight: 500;
+  font-size: clamp(24px, 5.2vw, 84px); letter-spacing: 0.01em; text-transform: uppercase;
+  color: #000; transition: background-color 0.9s var(--ease, ease), color 0.9s var(--ease, ease);
+}
+/* The word: a block from the What's Color list sweeps in under it, as in the menu. */
+.card-word {
+  position: relative; display: inline-block; padding: 0 0.08em; line-height: 1.05;
+  white-space: pre; min-height: 1.05em;
+}
+.card-word::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none; left: 0; right: 0;
+  top: calc(50% - 0.55em - 0.06em); height: 1.1em; background: var(--card-paint, #000);
+  transform: scaleX(0); transform-origin: right; transition: transform 790ms var(--ease, ease);
+}
+.card-word.is-swept::after { transform: none; transform-origin: left; }
+.card-word.is-swept { color: #fff; transition: color 395ms linear 197ms; }
+.card-word { z-index: 0; }
+/* The caret while it types. */
+.card-word.is-typing::before {
+  content: ''; position: absolute; right: -0.12em; top: 0.08em; bottom: 0.08em; width: 0.06em;
+  background: currentColor; animation: card-caret 0.9s steps(1) infinite;
+}
+@keyframes card-caret { 50% { opacity: 0; } }
+/* The last card: black paper, white words. */
+.card.is-night { background: #000; color: #fff; }
+.card-credit {
+  font-size: 0.5em; text-align: center; line-height: 1.25; letter-spacing: 0.02em; opacity: 0;
+  transition: opacity 1.4s var(--ease, ease) 0.5s;
+}
+.card.is-night .card-credit { opacity: 1; }
+.card.is-night .card-word { display: none; }

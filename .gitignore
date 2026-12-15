@@ -13,3 +13,4 @@ wordpress/package/
 api.env
 *.env
 .claude/worktrees/
+showcase/out/
