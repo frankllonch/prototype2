@@ -1,11 +1,12 @@
 import { isPlainClick, reduceMotion } from './env.ts';
 import { glide } from './glide.ts';
+import { nextHue } from './hues.ts';
 
 /*
  * THE KINDS AT THE TOP of Exhibitions and Commissioned, as filters (Frank, 15 Dec): a kind
  * pressed keeps its own group and folds the others away; pressed again, the others unfold
- * back. Nothing snaps: the groups going close up and fade, the ones coming open out and
- * rise, and the chosen one travels up into the room they leave. The address stays as it is,
+ * back. Nothing snaps: the groups going close up, the ones coming open out and rise, with no
+ * fade (Frank, 15 Dec: sliding only), and the chosen one travels up into the room they leave. The address stays as it is,
  * so the browser's Back still leaves the page in one step.
  */
 
@@ -18,11 +19,11 @@ const BOX = ['height', 'marginTop', 'marginBottom', 'paddingTop', 'paddingBottom
 /** The group's box as it stands, to fold from or unfold to. */
 function box(el: HTMLElement): Keyframe {
   const style = getComputedStyle(el);
-  const frame: Keyframe = { opacity: 1, transform: 'none' };
+  const frame: Keyframe = { transform: 'none' };
   for (const key of BOX) frame[key] = style[key];
   return frame;
 }
-const flat: Keyframe = { height: '0px', marginTop: '0px', marginBottom: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0, transform: 'translateY(-12px)' };
+const flat: Keyframe = { height: '0px', marginTop: '0px', marginBottom: '0px', paddingTop: '0px', paddingBottom: '0px', transform: 'translateY(-12px)' };
 
 const running = new WeakMap<HTMLElement, Animation>();
 
@@ -57,6 +58,7 @@ export function initJump(): void {
       document.getElementById(decodeURIComponent(new URL(link.href).hash.slice(1)));
     const groups = links.map(groupOf).filter((g): g is HTMLElement => g !== null);
     let chosen: HTMLElement | null = null;
+    let lastPress = -Infinity;
 
     for (const link of links) {
       link.addEventListener('click', (event) => {
@@ -64,7 +66,17 @@ export function initJump(): void {
         const group = groupOf(link);
         if (!group) return;
         event.preventDefault();
+        // One tap, one change: a second click a moment after the first (a phone can send one with
+        // a tap) would put back at once what the first took away.
+        const now = performance.now();
+        if (now - lastPress < 450) return;
+        lastPress = now;
         chosen = chosen === group ? null : group;
+        // A finger never hovers, so the kind chosen draws its colour here, as a hover would.
+        if (chosen && (event as PointerEvent).pointerType !== 'mouse') {
+          const n = nextHue();
+          if (n >= 0) link.style.setProperty('--exh-hover', `var(--hue-${n})`);
+        }
         for (const other of links) {
           if (other === link && chosen) other.setAttribute('aria-current', 'true');
           else other.removeAttribute('aria-current');
