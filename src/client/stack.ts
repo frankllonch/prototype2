@@ -1,6 +1,6 @@
-import { phone, reduceMotion, targetElement } from './env.ts';
+import { phone, reduceMotion, targetElement, viewH } from './env.ts';
 import { coasting, glide, wheelSpeed } from './glide.ts';
-import { CAP, MOTION, PACE, SCATTER, WATER, scrollSpan, seeded } from './pile.ts';
+import { CAP, MOTION, PACE, SCATTER, SCATTER_PHONE, WATER, scrollSpan, seeded } from './pile.ts';
 import { arrived } from './arrive.ts';
 import { freeThumb, holdThumb, moveThumb } from './scrollbar.ts';
 
@@ -12,7 +12,7 @@ import { freeThumb, holdThumb, moveThumb } from './scrollbar.ts';
 /* The opening's settings live in client/pile.ts. */
 export const SCROLL_SPAN = scrollSpan();
 /** Where a glide into the gallery lands: a little past the opening's end, as a whole pixel short of it leaves the grid unsettled. */
-export const gridAt = (): number => Math.ceil(window.innerHeight * SCROLL_SPAN) + 8;
+export const gridAt = (): number => Math.ceil(viewH() * SCROLL_SPAN) + 8;
 /** Where the page ends while the opening runs: it cannot be scrolled past until the paintings are in. */
 const wallAt = (h: number): number => Math.ceil(h * SCROLL_SPAN) + Math.max(8, Math.round(h * PACE.slack));
 const WATCHDOG = 4000;      // ms: if the pile cannot be measured by now, show the grid
@@ -26,6 +26,9 @@ const TRICKLE = 0.2;
 const SHARP = { over: 1.05, each: 2 };
 /** ms: Safari, the way back to the pile: how long a painting still off the window goes before its file is read again. */
 const AHEAD = 500;
+/** On a phone: the least room, in px, between a painting of the pile and the window's top and sides; and how much of its speed one keeps as it bounces off them. */
+const EDGE = 2;
+const BOUNCE = 0.6;
 
 /* THE HOLD — the opening does not scroll until its paintings have arrived; `pileReady` resolves when it may. */
 let freed: () => void = () => undefined;
@@ -53,12 +56,13 @@ export function initStack(): void {
   // Safari's own layers for the paintings a chosen year pushes back (01-grid.css, .is-webkit).
   if (webkit) grid.classList.add('is-webkit');
 
-  // The opening holds the newest CAP.most paintings; the older ones are only in the grid below it.
+  // The opening holds the newest CAP.most paintings (fewer on a phone); the older ones are only in the grid below it.
+  const cap = phone.matches ? SCATTER_PHONE : CAP;
   const every = [...grid.querySelectorAll<HTMLElement>('.tile')];
-  const tiles = every.slice(0, CAP.most);
-  for (const tile of every.slice(CAP.most)) tile.classList.add('is-after');
-  // Nor on a phone: the gallery there is two plain columns, there from the start (05-artwork.css).
-  if (!tiles.length || reduceMotion.matches || phone.matches) { freed(); hero.remove(); reveal(); return; }
+  const tiles = every.slice(0, cap.most);
+  for (const tile of every.slice(cap.most)) tile.classList.add('is-after');
+  // A phone has the same opening, unfolding into its two columns (05-artwork.css).
+  if (!tiles.length || reduceMotion.matches) { freed(); hero.remove(); reveal(); return; }
 
   /* Coming back from a painting: the grid at once, where the reader left it, and the pile still above it. */
   const entry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
@@ -136,7 +140,7 @@ export function initStack(): void {
     hero.style.height = `${stage.run}px`;
     holdThumb(stage.whole, scroll);
     layer();
-    place(Math.max(scroll + lead, Math.min(unfold * window.innerHeight * SCROLL_SPAN, stood)));
+    place(Math.max(scroll + lead, Math.min(unfold * viewH() * SCROLL_SPAN, stood)));
   };
   const unpin = () => {
     if (!pinned) return;
@@ -290,7 +294,7 @@ export function initStack(): void {
     pictures = live.map((tile) => pictureOf.get(tile)!);
     imgs = live.map((tile) => tile.querySelector('img'));
     read = [];
-    const h = window.innerHeight;
+    const h = viewH();
     const scroll = window.scrollY;
 
     // The pile rises into the page on arrival (THE CONTENT RISING, 00-base.css), which moves the
@@ -300,16 +304,18 @@ export function initStack(): void {
     const vw = window.innerWidth;
     const seed = MOTION.seed * 7919;
     const wait = seeded(seed + 17);
-    const size = h * SCATTER.size;
+    const size = h * (phone.matches ? SCATTER_PHONE.size : SCATTER.size);
     const box = grid.getBoundingClientRect();
     const wall = wallAt(h);
     stage = { top: box.top - lift + scroll, left: box.left, width: box.width, whole: root.scrollHeight, run: wall + h };
 
+    // On a phone every painting of the pile starts wholly on the window (THE PHONE'S EDGES, below).
+    const inside = phone.matches;
     targets = live.map((tile, i) => {
       const r = tile.getBoundingClientRect();
       // Paintings from before `since` are not thrown: they wait unseen at the centre.
-      // And no more than CAP.thrown of them, the newest.
-      const shown = Number(tile.dataset.year) >= SCATTER.since && tiles.indexOf(tile) < CAP.thrown;
+      // And no more than CAP.thrown of them (SCATTER_PHONE.thrown on a phone), the newest.
+      const shown = Number(tile.dataset.year) >= SCATTER.since && tiles.indexOf(tile) < cap.thrown;
       const rand = seeded(seed + i * 101);
       return {
         tx: r.left + r.width / 2,
@@ -317,8 +323,8 @@ export function initStack(): void {
         w: r.width,
         h: r.height,
         s: r.height ? size / r.height : 1,
-        ox: shown ? (rand() * 2 - 1) * vw * SCATTER.spreadX / 2 : 0,
-        oy: shown ? (rand() * 2 - 1) * h * SCATTER.spreadY / 2 : 0,
+        ox: shown ? (rand() * 2 - 1) * (inside ? Math.max(0, vw / 2 - (size * r.width) / r.height / 2 - EDGE) : vw * SCATTER.spreadX / 2) : 0,
+        oy: shown ? (rand() * 2 - 1) * (inside ? Math.max(0, h / 2 - size / 2 - EDGE) : h * SCATTER.spreadY / 2) : 0,
         shown,
         // The stagger: each waits its share of the unfold before it moves, in a random order.
         delay: MOTION.stagger * wait(),
@@ -419,7 +425,7 @@ export function initStack(): void {
     if (!measured) { measure(); if (!measured) return; }
 
     // Read once, before anything is written: a read after a write is a style pass of its own.
-    const h = window.innerHeight;
+    const h = viewH();
     const vw = window.innerWidth;
     const scroll = window.scrollY;
     const span = h * SCROLL_SPAN;
@@ -591,6 +597,29 @@ export function initStack(): void {
         dx += (d.x + WATER.bob * Math.sin(sway + d.phase)) * calm;
         dy += (d.y + WATER.bob * Math.cos(sway * 0.83 + d.phase * 1.7)) * calm;
       }
+      /*
+       * THE PHONE'S EDGES — Safari on an iPhone cuts the pinned grid at the window's edges, under
+       * the notch, so on a phone a painting never crosses the top or the sides: it bounces off
+       * them. Below, the paintings have to leave the window on their way to the grid.
+       */
+      if (phone.matches && e < 1) {
+        const hw = (t.w * s) / 2;
+        const hh = (t.h * s) / 2;
+        const X = t.tx + dx;
+        const Y = t.ty + dy - at;
+        const pushX = Math.max(0, EDGE + hw - X) - Math.max(0, X + hw - (vw - EDGE));
+        const pushY = Math.max(0, EDGE + hh - Y);
+        if (pushX || pushY) {
+          dx += pushX;
+          dy += pushY;
+          const d = drifts.get(tile);
+          if (d) {
+            if (pushX > 0 && d.vx < 0) d.vx = -d.vx * BOUNCE;
+            if (pushX < 0 && d.vx > 0) d.vx = -d.vx * BOUNCE;
+            if (pushY > 0 && d.vy < 0) d.vy = -d.vy * BOUNCE;
+          }
+        }
+      }
       // In its place it carries no transform; a value that has not changed is not written again.
       const css = e >= 1 ? '' : `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
       if (css !== (drawn[i] ?? '')) {
@@ -675,19 +704,22 @@ export function initStack(): void {
   }
 
   window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', relayout, { passive: true });
+  /* On a phone the bars coming and going resize the window, but not the opening (viewH): nothing to measure again. */
+  let size = `${window.innerWidth}x${viewH()}`;
+  window.addEventListener('resize', () => {
+    const now = `${window.innerWidth}x${viewH()}`;
+    if (phone.matches && now === size) return;
+    size = now;
+    relayout();
+  }, { passive: true });
   // The grid can change shape under the pile (density).
   grid.addEventListener('gridchange', relayoutAfterResize);
   window.addEventListener('load', relayout);
   void document.fonts.ready.then(relayout);
 
-  // A tablet turned upright, or a window drawn in below 900px: the gallery becomes the phone's two
-  // columns, which have no pile.
-  phone.addEventListener('change', () => {
-    if (!phone.matches || disabled) return;
-    giveUp();
-    hero.remove();
-  });
+  // A tablet turned upright, or a window drawn in below 900px: the paintings unfold into the
+  // phone's two columns instead, measured again.
+  phone.addEventListener('change', relayoutAfterResize);
 
   relayout();
 }
