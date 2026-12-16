@@ -35,13 +35,15 @@
     "add-shows": "node --experimental-strip-types scripts/add-shows.ts",
     "add-chart-photos": "node --experimental-strip-types scripts/add-chart-photos.ts",
     "add-commission-photos": "node --experimental-strip-types scripts/add-commission-photos.ts",
-    "add-show-photos": "node --experimental-strip-types scripts/add-show-photos.ts"
+    "add-show-photos": "node --experimental-strip-types scripts/add-show-photos.ts",
+    "showcase": "node showcase/run.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
     "@wordpress/env": "^12.0.0",
     "esbuild-wasm": "^0.28.2",
     "node-html-parser": "^7.0.1",
+    "playwright": "^1.63.0",
     "sharp": "^0.34.2",
     "typescript": "^5.7.2"
   }

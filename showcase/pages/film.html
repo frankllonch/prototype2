@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" class="js fx-film" data-hover="sweep">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudia Valsells, nova web</title>
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/__showcase/film.css">
+</head>
+<body>
+<div class="fx-stage">
+  <!-- The first card, and the last: the film ends where it starts. -->
+  <section class="fx-sc fx-card is-on" data-sc="intro"><span class="fx-big fx-sweep" data-clickable></span></section>
+
+  <!-- The paintings: the pile, the grid, the density, the tilt. -->
+  <section class="fx-sc fx-wall" data-sc="art">
+    <div class="fx-controls">
+      <button type="button" data-cols="3">25</button><button type="button" data-cols="4">50</button><button type="button" data-cols="6" class="is-active">100</button>
+      <span class="fx-gap"></span>
+      <button type="button" data-scale="off">Equal</button><button type="button" data-scale="on" class="is-active">To scale</button>
+    </div>
+  </section>
+
+  <!-- The menu, big; then the bar it folds into and the pages under it. -->
+  <section class="fx-sc fx-menu" data-sc="menu">
+    <div class="fx-rows">
+      <span class="fx-row"><span class="fx-big fx-sweep" data-k="whats-color" data-clickable>What’s Color?</span></span>
+      <span class="fx-row"><span class="fx-big fx-sweep" data-k="exhibitions" data-clickable>Exhibitions</span></span>
+      <span class="fx-row"><span class="fx-big fx-sweep" data-k="artwork" data-clickable>Artwork</span></span>
+      <span class="fx-row"><span class="fx-big fx-sweep" data-k="commissioned" data-clickable>Commissioned</span></span>
+      <span class="fx-row"><span class="fx-big fx-sweep" data-k="color-chart" data-clickable>Color Chart</span></span>
+      <span class="fx-row"><span class="fx-big fx-sweep" data-k="about" data-clickable>About</span></span>
+    </div>
+    <nav class="fx-bar">
+      <a href="#" data-k="exhibitions">Exhibitions</a><a href="#" data-k="color-chart">Color Chart</a><a href="#" data-k="about">About</a>
+    </nav>
+
+    <div class="fx-pg fx-exh" data-k="exhibitions"><h2 class="fx-label">Solo shows</h2><div class="fx-xrows"></div></div>
+
+    <div class="fx-pg fx-chart" data-k="color-chart">
+      <h2 class="fx-chart-title"></h2>
+      <div class="fx-chart-text"></div>
+      <div class="fx-reel"><div class="fx-track"></div></div>
+      <p class="fx-order"><span class="fx-order-go">Order yours ↗</span><span class="fx-price"></span></p>
+    </div>
+
+    <div class="fx-pg fx-about" data-k="about">
+      <div class="fx-col">
+        <p class="fx-typed"><span class="fx-typed-who"></span><span class="fx-typed-text"></span><span class="fx-typed-caret"></span></p>
+        <div class="fx-reel fx-about-reel"><div class="fx-track"></div></div>
+        <div class="fx-record"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fx-sc fx-card" data-sc="outro"><span class="fx-big fx-sweep" data-clickable></span></section>
+</div>
+<script type="module" src="/js/index.js"></script>
+<script src="/__showcase/film.js"></script>
+</body>
+</html>
