@@ -2,19 +2,20 @@
 
 The launch reel: a looping film under a minute of the site's effects, each one big in the frame and
 flowing into the next, the ball cursor leading. ‘Claudia Valsells’ → sweep → ‘Nova web’ →
-click; the paintings arrive one by one into the pile, the scroll deals them into the grid,
-the pointer becomes the caption, density and to scale, the tilt, the sweep down the menu,
-the switchover into Exhibitions (the list slides up), Color Chart (the photographs go round
-with the scroll), About (typed by the scroll, the photographs, the record blurring in, with
-‘Quins Webs’ as an art fair); then ‘Link a la bio’ → ‘Esperem que us agradi’ → click → back
-to the empty first card, the ball where it started, so the video loops. Paintings and texts are read from
-the built site (pages/film.html, film.js, film.css; the steps in film.mjs).
+click; the paintings of 2025 and 2026 pop in one by one over the whole frame and float, drifting
+from the ball as it goes through (the site's water), the scroll deals them into the grid,
+density and to scale, the tilt, the sweep down the menu, the switchover into Exhibitions (the
+list slides up), Color Chart (the photographs go round with the scroll), About (written letter
+by letter on the click, then the photographs and the record blurring in, with ‘Quins Webs’ as
+an art fair; the page goes with its click); then ‘Link a la bio’ → ‘Esperem que us agradi’ →
+click → back to the empty first card, the ball where it started, so the video loops. Paintings
+and texts are read from the built site (pages/film.html, film.js, film.css; the steps in film.mjs).
 
 `--tour` plays the older version instead: the ball walking the real site page by page
 (scenes.mjs).
 
 The pointer is moved with real mouse events, so everything answers exactly as it does
-for a visitor (the ball, its wobble on click, the sweep, the names over paintings, the tilt).
+for a visitor (the ball, its wobble on click, the sweep, the paintings' drift, the tilt).
 
 ## Run it
 
