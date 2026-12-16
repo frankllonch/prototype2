@@ -1,11 +1,13 @@
 # Showcase
 
-The launch reel: a film under a minute of the site's effects, each one big in the frame and
+The launch reel: a looping film under a minute of the site's effects, each one big in the frame and
 flowing into the next, the ball cursor leading. ‘Claudia Valsells’ → sweep → ‘Nova web’ →
 click; the paintings arrive one by one into the pile, the scroll deals them into the grid,
 the pointer becomes the caption, density and to scale, the tilt, the sweep down the menu,
-the switchover, About written by the scroll, Read more written in; then ‘Link a la bio’ →
-‘Esperem que us agradi’ → click → black, with the credits. Paintings and texts are read from
+the switchover into Exhibitions (the list slides up), Color Chart (the photographs go round
+with the scroll), About (typed by the scroll, the photographs, the record blurring in, with
+‘Quins Webs’ as an art fair); then ‘Link a la bio’ → ‘Esperem que us agradi’ → click → back
+to the empty first card, the ball where it started, so the video loops. Paintings and texts are read from
 the built site (pages/film.html, film.js, film.css; the steps in film.mjs).
 
 `--tour` plays the older version instead: the ball walking the real site page by page
@@ -32,6 +34,7 @@ npm run showcase -- --record              # and record it: showcase/out/showcase
 npm run showcase -- --record --format wide    # 16:9 instead of the 9:16 reel (also: square)
 npm run showcase -- --only artwork,commissioned   # some scenes only
 npm run showcase -- --pace 0.8            # everything 20% quicker (1.2 = slower)
+npm run showcase -- --loop                # play it over and over
 npm run showcase -- --dist ../some/dist   # another build folder
 ```
 

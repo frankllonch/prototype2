@@ -9,6 +9,7 @@
  *   node showcase/run.mjs --format wide    16:9 computer screen instead of the 9:16 reel
  *   node showcase/run.mjs --only artwork   play one scene (see scenes.mjs for the names)
  *   node showcase/run.mjs --pace 1.2       everything 20% slower
+ *   node showcase/run.mjs --loop           play it over and over (watching only)
  *
  * It serves the site's built dist/ itself (port 4400), so localhost:4321 can keep running.
  */
@@ -80,18 +81,23 @@ const tools = { page, hand, origin, go, format, wait: (ms) => hand.wait(ms) };
 const { SCENES } = await import(flag('tour') ? './scenes.mjs' : './film.mjs');
 const scenes = only ? SCENES.filter((s) => only.split(',').includes(s.name)) : SCENES;
 let recording = null;
+// --loop (watching only): play it again and again, from a fresh page each time.
+const loops = flag('loop') && !record ? Infinity : 1;
 try {
-  for (const [i, scene] of scenes.entries()) {
-    const began = Date.now();
-    console.log(`▸ ${scene.name}`);
-    // Scenes that start a page of their own load it before the film starts rolling.
-    if (i === 0 && scene.start) await go(scene.start);
-    if (i === 0 && record) {
-      await page.waitForTimeout(300);
-      recording = await startRecording(page, { dir: path.join(here, 'out', 'frames'), ...format.out });
+  for (let round = 0; round < loops; round++) {
+    for (const [i, scene] of scenes.entries()) {
+      const began = Date.now();
+      console.log(`▸ ${scene.name}`);
+      // Scenes that start a page of their own load it, and get ready, before the film rolls.
+      if (i === 0 && scene.start) await go(scene.start);
+      if (i === 0 && scene.prepare) await scene.prepare(tools);
+      if (i === 0 && record) {
+        await page.waitForTimeout(300);
+        recording = await startRecording(page, { dir: path.join(here, 'out', 'frames'), ...format.out });
+      }
+      await scene.play(tools, { first: i === 0 });
+      console.log(`  ${((Date.now() - began) / 1000).toFixed(1)} s`);
     }
-    await scene.play(tools, { first: i === 0 });
-    console.log(`  ${((Date.now() - began) / 1000).toFixed(1)} s`);
   }
 } finally {
   if (recording) {
