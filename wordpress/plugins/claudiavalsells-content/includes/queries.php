@@ -16,7 +16,7 @@ function cvc_order_archives( WP_Query $q ): void {
 		$q->set( 'posts_per_page', -1 );
 		$q->set( 'no_found_rows', true );
 		$q->set( 'meta_query', [ 'year' => [ 'key' => '_cv_year', 'type' => 'NUMERIC', 'compare' => 'EXISTS' ] ] );
-		$q->set( 'orderby', [ 'year' => 'DESC', 'date' => 'DESC' ] );
+		$q->set( 'orderby', [ 'year' => 'DESC', 'menu_order' => 'ASC', 'date' => 'DESC' ] );
 	}
 
 	if ( $q->is_post_type_archive( 'exhibition' ) || $q->is_post_type_archive( 'commissioned' ) ) {
@@ -27,7 +27,10 @@ function cvc_order_archives( WP_Query $q ): void {
 	}
 }
 
-/** Every published work, newest year first, ties broken by the date it was added. */
+/**
+ * Every published work, newest year first; within a year by its Order field (lower first,
+ * 0 for all until set), then the newest added first.
+ */
 function cvc_works(): array {
 	static $works = null;
 	if ( null !== $works ) {
@@ -42,7 +45,7 @@ function cvc_works(): array {
 			'fields'         => 'ids',
 			'no_found_rows'  => true,
 			'meta_query'     => [ 'year' => [ 'key' => '_cv_year', 'type' => 'NUMERIC', 'compare' => 'EXISTS' ] ],
-			'orderby'        => [ 'year' => 'DESC', 'date' => 'DESC' ],
+			'orderby'        => [ 'year' => 'DESC', 'menu_order' => 'ASC', 'date' => 'DESC' ],
 		] );
 		set_transient( 'cvc_work_ids', $ids, HOUR_IN_SECONDS );
 	}
