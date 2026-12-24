@@ -280,12 +280,14 @@ try { var film = new URLSearchParams(location.search).get('film');
   film = sessionStorage.getItem('cv-film');
   if (film) document.documentElement.style.setProperty('--start-film-style', 'film-' + film); } catch (e) {}
 // Back to a page that was left by one of its own links (client/transitions.ts noted where it stood):
-// it stays under the paper until client/back.ts has its pictures in, then comes back whole, where
-// it was left. The timer uncovers it if that never runs.
+// it comes back whole, where it was left. After a painting's Close, which left the paper up, it
+// comes in from the paper (client/back.ts). The timer uncovers it if that never runs.
 try { var nav = performance.getEntriesByType('navigation')[0], was = history.state;
   if (nav && nav.type === 'back_forward' && was && typeof was.cvY === 'number'
     && !document.documentElement.hasAttribute('data-start')) {
     document.documentElement.classList.add('arrive-back');
+    if (Date.now() - Number(sessionStorage.getItem('cv-from-paper')) < 5000) document.documentElement.classList.add('from-paper');
+    sessionStorage.removeItem('cv-from-paper');
     setTimeout(function () { var root = document.documentElement;
       if (root.classList.contains('arrive-back')) { root.classList.remove('arrive-back'); root.classList.add('back-reveal') } }, 1500);
   } } catch (e) {}

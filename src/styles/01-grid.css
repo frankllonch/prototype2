@@ -92,6 +92,14 @@ html.js .hero[data-hero]+.grid[data-stack] {
   opacity: 0.82;
 }
 
+/* Just back from a painting: none is hovered until the pointer moves (client/back.ts). */
+html.hover-rest .tile img,
+html.hover-rest .tile:is(:hover, :focus-visible) img {
+  filter: none;
+  opacity: 1;
+  transition: none;
+}
+
 /* A dimmed tile is already pushed back; hovering must not fight that. */
 .tile.is-dimmed:hover img {
   filter: none;

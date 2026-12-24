@@ -87,7 +87,8 @@ export function initCursor(): void {
   // of the painting just clicked still on the pointer, which then blinked off on the first
   // movement.
   const clear = () => { active = false; cursor.classList.remove('is-visible'); };
-  window.addEventListener('pageshow', clear);
+  // Nor is the place it was left at where the pointer is now: the name waits for the first movement.
+  window.addEventListener('pageshow', () => { clear(); placed = false; });
   window.addEventListener('pagehide', clear);
 
   // Crossing 900px: the arrow comes back and the name goes, or the other way.

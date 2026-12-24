@@ -126,6 +126,9 @@
      name restarts it from its own first frame, where removing it would leave the
      transition to guess what it was fading from. */
   html.is-leaving .page-veil { animation: veil-in 0.42s var(--ease) both; }
+  /* On and off a painting's page the paper comes and goes evenly, with no jump at its start. */
+  .page-veil:has(~ main .detail) { animation-timing-function: var(--back-ease); }
+  html.is-leaving .page-veil:has(~ main :is(.detail, .grid[data-stack])) { animation-timing-function: var(--back-ease); }
 }
 @keyframes veil-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes veil-in { from { opacity: 0; } to { opacity: 1; } }
@@ -169,12 +172,14 @@ html.is-revealed .grid[data-stack] { animation-name: none; }
 
 /* BACK TO A PAGE — from a painting to the gallery, by Close or the browser's
    back (client/back.ts). The page is simply there again, where it was left: no
-   entrance, no block dropping into the bar. (Until 14 Dec it waited under the
+   entrance, no block dropping into the bar. After Close, which has already
+   faded to the paper, it comes in from the paper. (Until 14 Dec it waited under the
    paper for its pictures and dissolved in; Frank saw that as a blank flash.) */
-:root { --back-reveal: 0.7s; --back-ease: cubic-bezier(0.45, 0, 0.25, 1); }
-@keyframes back-in { from { opacity: 0; } }
+:root { --back-reveal: 0.6s; --back-ease: cubic-bezier(0.4, 0, 0.3, 1); }
 @media (prefers-reduced-motion: no-preference) {
-  html:is(.arrive-back, .back-reveal) .page-veil { animation: none; opacity: 0; }
+  html:is(.arrive-back, .back-reveal):not(.is-leaving) .page-veil { animation: none; opacity: 0; }
+  html.arrive-back.from-paper:not(.is-leaving) .page-veil { opacity: 1; }
+  html.back-reveal.from-paper:not(.is-leaving) .page-veil { animation: veil-out var(--back-reveal) var(--back-ease) both; }
   html:is(.arrive-back, .back-reveal) :is(.feed-column, .grid-justified, .detail, .xlist, .wc-page, .chart, .grid[data-stack]) { animation: none; }
   html:is(.arrive-back, .back-reveal) .scroll-cue { transition: none; }
 }

@@ -55,7 +55,7 @@ html.js .detail:not(.is-ready) :is(.detail-stage, .detail-caption) {
 }
 html.js .detail.is-ready :is(.detail-stage, .detail-caption) {
   opacity: 1;
-  transition: opacity var(--ready-fade) var(--ease);
+  transition: opacity var(--ready-fade) var(--back-ease);
 }
 @keyframes detail-unhold { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
