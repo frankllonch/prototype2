@@ -51,8 +51,54 @@ export function standAt(y: number): void {
   }), { once: true });
 }
 
+/*
+ * FROM THE PAPER — a painting's Close fades its page to the paper before it steps back, so the
+ * gallery comes in from the paper too. The browser's own back covers nothing first, and there the
+ * gallery is simply there: paper put over it then would be a blank flash (Frank, 14 Dec). The note
+ * is read here, or in the head (components/layout.ts) where the page is fetched again.
+ */
+const PAPER = 'cv-from-paper';
+
+/** On a painting's page, as it steps back: the paper is all the way up. */
+export function notePaper(): void {
+  try { sessionStorage.setItem(PAPER, String(Date.now())); } catch { /* private mode: it is simply there */ }
+}
+
+/** On the page come back to: whether it comes in from the paper. */
+export function fromPaper(): boolean {
+  try {
+    const at = Number(sessionStorage.getItem(PAPER));
+    sessionStorage.removeItem(PAPER);
+    return Date.now() - at < 5000;
+  } catch { return false; }
+}
+
+/*
+ * NOTHING HOVERED ON THE WAY BACK — the gallery is kept with the painting just clicked still
+ * hovered, and comes back under a pointer that was on its way to Close. Neither is a hand on a
+ * painting: every one stays sharp until the mouse moves, the page is scrolled or Tab is pressed.
+ */
+export function restHover(): void {
+  document.documentElement.classList.add('hover-rest');
+}
+
+function wakeHover(): void {
+  const root = document.documentElement;
+  let at: { x: number; y: number } | null = null;
+  const wake = () => { at = null; root.classList.remove('hover-rest'); };
+  document.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' || !root.classList.contains('hover-rest')) return;
+    // A browser can send a move for a pointer that has not moved, when the page under it changes.
+    if (at && (at.x !== event.clientX || at.y !== event.clientY)) wake();
+    else at = { x: event.clientX, y: event.clientY };
+  }, { passive: true });
+  window.addEventListener('wheel', wake, { passive: true });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Tab') wake(); });
+  window.addEventListener('pagehide', restHover);
+}
+
 let unmark = 0;
-/** Out from under the paper, in one dissolve. */
+/** The page is shown: in one dissolve where it comes from the paper, else at once. */
 export function uncover(): void {
   const root = document.documentElement;
   root.classList.remove('arrive-back');
@@ -60,12 +106,14 @@ export function uncover(): void {
   root.classList.add('back-reveal', 'is-revealed');
   window.clearTimeout(unmark);
   const ms = cssMs(getComputedStyle(root), '--back-reveal') || 700;
-  unmark = window.setTimeout(() => root.classList.remove('back-reveal'), ms + 100);
+  unmark = window.setTimeout(() => root.classList.remove('back-reveal', 'from-paper'), ms + 100);
 }
 
 export function initBack(): void {
   const root = document.documentElement;
+  wakeHover();
   if (!root.classList.contains('arrive-back')) return;
+  restHover();
 
   // The browser puts the page back where it was by itself; where it has not yet, it goes there now.
   const y = (history.state as { cvY?: unknown } | null)?.cvY;

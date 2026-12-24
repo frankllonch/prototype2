@@ -3,7 +3,7 @@ import { nextHue } from './hues.ts';
 import { replayRise, rises } from './rise.ts';
 import { clearCurrent, makeCurrent } from './current.ts';
 import { glide } from './glide.ts';
-import { lastPaintingAt, standAt, uncover } from './back.ts';
+import { fromPaper, lastPaintingAt, restHover, standAt, uncover } from './back.ts';
 
 /** Moving between pages, and the loading screen that precedes the first one. */
 export const OUT_MS = 420;
@@ -70,6 +70,8 @@ export function initTransitions(): void {
     try {
       history.replaceState({ ...(history.state ?? {}), cvY: window.scrollY, cvHue: Number(root.dataset.hue ?? -1) }, '');
     } catch { /* the page simply arrives as it always does */ }
+    // The paper is up: the painting clicked lets go of its hover unseen (client/back.ts).
+    restHover();
     if (replace) location.replace(target); else location.href = target;
   };
 
@@ -85,15 +87,17 @@ export function initTransitions(): void {
   window.addEventListener('pageshow', (event) => {
     /*
      * Back from the back/forward cache, the page was kept under the paper it went out under; it
-     * is simply there again, at once. (Taking the paper off at `pagehide` instead, 14 Dec, let the
+     * is simply there again, at once, or from the paper after a painting's Close. (Taking the paper off at `pagehide` instead, 14 Dec, let the
      * old page show itself for a moment while the next one loaded: Frank, 15 Dec.)
      */
     if (event.persisted && root.classList.contains('is-leaving')
       && !root.classList.contains('is-leaving-start') && !root.classList.contains('is-leaving-to-start')) {
       root.classList.add('arrive-back');
+      root.classList.toggle('from-paper', fromPaper());
       const last = lastPaintingAt();
       if (last !== null) standAt(last);
-      requestAnimationFrame(uncover);
+      // Drawn once as it stands, so the dissolve starts from its first frame.
+      requestAnimationFrame(() => requestAnimationFrame(uncover));
     }
     arrive();
     // Back on the start page from the cache, with the film gone: put it back as it was.

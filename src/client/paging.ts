@@ -1,6 +1,6 @@
 import { isPlainClick, phone, reduceMotion, targetElement } from './env.ts';
 import { OUT_MS } from './transitions.ts';
-import { notePainting } from './back.ts';
+import { notePainting, notePaper } from './back.ts';
 
 /** Leaving a painting the way you came: a step back, not a fresh gallery. */
 const BEHIND = 'cv-gallery-behind';
@@ -32,7 +32,7 @@ function backStepsBack(): void {
     /* Faded on the way out, the same as any other departure. */
     if (reduceMotion.matches) { window.history.back(); return; }
     document.documentElement.classList.add('is-leaving');
-    window.setTimeout(() => window.history.back(), OUT_MS);
+    window.setTimeout(() => { notePaper(); window.history.back(); }, OUT_MS);
   });
 }
 
