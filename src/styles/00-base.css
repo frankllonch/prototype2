@@ -459,6 +459,11 @@ html.is-scrolled .scroll-cue { opacity: 0; pointer-events: none; visibility: hid
   font-weight: 600;
   transform: translate(-50%, -50%);
 }
+/* Leaving for a painting, its name goes with the page, and it stays away until the pointer moves
+   on the way back: Chromium first shows a page it kept exactly as it was last drawn, and the name
+   stood on the paper there. */
+html.is-leaving .cursor.is-visible { opacity: 0; visibility: hidden; transition: opacity 0.22s var(--ease), visibility 0s linear 0.22s; }
+html.hover-rest .cursor { opacity: 0; visibility: hidden; transition: none; }
 /* The arrow steps aside over a painting — but only once the script that replaces
    it is actually running. */
 .has-cursor .tile { cursor: none; }
@@ -736,9 +741,16 @@ html.is-leaving-to-start .top [aria-current='page']:is(a, button)::before {
 }
 
 /* Arrived that way: the block and the name stand as they were left. */
-html:is(.arrive-held, .arrive-back, .back-reveal):not(.is-leaving) .top [aria-current='page']:is(a, button),
-html:is(.arrive-held, .arrive-back, .back-reveal):not(.is-leaving) .top [aria-current='page']:is(a, button)::before { animation: none; }
+html:is(.arrive-held, .arrive-back, .back-reveal, .back-stands):not(.is-leaving) .top [aria-current='page']:is(a, button),
+html:is(.arrive-held, .arrive-back, .back-reveal, .back-stands):not(.is-leaving) .top [aria-current='page']:is(a, button)::before { animation: none; }
 /* Only until it leaves: leaving, the block lifts off as on any page. */
+/* From the paper the block, which lifted off on the way out, comes in with the page. */
+@keyframes block-in { from { opacity: 0; } }
+@keyframes name-in { from { color: var(--bar-ink); --roll-color: var(--bar-ink); } }
+html.from-paper:not(.is-leaving) .top [aria-current='page']:is(a, button) { animation: name-in 0.35s var(--back-ease) both; }
+html.from-paper:not(.is-leaving) .top [aria-current='page']:is(a, button)::before { animation: block-in 0.35s var(--back-ease) both; }
+html.arrive-back.from-paper:not(.is-leaving) .top [aria-current='page']:is(a, button),
+html.arrive-back.from-paper:not(.is-leaving) .top [aria-current='page']:is(a, button)::before { animation-play-state: paused; }
 
 
 /* ------------------------------------------------------------- scrollbar */

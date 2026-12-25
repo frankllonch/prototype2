@@ -197,6 +197,8 @@ export function initBall(): void {
   window.addEventListener('pagehide', () => {
     remember();
     ball.classList.remove('is-on', 'is-down', 'is-hover');
+    // Kept whole and come back to, it starts where the pointer is by then, not from here.
+    placed = false;
   });
 
   // Every link is a new page, and a page that has just opened hears nothing from a mouse that

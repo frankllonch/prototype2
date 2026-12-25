@@ -39,7 +39,8 @@ export function initCursor(): void {
     const tile = target?.closest<HTMLElement>('.tile');
     // A tile piled up in the opening animation, or dimmed by a year filter, is not really under
     // the pointer.
-    const usable = tile && !tile.closest('.is-stacked') && !tile.classList.contains('is-dimmed')
+    // Nor is one the page came back under (client/back.ts).
+    const usable = tile && !root.classList.contains('hover-rest') && !tile.closest('.is-stacked') && !tile.classList.contains('is-dimmed')
       ? tile : null;
     const title = usable?.dataset.title ?? '';
 

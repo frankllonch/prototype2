@@ -102,8 +102,9 @@ let unmark = 0;
 export function uncover(): void {
   const root = document.documentElement;
   root.classList.remove('arrive-back');
+  // `back-stands` stays on: without it the bar's block would drop in a second time once this is over.
   // Revealed for good, so that the paper's own entrance never plays once this is lifted.
-  root.classList.add('back-reveal', 'is-revealed');
+  root.classList.add('back-reveal', 'back-stands', 'is-revealed');
   window.clearTimeout(unmark);
   const ms = cssMs(getComputedStyle(root), '--back-reveal') || 700;
   unmark = window.setTimeout(() => root.classList.remove('back-reveal', 'from-paper'), ms + 100);
