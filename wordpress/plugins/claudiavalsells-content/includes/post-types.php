@@ -48,7 +48,8 @@ function cvc_register_post_types(): void {
 		'rewrite'      => [ 'slug' => 'artwork', 'with_front' => false ],
 		'menu_icon'    => 'dashicons-art',
 		'menu_position' => 5,
-		'supports'     => [ 'title', 'editor', 'thumbnail', 'custom-fields', 'revisions' ],
+		// page-attributes: the Order field, which sorts the paintings within their year.
+		'supports'     => [ 'title', 'editor', 'thumbnail', 'custom-fields', 'revisions', 'page-attributes' ],
 		'show_in_rest' => true,
 		'template'     => [
 			[ 'core/paragraph', [ 'placeholder' => __( 'Anything to say about this work — optional. Further photographs of it can be added here as images.', 'claudiavalsells' ) ] ],
@@ -319,6 +320,8 @@ add_filter( 'manage_artwork_posts_columns', function ( array $columns ): array {
 		if ( 'title' === $key ) {
 			$out['cv_reference']  = __( 'Inventory reference', 'claudiavalsells' );
 			$out['cv_dimensions'] = __( 'Dimensions', 'claudiavalsells' );
+			// WordPress's own word for the field, from WordPress's translations.
+			$out['cv_order']      = __( 'Order' );
 		}
 	}
 	return $out;
@@ -333,6 +336,9 @@ add_action( 'manage_posts_custom_column', function ( string $column, int $post_i
 		$picture = (int) get_post_thumbnail_id( $post_id );
 		echo $picture ? wp_get_attachment_image( $picture, 'medium', false, [ 'style' => 'width:56px;height:56px;object-fit:contain' ] ) : '—';
 	}
+	if ( 'cv_order' === $column ) {
+		echo esc_html( (string) (int) get_post_field( 'menu_order', $post_id ) );
+	}
 	if ( 'cv_reference' === $column || 'cv_dimensions' === $column ) {
 		$value = (string) get_post_meta( $post_id, 'cv_reference' === $column ? '_cv_reference' : '_cv_dimensions', true );
 		echo '' !== $value ? esc_html( $value ) : '—';
@@ -340,7 +346,7 @@ add_action( 'manage_posts_custom_column', function ( string $column, int $post_i
 }, 10, 2 );
 
 add_action( 'admin_head-edit.php', function () {
-	echo '<style>.column-cv_picture{width:64px}.column-cv_year{width:6em}</style>';
+	echo '<style>.column-cv_picture{width:64px}.column-cv_year{width:6em}.column-cv_order{width:5em}</style>';
 } );
 
 /** Searching the paintings list also reads the fields: a reference, a size, a technique. */
